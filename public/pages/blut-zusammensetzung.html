@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zusammensetzung des Blutes | Biologie Klasse 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#f6ecdc;
+  --papier-tief:#ead9c0;
+  --tinte:#3a1620;
+  --tinte-hell:#7a3a44;
+  --blut:#b3202a;
+  --blut-hell:#e4574f;
+  --blut-tief:#7c121b;
+  --plasma:#f2cf5e;
+  --plasma-hell:#f8e3a0;
+  --lila:#6b4ca0;
+  --lila-hell:#cdb8e8;
+  --rosa:#e9a39a;
+  --gruen:#4f9b3e;
+  --gruen-hell:#a9d47a;
+  --schatten:rgba(58,22,32,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html[lang="de"] .en, html[lang="en"] .de{display:none !important}
+body{
+  margin:0;font-family:'Karla',sans-serif;color:var(--tinte);
+  background-color:var(--papier);
+  background-image:
+    radial-gradient(circle at 10% 6%, rgba(228,87,79,.20), transparent 40%),
+    radial-gradient(circle at 90% 4%, rgba(242,207,94,.30), transparent 38%),
+    radial-gradient(circle at 80% 94%, rgba(107,76,160,.14), transparent 45%),
+    repeating-linear-gradient(115deg, rgba(58,22,32,.03) 0 2px, transparent 2px 9px);
+  line-height:1.6;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 90px}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--lila);outline-offset:2px}
+
+/* Sprache */
+.sprache{position:fixed;top:14px;right:14px;z-index:50;display:flex;border:2px solid var(--tinte);background:#fffaf0;box-shadow:3px 3px 0 var(--schatten)}
+.sprache button{border:0;background:transparent;padding:6px 12px;font-weight:700;cursor:pointer;color:var(--tinte)}
+.sprache button[aria-pressed="true"]{background:var(--tinte);color:var(--papier)}
+
+/* Kopf */
+header.hero{padding:60px 0 30px;border-bottom:3px double var(--tinte-hell);margin-bottom:44px;animation:auf .7s ease-out both;display:grid;grid-template-columns:1fr 220px;gap:24px;align-items:center}
+@media(max-width:760px){header.hero{grid-template-columns:1fr}.hero-zellen{display:none}}
+.kicker{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--tinte-hell);font-weight:700;margin:0 0 10px}
+h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.3rem,6vw,4.1rem);line-height:1.02;margin:0 0 14px;letter-spacing:-.02em}
+h1 .rot{color:var(--blut)}
+h1 .gelb{color:#c99512}
+.hero p{max-width:62ch;font-size:1.08rem;margin:0 0 16px}
+.hero-zellen svg{width:100%;height:auto;animation:schweben 6s ease-in-out infinite}
+@keyframes schweben{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(3deg)}}
+.inhalt{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.inhalt a{font-size:.86rem;font-weight:700;color:var(--tinte);text-decoration:none;border:1.5px solid var(--tinte);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.55);transition:background .15s}
+.inhalt a:hover{background:var(--plasma-hell)}
+
+/* Abschnitte */
+section{margin-bottom:78px;animation:auf .6s ease-out both;scroll-margin-top:20px}
+@keyframes auf{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sec-kopf{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.nr{font-family:'Fraunces',serif;font-weight:900;font-size:2.6rem;color:var(--blut-hell);line-height:1}
+h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0}
+h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.3rem;margin:0 0 8px}
+.sec-intro{max-width:68ch;margin:0 0 26px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.zwei.breit-links{grid-template-columns:1.25fr 1fr}
+@media(max-width:860px){.zwei,.zwei.breit-links{grid-template-columns:1fr}}
+
+.buehne{background:linear-gradient(160deg,#fffaf0,#f1e2c9);border:2px solid var(--tinte);border-radius:4px;padding:18px;box-shadow:9px 9px 0 var(--schatten)}
+.buehne svg{width:100%;height:auto;display:block}
+.karte{border:2px solid var(--tinte);border-radius:4px;background:#fffaf0;padding:20px 22px;box-shadow:6px 6px 0 var(--schatten)}
+.karte p{margin:0 0 10px}
+.karte p:last-child{margin-bottom:0}
+.merk{border-left:5px solid var(--plasma);background:rgba(242,207,94,.2);padding:10px 14px;font-size:.95rem;margin:14px 0 0}
+.merk b{font-family:'Fraunces',serif}
+.hinweis{font-size:.85rem;color:var(--tinte-hell);margin-top:8px}
+.profi{margin-top:18px;border:2px dashed var(--tinte-hell);border-radius:4px;padding:12px 16px;background:rgba(255,255,255,.45)}
+.profi summary{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;cursor:pointer}
+.profi[open] summary{margin-bottom:10px}
+.profi p{margin:0 0 8px}
+
+.knopf{font-weight:700;font-size:1rem;padding:11px 22px;border:2px solid var(--tinte);border-radius:3px;background:var(--tinte);color:var(--papier);cursor:pointer;box-shadow:4px 4px 0 var(--schatten);transition:transform .12s}
+.knopf:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--schatten)}
+.knopf.zweit{background:transparent;color:var(--tinte)}
+.knopf:disabled{opacity:.45;cursor:default;transform:none}
+.knopfreihe{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.rueck{font-weight:700;min-height:26px;margin-top:14px}
+.rueck.gut{color:var(--gruen)}
+.rueck.schlecht{color:var(--blut)}
+@keyframes wackel{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.wackel{animation:wackel .3s}
+
+/* 1 Reagenzglas */
+.glas-layout{display:grid;grid-template-columns:240px 1fr;gap:30px;align-items:center}
+@media(max-width:700px){.glas-layout{grid-template-columns:1fr}.glas-layout .buehne{max-width:260px;margin:0 auto}}
+#plasmaSchicht{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform 3.2s cubic-bezier(.3,.1,.3,1)}
+#mischSchicht{transition:opacity 3.2s}
+#glasSvg.getrennt #plasmaSchicht{transform:scaleY(1)}
+#glasSvg.getrennt #mischSchicht{opacity:0}
+.glas-label{opacity:0;transition:opacity .6s 3s}
+#glasSvg.getrennt .glas-label{opacity:1}
+.sinkt{animation:sinken 3.2s ease-in forwards;animation-play-state:paused}
+#glasSvg.getrennt .sinkt{animation-play-state:running}
+@keyframes sinken{to{transform:translateY(150px);opacity:0}}
+.anteil{display:flex;height:34px;border:2px solid var(--tinte);margin:14px 0 6px;font-weight:700;font-size:.85rem}
+.anteil div{display:flex;align-items:center;justify-content:center}
+.anteil .p{background:var(--plasma);flex:56}
+.anteil .f{background:var(--blut);color:#fff;flex:44}
+.liter{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.flasche{width:30px;height:52px;border:2px solid var(--tinte);border-radius:6px 6px 4px 4px;position:relative;overflow:hidden;background:#fff}
+.flasche i{position:absolute;left:0;right:0;bottom:0;background:var(--blut);transition:height .3s}
+input[type=range]{width:100%;accent-color:var(--blut);height:26px}
+.wert{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:900;color:var(--blut);line-height:1.1}
+
+/* 2 Silbenrätsel */
+.silben{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
+.silbe{font-weight:700;font-size:1.05rem;padding:10px 14px;border:2px solid var(--tinte);border-radius:3px;background:#fffaf0;cursor:pointer;transition:transform .15s,background .15s,opacity .2s;color:var(--tinte)}
+.silbe:hover{transform:translateY(-3px);background:var(--plasma-hell)}
+.silbe.gewaehlt{background:var(--plasma);transform:translateY(-3px)}
+.silbe.weg{opacity:.22;pointer-events:none;text-decoration:line-through}
+.baustelle{min-height:56px;border:2px dashed var(--tinte-hell);border-radius:4px;display:flex;align-items:center;padding:8px 16px;font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600;background:rgba(255,255,255,.5)}
+.baustelle .leer{font-family:'Karla',sans-serif;font-size:1rem;font-weight:400;font-style:italic;color:var(--tinte-hell)}
+.gefunden-liste{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.gefunden-liste{grid-template-columns:1fr}}
+.gefunden-liste li{border:2px solid var(--tinte);padding:10px 12px;background:rgba(255,255,255,.4);display:flex;gap:10px;align-items:center;min-height:52px;color:var(--tinte-hell)}
+.gefunden-liste li.ok{background:var(--gruen-hell);color:var(--tinte);font-weight:700}
+.gefunden-liste svg{width:34px;height:34px;flex:none}
+
+/* 3 Blutstrom */
+#strom svg text{font-family:'Karla',sans-serif}
+.zelle{cursor:pointer}
+.zelle:hover{filter:brightness(1.12) drop-shadow(0 0 4px rgba(255,255,255,.9))}
+.zelle.markiert{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px var(--lila))}
+.legende{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:700px){.legende{grid-template-columns:1fr 1fr}}
+.legende button{width:100%;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1.5px solid var(--tinte);border-radius:3px;background:rgba(255,255,255,.6);cursor:pointer;font-weight:700;font-size:.9rem;color:var(--tinte);text-align:left}
+.legende button:hover{background:#fff}
+.legende button.gesehen{background:var(--gruen-hell)}
+.legende button.aktiv{outline:3px solid var(--lila)}
+.legende svg{width:26px;height:26px;flex:none}
+.steckbrief h3{font-size:1.5rem;margin-bottom:2px}
+.steckbrief .rolle{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tinte-hell);font-weight:700;margin:0 0 12px}
+.steckbrief dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.steckbrief dt{font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--tinte-hell);padding-top:2px}
+.steckbrief dd{margin:0}
+.fortschritt{font-size:.9rem;font-weight:700;margin:12px 0 6px;color:var(--tinte-hell)}
+.balken{height:9px;background:var(--papier-tief);border:1.5px solid var(--tinte)}
+.balken i{display:block;height:100%;background:var(--blut);width:0;transition:width .35s}
+.pause{position:absolute;top:10px;right:10px}
+.strom-wrap{position:relative}
+
+/* 4 Größe & Anzahl */
+.tabs{display:flex;gap:0;margin-bottom:14px;border:2px solid var(--tinte);width:max-content;max-width:100%}
+.tabs button{border:0;background:#fffaf0;padding:8px 16px;font-weight:700;cursor:pointer;color:var(--tinte)}
+.tabs button[aria-selected="true"]{background:var(--tinte);color:var(--papier)}
+.punkte{display:grid;grid-template-columns:repeat(40,1fr);gap:2px}
+.punkte i{display:block;aspect-ratio:1;border-radius:50%;background:var(--blut-hell)}
+.punkte i.p{background:#a970c4;transform:scale(.6)}
+.punkte i.w{background:var(--lila);transform:scale(1.9);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--lila);position:relative;z-index:1}
+.zaehl{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:.92rem}
+.zaehl span{display:flex;align-items:center;gap:6px}
+.zaehl i{width:12px;height:12px;border-radius:50%;display:inline-block}
+
+/* 5 rote Blutzelle */
+.rbc-buehne{background:radial-gradient(circle at 50% 50%,#fff7e6,#f2dfc4);min-height:280px;display:flex;align-items:center;justify-content:center}
+#rbcDreh{transition:none}
+.sauerstoff circle{transition:opacity .4s}
+.bau-funktion{display:grid;gap:12px}
+.bf{display:grid;grid-template-columns:1fr 30px 1fr;align-items:center;gap:8px;border:2px solid var(--tinte);background:#fffaf0;padding:10px 12px;box-shadow:4px 4px 0 var(--schatten);font-size:.94rem}
+.bf .pf{font-family:'Fraunces',serif;font-weight:900;font-size:1.5rem;text-align:center;color:var(--blut)}
+.bf b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tinte-hell)}
+@media(max-width:520px){.bf{grid-template-columns:1fr}.bf .pf{transform:rotate(90deg)}}
+.schalter{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:700;cursor:pointer}
+.schalter input{width:22px;height:22px;accent-color:var(--blut)}
+
+/* 6 Fresszelle */
+.spiel{position:relative;border:2px solid var(--tinte);border-radius:4px;overflow:hidden;box-shadow:9px 9px 0 var(--schatten);background:#f7dccb;touch-action:none}
+.spiel canvas{display:block;width:100%;height:380px;cursor:crosshair}
+.spiel-hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;font-weight:700}
+.spiel-hud span{background:rgba(255,250,240,.9);border:2px solid var(--tinte);padding:4px 10px}
+.spiel-ende{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(58,22,32,.55);padding:20px}
+.spiel-ende.an{display:flex}
+.spiel-ende .karte{max-width:460px}
+.spiel-start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,250,240,.55)}
+.spiel-start.aus{display:none}
+
+/* 7 Gerinnung */
+.schritte{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.schritte button{width:42px;height:42px;border:2px solid var(--tinte);border-radius:50%;background:#fffaf0;font-weight:900;font-family:'Fraunces',serif;font-size:1.1rem;cursor:pointer;color:var(--tinte)}
+.schritte button[aria-current="step"]{background:var(--blut);color:#fff}
+.g-layer{transition:opacity .6s}
+#gerinnSvg .g-layer{opacity:0}
+#gerinnSvg[data-s="1"] .s1,#gerinnSvg[data-s="2"] .s1,#gerinnSvg[data-s="3"] .s1,#gerinnSvg[data-s="4"] .s1{opacity:1}
+#gerinnSvg[data-s="2"] .s2,#gerinnSvg[data-s="3"] .s2,#gerinnSvg[data-s="4"] .s2{opacity:1}
+#gerinnSvg[data-s="1"] .s1only{opacity:1}
+#gerinnSvg[data-s="3"] .s3,#gerinnSvg[data-s="4"] .s3,#gerinnSvg[data-s="5"] .s3x{opacity:1}
+#gerinnSvg[data-s="4"] .s4{opacity:1}
+#gerinnSvg[data-s="5"] .s5{opacity:1}
+#gerinnSvg[data-s="0"] .s0,#gerinnSvg[data-s="5"] .s0x{opacity:1}
+.burst{transform-box:fill-box;transform-origin:center;animation:platzen 1.4s ease-out infinite}
+@keyframes platzen{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.8);opacity:0}}
+.tropfen{animation:tropf 2.4s ease-in infinite}
+@keyframes tropf{0%{transform:translateY(0);opacity:1}100%{transform:translateY(26px);opacity:0}}
+.fluss{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:12px}
+.fluss .platz{border:2px dashed var(--tinte-hell);min-height:44px;padding:8px 12px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.4);font-weight:700}
+.fluss .platz.voll{border-style:solid;border-color:var(--tinte);background:#fffaf0}
+.fluss .platz .n{font-family:'Fraunces',serif;font-weight:900;color:var(--blut-hell)}
+.fluss .pfeil{text-align:center;line-height:1;font-size:1.2rem;color:var(--tinte-hell);padding:2px 0}
+.karten-pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.karten-pool button{border:2px solid var(--tinte);background:#fffaf0;padding:8px 12px;font-weight:700;cursor:pointer;text-align:left;color:var(--tinte);font-size:.92rem;box-shadow:3px 3px 0 var(--schatten)}
+.karten-pool button:hover{background:var(--plasma-hell)}
+
+/* 8 Plasma sortieren */
+.sortier{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+@media(max-width:640px){.sortier{grid-template-columns:1fr}}
+.korb{border:2px solid var(--tinte);border-radius:4px;padding:14px;min-height:150px;cursor:pointer;box-shadow:6px 6px 0 var(--schatten);text-align:left;font:inherit;color:var(--tinte);display:block;width:100%}
+.korb.plasma{background:linear-gradient(180deg,#fbeab0,#f2cf5e)}
+.korb.fest{background:linear-gradient(180deg,#f3b4ac,#e4574f)}
+.korb.bereit{outline:4px dashed var(--lila);outline-offset:3px}
+.korb h3{margin:0 0 8px}
+.korb .inhalt-korb{display:flex;flex-wrap:wrap;gap:6px}
+.korb .inhalt-korb span{background:rgba(255,255,255,.75);border:1.5px solid var(--tinte);padding:3px 8px;font-size:.88rem;font-weight:700}
+.stoffe{display:flex;flex-wrap:wrap;gap:8px}
+.stoff{border:2px solid var(--tinte);background:#fffaf0;padding:8px 12px;font-weight:700;cursor:pointer;border-radius:999px;color:var(--tinte);font-size:.95rem;transition:transform .15s}
+.stoff:hover{transform:translateY(-2px)}
+.stoff.gewaehlt{background:var(--lila);color:#fff;transform:translateY(-3px)}
+
+/* 9 Rechnen */
+.rechen input[type=text]{font:inherit;font-size:1.1rem;padding:10px 12px;border:2px solid var(--tinte);border-radius:3px;width:100%;max-width:360px;background:#fff;color:var(--tinte)}
+.messwert{display:flex;justify-content:space-between;gap:12px;font-size:.95rem;padding:8px 0;border-bottom:1px dotted var(--tinte-hell)}
+.messwert b{font-variant-numeric:tabular-nums;text-align:right}
+
+/* 10 Tabellen */
+.tabelle-wrap{overflow-x:auto;border:2px solid var(--tinte);box-shadow:6px 6px 0 var(--schatten);background:#fffaf0}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.93rem}
+th,td{border:1px solid rgba(58,22,32,.35);padding:10px 12px;vertical-align:top;text-align:left}
+thead th{background:var(--tinte);color:var(--papier);font-family:'Fraunces',serif;font-weight:600;font-size:1rem}
+tbody th{background:var(--papier-tief);white-space:nowrap}
+.auf{border:1.5px dashed var(--tinte-hell);background:transparent;padding:6px 10px;cursor:pointer;font-weight:700;color:var(--tinte-hell);width:100%;min-height:40px}
+.auf:hover{background:var(--plasma-hell);color:var(--tinte)}
+td.offen{background:rgba(169,212,122,.22)}
+
+/* Lernliste & Quiz */
+.kc{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--tinte);background:#fffaf0;padding:12px 16px;margin-bottom:10px;box-shadow:4px 4px 0 var(--schatten)}
+.kc.erledigt{background:rgba(169,212,122,.3)}
+.kc input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--gruen);cursor:pointer}
+.kc details{flex:1}
+.kc summary{cursor:pointer;font-weight:700}
+.kc .antwort{margin-top:10px;border-left:5px solid var(--blut-hell);padding-left:12px;font-size:.95rem}
+.kc .antwort a{color:var(--lila);font-weight:700}
+.frage{border:2px solid var(--tinte);background:#fffaf0;padding:16px 18px;margin-bottom:14px;box-shadow:4px 4px 0 var(--schatten)}
+.frage p{margin:0 0 10px;font-weight:700}
+.optionen{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.optionen{grid-template-columns:1fr}}
+.optionen button{border:1.5px solid var(--tinte);background:#fff;padding:9px 12px;text-align:left;cursor:pointer;font-size:.95rem;color:var(--tinte)}
+.optionen button:hover:not(:disabled){background:var(--plasma-hell)}
+.optionen button.richtig{background:var(--gruen-hell);font-weight:700}
+.optionen button.falsch{background:#f3b8b2}
+.optionen button:disabled{cursor:default}
+.erkl{font-size:.9rem;margin-top:10px;color:var(--tinte-hell)}
+.punktestand{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:900}
+
+footer{border-top:3px double var(--tinte-hell);padding-top:20px;font-size:.86rem;color:var(--tinte-hell)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- Gemeinsame Zeichnungen -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="gRbc" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#b8242e"/>
+      <stop offset=".32" stop-color="#d23c3c"/>
+      <stop offset=".62" stop-color="#ee6b5c"/>
+      <stop offset=".86" stop-color="#d83e3e"/>
+      <stop offset="1" stop-color="#9e1c26"/>
+    </radialGradient>
+    <radialGradient id="gRbcO2" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#d8333a"/>
+      <stop offset=".32" stop-color="#ec4d45"/>
+      <stop offset=".62" stop-color="#ff8a70"/>
+      <stop offset=".86" stop-color="#f05146"/>
+      <stop offset="1" stop-color="#c42630"/>
+    </radialGradient>
+    <linearGradient id="gRbcSeite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f07a68"/>
+      <stop offset=".5" stop-color="#d23c3c"/>
+      <stop offset="1" stop-color="#951a24"/>
+    </linearGradient>
+    <radialGradient id="gWbc" cx="40%" cy="38%" r="65%">
+      <stop offset="0" stop-color="#faf4fd"/>
+      <stop offset="1" stop-color="#cdb8e8"/>
+    </radialGradient>
+    <radialGradient id="gKern" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#8d63c8"/>
+      <stop offset="1" stop-color="#4a2b7a"/>
+    </radialGradient>
+    <radialGradient id="gPlt" cx="40%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#ead0f0"/>
+      <stop offset="1" stop-color="#b07ec6"/>
+    </radialGradient>
+    <linearGradient id="gPlasma" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbe7a2"/>
+      <stop offset=".5" stop-color="#f6d878"/>
+      <stop offset="1" stop-color="#f0c65a"/>
+    </linearGradient>
+    <g id="rbc">
+      <circle r="48" fill="url(#gRbc)" stroke="#8a1620" stroke-width="2"/>
+      <ellipse cx="-16" cy="-22" rx="15" ry="6" fill="#fff" opacity=".28" transform="rotate(-32 -16 -22)"/>
+    </g>
+    <g id="rbcSeite">
+      <path d="M-48 0C-48-17-31-19-18-12C-8-7 8-7 18-12C31-19 48-17 48 0C48 17 31 19 18 12C8 7-8 7-18 12C-31 19-48 17-48 0Z" fill="url(#gRbcSeite)" stroke="#8a1620" stroke-width="2"/>
+      <ellipse cx="-30" cy="-9" rx="9" ry="3" fill="#fff" opacity=".3"/>
+    </g>
+    <g id="wbc">
+      <path id="wbcRand" d="" fill="url(#gWbc)" stroke="#7d5fae" stroke-width="2.2"/>
+      <g fill="url(#gKern)" stroke="#3d2266" stroke-width="1.5">
+        <ellipse cx="-15" cy="-4" rx="15" ry="13"/>
+        <ellipse cx="5" cy="-15" rx="13" ry="11"/>
+        <ellipse cx="13" cy="9" rx="14" ry="12"/>
+      </g>
+      <g fill="#9b7cc7" opacity=".7">
+        <circle cx="-26" cy="20" r="2.5"/><circle cx="-6" cy="27" r="2"/><circle cx="26" cy="-14" r="2.2"/><circle cx="-30" cy="-22" r="2"/><circle cx="20" cy="28" r="2.4"/><circle cx="-14" cy="-30" r="2"/>
+      </g>
+    </g>
+    <g id="plt">
+      <path d="M-40-8C-38-30-10-42 12-36C34-30 44-10 38 10C32 32 6 42-16 36C-36 30-42 12-40-8Z" fill="url(#gPlt)" stroke="#7f4a98" stroke-width="5"/>
+      <g fill="#7f4a98"><circle cx="-10" cy="-8" r="7"/><circle cx="12" cy="4" r="6"/><circle cx="-4" cy="16" r="5"/><circle cx="10" cy="-18" r="4"/></g>
+    </g>
+    <g id="pltAktiv">
+      <path d="M0-46L10-22 38-34 24-8 48 6 20 14 28 42 4 24-16 44-14 18-44 22-24 2-46-18-18-16-20-42Z" fill="url(#gPlt)" stroke="#7f4a98" stroke-width="5" stroke-linejoin="round"/>
+      <g fill="#7f4a98"><circle cx="-6" cy="-4" r="7"/><circle cx="10" cy="6" r="6"/></g>
+    </g>
+  </defs>
+</svg>
+
+<div class="sprache" role="group" aria-label="Sprache / Language">
+  <button type="button" data-lang="de" aria-pressed="true">DE</button>
+  <button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <p class="kicker"><span class="de">Biologie · Klasse 7 · Blutkreislauf und Atmung</span><span class="en">Biology · Year 7 · Circulation and breathing</span></p>
+    <h1 class="de">Blut: mehr als ein <span class="rot">roter Saft</span></h1>
+    <h1 class="en">Blood: more than a <span class="rot">red juice</span></h1>
+    <p class="de">Etwa sechs Liter Blut fließen durch den Körper eines Erwachsenen. Für das bloße Auge sieht Blut einheitlich rot aus. Unter dem Mikroskop zeigt sich aber: Blut besteht aus vielen verschiedenen Bestandteilen, und jeder hat eine ganz besondere Aufgabe. Hier entdeckst du sie Schritt für Schritt.</p>
+    <p class="en">About six litres of blood flow through an adult's body. To the naked eye, blood looks evenly red. Under the microscope, however, it turns out that blood is made of many different components, and each one has a special job. Here you discover them step by step.</p>
+    <nav class="inhalt" aria-label="Inhalt">
+      <a href="#glas"><span class="de">Reagenzglas</span><span class="en">Test tube</span></a>
+      <a href="#raetsel"><span class="de">Silbenrätsel</span><span class="en">Syllable puzzle</span></a>
+      <a href="#strom"><span class="de">Blutstrom</span><span class="en">Bloodstream</span></a>
+      <a href="#groesse"><span class="de">Größe & Anzahl</span><span class="en">Size & number</span></a>
+      <a href="#rot"><span class="de">Rote Blutzellen</span><span class="en">Red blood cells</span></a>
+      <a href="#weiss"><span class="de">Weiße Blutzellen</span><span class="en">White blood cells</span></a>
+      <a href="#gerinnung"><span class="de">Blutgerinnung</span><span class="en">Blood clotting</span></a>
+      <a href="#plasma"><span class="de">Blutplasma</span><span class="en">Blood plasma</span></a>
+      <a href="#rechnen"><span class="de">Rechnen</span><span class="en">Calculate</span></a>
+      <a href="#tabellen"><span class="de">Arbeitsblatt</span><span class="en">Worksheet</span></a>
+      <a href="#kannich"><span class="de">Lernliste</span><span class="en">Checklist</span></a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </div>
+  <div class="hero-zellen" aria-hidden="true">
+    <svg viewBox="0 0 220 220">
+      <use href="#rbc" transform="translate(80 80) scale(.95)"/>
+      <use href="#rbcSeite" transform="translate(150 150) rotate(-25) scale(.8)"/>
+      <use href="#wbc" transform="translate(160 62) scale(.62)"/>
+      <use href="#plt" transform="translate(60 168) scale(.32)"/>
+      <use href="#plt" transform="translate(196 118) scale(.24) rotate(40)"/>
+      <use href="#rbc" transform="translate(40 130) scale(.45)"/>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 Reagenzglas -->
+<section id="glas">
+  <div class="sec-kopf"><span class="nr">01</span><h2><span class="de">Blut im Reagenzglas</span><span class="en">Blood in a test tube</span></h2></div>
+  <p class="sec-intro de">Lässt man Blut (mit einem Mittel gegen das Gerinnen) einige Zeit im Reagenzglas stehen, trennt es sich in zwei Schichten. Probier es aus!</p>
+  <p class="sec-intro en">If you leave blood (with an agent that stops clotting) standing in a test tube for a while, it separates into two layers. Try it!</p>
+  <div class="glas-layout">
+    <div class="buehne">
+      <svg id="glasSvg" viewBox="0 0 220 420" role="img" aria-labelledby="glasTitel">
+        <title id="glasTitel">Reagenzglas mit Blut / test tube with blood</title>
+        <defs>
+          <clipPath id="glasClip"><path d="M70 40H150V340A40 40 0 0 1 70 340Z"/></clipPath>
+        </defs>
+        <g clip-path="url(#glasClip)">
+          <rect x="60" y="44" width="100" height="340" fill="#9d1d27"/>
+          <rect id="plasmaSchicht" x="60" y="44" width="100" height="168" fill="url(#gPlasma)"/>
+          <rect x="60" y="210" width="100" height="4" fill="#fff6ea" class="glas-label"/>
+          <rect id="mischSchicht" x="60" y="44" width="100" height="340" fill="#a8222c"/>
+          <g fill="#7c121b" opacity=".75">
+            <circle class="sinkt" cx="82" cy="70" r="5"/><circle class="sinkt" cx="120" cy="95" r="4"/><circle class="sinkt" cx="98" cy="125" r="5"/>
+            <circle class="sinkt" cx="135" cy="60" r="4"/><circle class="sinkt" cx="110" cy="160" r="5"/><circle class="sinkt" cx="85" cy="185" r="4"/>
+            <circle class="sinkt" cx="140" cy="140" r="5"/><circle class="sinkt" cx="105" cy="80" r="3"/>
+          </g>
+        </g>
+        <path d="M70 30V340A40 40 0 0 0 150 340V30" fill="none" stroke="#3a1620" stroke-width="4"/>
+        <path d="M62 30H158" stroke="#3a1620" stroke-width="5" stroke-linecap="round"/>
+        <path d="M80 60V320" stroke="#fff" stroke-width="5" opacity=".45" stroke-linecap="round"/>
+        <g class="glas-label" font-family="Karla,sans-serif" font-weight="700" font-size="13" fill="#3a1620">
+          <path d="M152 130H170" stroke="#3a1620" stroke-width="2"/>
+          <text x="172" y="126" class="de">Plasma</text><text x="172" y="126" class="en">plasma</text>
+          <text x="172" y="142">56 %</text>
+          <path d="M152 290H170" stroke="#3a1620" stroke-width="2"/>
+          <text x="172" y="286" class="de">fest</text><text x="172" y="286" class="en">solid</text>
+          <text x="172" y="302">44 %</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="karte">
+        <p class="de"><b>Oben: Blutplasma</b> (gelblich, flüssig, etwa 56 %). Es besteht überwiegend aus Wasser. Darin sind viele Stoffe gelöst.</p>
+        <p class="en"><b>Top: blood plasma</b> (yellowish, liquid, about 56 %). It is mostly water, with many substances dissolved in it.</p>
+        <p class="de"><b>Unten: feste Bestandteile</b> (rot, etwa 44 %): rote Blutzellen, weiße Blutzellen und Blutplättchen. Weiße Blutzellen und Blutplättchen bilden eine ganz dünne, weißliche Schicht direkt über den roten Blutzellen.</p>
+        <p class="en"><b>Bottom: solid components</b> (red, about 44 %): red blood cells, white blood cells and platelets. White blood cells and platelets form a very thin, whitish layer just above the red blood cells.</p>
+        <div class="anteil" aria-hidden="true"><div class="p"><span class="de">flüssig 56 %</span><span class="en">liquid 56 %</span></div><div class="f"><span class="de">fest 44 %</span><span class="en">solid 44 %</span></div></div>
+        <div class="knopfreihe">
+          <button class="knopf" id="glasStart" type="button"><span class="de">Stehen lassen ⏳</span><span class="en">Let it stand ⏳</span></button>
+          <button class="knopf zweit" id="glasReset" type="button"><span class="de">Neu mischen</span><span class="en">Mix again</span></button>
+        </div>
+      </div>
+      <div class="karte" style="margin-top:22px">
+        <h3><span class="de">Wie viel Blut hast du?</span><span class="en">How much blood do you have?</span></h3>
+        <p class="de">Faustregel: etwa 75 Milliliter Blut pro Kilogramm Körpermasse. Stell deine Körpermasse ein:</p>
+        <p class="en">Rule of thumb: about 75 millilitres of blood per kilogram of body mass. Set your body mass:</p>
+        <label for="masse" class="hinweis"><span class="de">Körpermasse</span><span class="en">Body mass</span>: <b id="masseWert">45</b> kg</label>
+        <input type="range" id="masse" min="20" max="100" step="1" value="45">
+        <div class="wert" id="blutLiter" aria-live="polite">3,4 L</div>
+        <div class="liter" id="flaschen" aria-hidden="true"></div>
+        <p class="hinweis de">Jede Flasche = 1 Liter. Ein Erwachsener (ca. 80 kg) hat etwa 6 Liter. Verliert ein Erwachsener mehr als einen Liter Blut, besteht Lebensgefahr.</p>
+        <p class="hinweis en">Each bottle = 1 litre. An adult (about 80 kg) has about 6 litres. If an adult loses more than one litre of blood, their life is in danger.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 Silbenrätsel -->
+<section id="raetsel">
+  <div class="sec-kopf"><span class="nr">02</span><h2><span class="de">Das Silbenrätsel vom Arbeitsblatt</span><span class="en">The syllable puzzle from the worksheet</span></h2></div>
+  <p class="sec-intro de">Bilde aus den Silben die vier Bestandteile des Blutes. Tippe die Silben in der richtigen Reihenfolge an. Jede Silbe darf nur einmal benutzt werden.</p>
+  <p class="sec-intro en">This puzzle is from the German worksheet, so the words are German. Tap the syllables in the right order to build the four components of blood. Each syllable can be used only once. The English name appears when you solve a word.</p>
+  <div class="karte">
+    <div class="silben" id="silben"></div>
+    <div class="baustelle" id="baustelle" aria-live="polite"></div>
+    <div class="knopfreihe">
+      <button class="knopf zweit" type="button" id="silbeZurueck"><span class="de">↶ Letzte Silbe weg</span><span class="en">↶ Remove last syllable</span></button>
+      <button class="knopf zweit" type="button" id="silbeNeu"><span class="de">Rätsel neu starten</span><span class="en">Restart puzzle</span></button>
+    </div>
+    <div class="rueck" id="silbenRueck" aria-live="polite"></div>
+    <ul class="gefunden-liste" id="gefunden"></ul>
+  </div>
+</section>
+
+<!-- 3 Blutstrom -->
+<section id="strom">
+  <div class="sec-kopf"><span class="nr">03</span><h2><span class="de">Ein Blick in ein Blutgefäß</span><span class="en">A look inside a blood vessel</span></h2></div>
+  <p class="sec-intro de">Hier siehst du stark vergrößert, was in einem Blutgefäß unterwegs ist. Das Plasma ist gelb gezeichnet, damit du die Zellen besser erkennst. Tippe auf die Zellen oder auf das Plasma und lies den Steckbrief. Findest du alle vier Bestandteile?</p>
+  <p class="sec-intro en">Here you see, highly magnified, what travels through a blood vessel. The plasma is drawn yellow so the cells are easier to see. Tap the cells or the plasma and read the profile. Can you find all four components?</p>
+  <div class="zwei breit-links">
+    <div>
+      <div class="buehne strom-wrap" style="padding:10px">
+        <svg id="stromSvg" viewBox="0 0 1000 340" role="img" aria-label="Blutgefäß mit Blutzellen / blood vessel with blood cells">
+          <rect id="stromPlasma" x="0" y="40" width="1000" height="260" fill="url(#gPlasma)" style="cursor:pointer"/>
+          <g id="stromZellen"></g>
+          <path d="M0 0H1000V44C800 54 600 30 400 42S100 50 0 40Z" fill="#e9a39a" stroke="#b5675e" stroke-width="3"/>
+          <path d="M0 340H1000V298C800 288 600 310 400 298S100 290 0 300Z" fill="#e9a39a" stroke="#b5675e" stroke-width="3"/>
+          <g fill="#d98a80" opacity=".8">
+            <ellipse cx="90" cy="22" rx="40" ry="8"/><ellipse cx="300" cy="20" rx="46" ry="8"/><ellipse cx="520" cy="18" rx="40" ry="7"/><ellipse cx="760" cy="22" rx="44" ry="8"/><ellipse cx="940" cy="20" rx="36" ry="7"/>
+            <ellipse cx="180" cy="320" rx="44" ry="8"/><ellipse cx="420" cy="322" rx="40" ry="7"/><ellipse cx="650" cy="318" rx="46" ry="8"/><ellipse cx="880" cy="320" rx="40" ry="8"/>
+          </g>
+          <text x="16" y="28" font-size="18" font-weight="700" fill="#7a3a44" class="de">Gefäßwand</text>
+          <text x="16" y="28" font-size="18" font-weight="700" fill="#7a3a44" class="en">vessel wall</text>
+          <text x="960" y="332" font-size="22" font-weight="700" fill="#7a3a44" text-anchor="end">→</text>
+        </svg>
+        <button class="knopf zweit pause" type="button" id="stromPause" style="padding:6px 12px;font-size:.85rem;background:#fffaf0"><span class="de">⏸ Pause</span><span class="en">⏸ Pause</span></button>
+      </div>
+      <ul class="legende" id="stromLegende"></ul>
+      <p class="fortschritt" id="stromStand"></p>
+      <div class="balken"><i id="stromBalken"></i></div>
+      <p class="hinweis de">Schau genau hin: In der Mitte des Gefäßes fließt das Blut schneller als am Rand. Weiße Blutzellen rollen oft langsam an der Gefäßwand entlang.</p>
+      <p class="hinweis en">Look closely: blood flows faster in the middle of the vessel than near the wall. White blood cells often roll slowly along the vessel wall.</p>
+    </div>
+    <div class="karte steckbrief" id="steckbrief" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 4 Größe & Anzahl -->
+<section id="groesse">
+  <div class="sec-kopf"><span class="nr">04</span><h2><span class="de">Wie groß? Wie viele?</span><span class="en">How big? How many?</span></h2></div>
+  <p class="sec-intro de">Blutzellen sind winzig. Man misst sie in Mikrometern (µm): 1 µm ist ein tausendstel Millimeter.</p>
+  <p class="sec-intro en">Blood cells are tiny. They are measured in micrometres (µm): 1 µm is one thousandth of a millimetre.</p>
+  <div class="karte">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabGroesse" aria-selected="true" aria-controls="panelGroesse"><span class="de">Größe</span><span class="en">Size</span></button>
+      <button type="button" role="tab" id="tabAnzahl" aria-selected="false" aria-controls="panelAnzahl"><span class="de">Anzahl</span><span class="en">Number</span></button>
+    </div>
+    <div id="panelGroesse" role="tabpanel" aria-labelledby="tabGroesse">
+      <svg viewBox="0 0 640 290" style="width:100%;height:auto" role="img" aria-label="Größenvergleich / size comparison">
+        <g font-family="Karla,sans-serif" fill="#3a1620">
+          <use href="#plt" transform="translate(70 130) scale(.32)"/>
+          <use href="#rbc" transform="translate(200 130) scale(.875)"/>
+          <use href="#wbc" transform="translate(420 130) scale(1.8)"/>
+          <text x="70" y="230" text-anchor="middle" font-weight="700" font-size="15" class="de">Blutplättchen</text>
+          <text x="70" y="230" text-anchor="middle" font-weight="700" font-size="15" class="en">platelet</text>
+          <text x="70" y="248" text-anchor="middle" font-size="14">2–3 µm</text>
+          <text x="200" y="230" text-anchor="middle" font-weight="700" font-size="15" class="de">rote Blutzelle</text>
+          <text x="200" y="230" text-anchor="middle" font-weight="700" font-size="15" class="en">red blood cell</text>
+          <text x="200" y="248" text-anchor="middle" font-size="14">7 µm</text>
+          <text x="420" y="236" text-anchor="middle" font-weight="700" font-size="15" class="de">weiße Blutzelle</text>
+          <text x="420" y="236" text-anchor="middle" font-weight="700" font-size="15" class="en">white blood cell</text>
+          <text x="420" y="254" text-anchor="middle" font-size="14">10–20 µm</text>
+          <path d="M520 272H640" stroke="#3a1620" stroke-width="4"/>
+          <path d="M520 264V280M640 264V280" stroke="#3a1620" stroke-width="3"/>
+          <text x="580" y="262" text-anchor="middle" font-weight="700" font-size="14">10 µm</text>
+        </g>
+      </svg>
+      <p class="de">Auf einen Millimeter passen etwa <b>140 rote Blutzellen</b> nebeneinander (1000 µm : 7 µm). Ein Haar ist ungefähr 0,07 mm dick, also so breit wie 10 rote Blutzellen.</p>
+      <p class="en">About <b>140 red blood cells</b> fit side by side across one millimetre (1000 µm : 7 µm). A hair is about 0.07 mm thick, as wide as 10 red blood cells.</p>
+    </div>
+    <div id="panelAnzahl" role="tabpanel" aria-labelledby="tabAnzahl" hidden>
+      <p class="de">So sieht das Verhältnis aus: Auf <b>eine</b> weiße Blutzelle kommen etwa 40 Blutplättchen und fast 800 rote Blutzellen. Jeder Punkt ist eine Zelle.</p>
+      <p class="en">This is the ratio: for <b>one</b> white blood cell there are about 40 platelets and almost 800 red blood cells. Each dot is one cell.</p>
+      <div class="punkte" id="punkte" aria-hidden="true"></div>
+      <div class="zaehl">
+        <span><i style="background:var(--blut-hell)"></i><span class="de">rote Blutzellen: ca. 5 Milliarden pro mL</span><span class="en">red blood cells: about 5 billion per mL</span></span>
+        <span><i style="background:#a970c4"></i><span class="de">Blutplättchen: 200–300 Millionen pro mL</span><span class="en">platelets: 200–300 million per mL</span></span>
+        <span><i style="background:var(--lila)"></i><span class="de">weiße Blutzellen: 5–8 Millionen pro mL</span><span class="en">white blood cells: 5–8 million per mL</span></span>
+      </div>
+      <button class="knopf zweit" type="button" id="wbcFinden" style="margin-top:14px"><span class="de">Wo ist die weiße Blutzelle?</span><span class="en">Where is the white blood cell?</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Rote Blutzellen -->
+<section id="rot">
+  <div class="sec-kopf"><span class="nr">05</span><h2><span class="de">Rote Blutzellen: Bau passt zur Funktion</span><span class="en">Red blood cells: structure fits function</span></h2></div>
+  <p class="sec-intro de">Rote Blutzellen (auch rote Blutkörperchen) haben die Form einer Scheibe, die in der Mitte von beiden Seiten eingedellt ist. Dreh die Zelle mit dem Regler: von oben (Vogelperspektive) bis zur Seitenansicht.</p>
+  <p class="sec-intro en">Red blood cells (also called erythrocytes) are shaped like a disc that is dented in the middle on both sides. Turn the cell with the slider: from the top view (bird's-eye view) to the side view.</p>
+  <div class="zwei">
+    <div>
+      <div class="buehne rbc-buehne">
+        <svg viewBox="-120 -120 240 240" style="max-width:320px" role="img" aria-label="Rote Blutzelle / red blood cell">
+          <g id="rbcDreh">
+            <g id="rbcOben"><circle r="96" id="rbcScheibe" fill="url(#gRbc)" stroke="#8a1620" stroke-width="3"/><ellipse cx="-32" cy="-46" rx="28" ry="11" fill="#fff" opacity=".28" transform="rotate(-32 -32 -46)"/></g>
+          </g>
+          <g id="rbcProfil" opacity="0"><use href="#rbcSeite" transform="scale(2)"/></g>
+          <g class="sauerstoff" fill="#5b8cff" stroke="#fff" stroke-width="2">
+            <circle cx="-60" cy="-40" r="7"/><circle cx="-20" cy="-70" r="7"/><circle cx="40" cy="-55" r="7"/><circle cx="70" cy="-5" r="7"/>
+            <circle cx="50" cy="50" r="7"/><circle cx="-10" cy="68" r="7"/><circle cx="-66" cy="30" r="7"/><circle cx="10" cy="-20" r="7"/>
+          </g>
+        </svg>
+      </div>
+      <label for="drehRegler" class="hinweis" style="display:block;margin-top:14px"><span class="de">Ansicht drehen</span><span class="en">Turn view</span>: <b id="drehText"></b></label>
+      <input type="range" id="drehRegler" min="0" max="90" value="0">
+      <label class="schalter"><input type="checkbox" id="o2Schalter"> <span class="de">Mit Sauerstoff beladen (in der Lunge)</span><span class="en">Load with oxygen (in the lungs)</span></label>
+      <p class="hinweis de">Mit Sauerstoff beladenes Hämoglobin ist hellrot, ohne Sauerstoff ist es dunkler rot.</p>
+      <p class="hinweis en">Haemoglobin loaded with oxygen is bright red; without oxygen it is a darker red.</p>
+    </div>
+    <div>
+      <div class="bau-funktion">
+        <div class="bf"><div><b><span class="de">Bau</span><span class="en">Structure</span></b><span class="de">in der Mitte eingedellte Scheibe</span><span class="en">disc dented in the middle</span></div><div class="pf" aria-hidden="true">→</div><div><b><span class="de">Vorteil</span><span class="en">Benefit</span></b><span class="de">größere Oberfläche: mehr Sauerstoff kann aufgenommen und abgegeben werden</span><span class="en">larger surface: more oxygen can be taken up and released</span></div></div>
+        <div class="bf"><div><b><span class="de">Bau</span><span class="en">Structure</span></b><span class="de">kein Zellkern</span><span class="en">no nucleus</span></div><div class="pf" aria-hidden="true">→</div><div><b><span class="de">Vorteil</span><span class="en">Benefit</span></b><span class="de">der freie Platz ist mit Hämoglobin gefüllt: mehr Hämoglobin, mehr Sauerstoff</span><span class="en">the free space is filled with haemoglobin: more haemoglobin, more oxygen</span></div></div>
+        <div class="bf"><div><b><span class="de">Bau</span><span class="en">Structure</span></b><span class="de">roter Blutfarbstoff Hämoglobin</span><span class="en">red pigment haemoglobin</span></div><div class="pf" aria-hidden="true">→</div><div><b><span class="de">Funktion</span><span class="en">Function</span></b><span class="de">bindet Sauerstoff und gibt ihn wieder ab; gibt dem Blut die rote Farbe</span><span class="en">binds oxygen and releases it again; gives blood its red colour</span></div></div>
+        <div class="bf"><div><b><span class="de">Nachteil</span><span class="en">Drawback</span></b><span class="de">ohne Zellkern nur ca. 110 Tage Lebensdauer</span><span class="en">without a nucleus only about 110 days of life</span></div><div class="pf" aria-hidden="true">→</div><div><b><span class="de">Folge</span><span class="en">So</span></b><span class="de">werden laufend neu gebildet, im roten Knochenmark</span><span class="en">they are constantly replaced, made in the red bone marrow</span></div></div>
+      </div>
+      <p class="merk de"><b>Merke:</b> Rote Blutzellen transportieren Sauerstoff (und helfen beim Transport von Kohlenstoffdioxid). Sie werden nur passiv vom Blutstrom mitgenommen.</p>
+      <p class="merk en"><b>Remember:</b> red blood cells transport oxygen (and help to transport carbon dioxide). They are carried passively by the bloodstream.</p>
+      <details class="profi">
+        <summary><span class="de">Tipp fürs Arbeitsblatt: Skizze</span><span class="en">Worksheet tip: sketch</span></summary>
+        <p class="de">Zeichne zwei Ansichten: von oben einen Kreis mit hellerem Rand und dunklerer Mitte, von der Seite eine Form wie ein Knochen oder eine Hantel (an den Rändern dick, in der Mitte dünn). Vergleiche wie „ein Sitzsack“ oder „ein Donut ohne Loch“ helfen beim Merken, im Test schreibst du aber die Fachbeschreibung.</p>
+        <p class="en">Draw two views: from the top, a circle with a lighter rim and darker middle; from the side, a shape like a dog bone or dumbbell (thick at the edges, thin in the middle). Comparisons like "a bean bag" or "a doughnut without a hole" help you remember, but in a test write the scientific description.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 6 Weiße Blutzellen -->
+<section id="weiss">
+  <div class="sec-kopf"><span class="nr">06</span><h2><span class="de">Weiße Blutzellen: die Abwehr</span><span class="en">White blood cells: the defence</span></h2></div>
+  <div class="zwei breit-links">
+    <div>
+      <div class="spiel" id="spiel">
+        <canvas id="spielCanvas" tabindex="0" aria-label="Spiel: Steuere die Fresszelle mit Maus, Finger oder Pfeiltasten zu den Bakterien / Game: steer the phagocyte with mouse, finger or arrow keys"></canvas>
+        <div class="spiel-hud" aria-live="polite"><span id="spielZahl"></span><span id="spielZeit"></span></div>
+        <div class="spiel-start" id="spielStart"><button class="knopf" type="button" id="spielLos"><span class="de">▶ Fresszelle spielen</span><span class="en">▶ Play phagocyte</span></button></div>
+        <div class="spiel-ende" id="spielEnde"><div class="karte" id="spielEndeText"></div></div>
+      </div>
+      <p class="hinweis de">Steuerung: Maus bewegen, mit dem Finger tippen und ziehen oder Pfeiltasten. Die weiße Blutzelle kriecht zu den Bakterien (grün) und frisst sie.</p>
+      <p class="hinweis en">Controls: move the mouse, tap and drag with your finger, or use the arrow keys. The white blood cell crawls to the bacteria (green) and eats them.</p>
+    </div>
+    <div class="karte">
+      <p class="de">Weiße Blutzellen (auch weiße Blutkörperchen) sind <b>viel seltener</b> als rote, aber <b>größer</b> (etwa 10–20 µm). Unter dem Mikroskop erkennt man sie erst, wenn man sie anfärbt.</p>
+      <p class="en">White blood cells (also called leukocytes) are <b>much rarer</b> than red ones, but <b>larger</b> (about 10–20 µm). Under the microscope you can only see them once they are stained.</p>
+      <ul>
+        <li class="de">Sie haben einen <b>Zellkern</b>, aber <b>kein Hämoglobin</b>.</li>
+        <li class="en">They have a <b>nucleus</b>, but <b>no haemoglobin</b>.</li>
+        <li class="de">Es gibt verschiedene Arten. Ihre Bildung beginnt im roten Knochenmark und wird oft an anderen Stellen im Körper fortgesetzt.</li>
+        <li class="en">There are different kinds. They start forming in the red bone marrow, and often finish developing elsewhere in the body.</li>
+        <li class="de">Aufgabe: <b>Abwehr von Krankheitserregern und Fremdkörpern</b>.</li>
+        <li class="en">Job: <b>defence against pathogens and foreign bodies</b>.</li>
+        <li class="de">Einige können ihre Gestalt stark verändern, <b>aktiv kriechen</b> und sogar die Blutgefäße verlassen. Sie fressen Erreger auf und sterben dabei häufig ab.</li>
+        <li class="en">Some can change their shape a lot, <b>crawl actively</b> and even leave the blood vessels. They eat pathogens and often die doing so.</li>
+      </ul>
+      <p class="merk de"><b>Eiter</b> besteht überwiegend aus abgestorbenen weißen Blutzellen.</p>
+      <p class="merk en"><b>Pus</b> consists mostly of dead white blood cells.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 Gerinnung -->
+<section id="gerinnung">
+  <div class="sec-kopf"><span class="nr">07</span><h2><span class="de">Blutplättchen und Blutgerinnung</span><span class="en">Platelets and blood clotting</span></h2></div>
+  <p class="sec-intro de">Blutplättchen sind keine ganzen Zellen, sondern <b>Bruchstücke besonderer Zellen</b>: 2–3 µm klein, ohne Zellkern, 200–300 Millionen pro Milliliter. Sie leben nur 8–14 Tage und werden im Knochenmark ständig nachgebildet. Ihre Aufgabe: <b>Wunden verschließen</b>. Geh die Schritte durch:</p>
+  <p class="sec-intro en">Platelets are not whole cells but <b>fragments of special cells</b>: 2–3 µm small, without a nucleus, 200–300 million per millilitre. They live only 8–14 days and are constantly replaced in the bone marrow. Their job: <b>closing wounds</b>. Go through the steps:</p>
+  <div class="zwei breit-links">
+    <div>
+      <div class="buehne" style="padding:10px">
+        <svg id="gerinnSvg" data-s="0" viewBox="0 0 800 400" role="img" aria-label="Wundverschluss / wound closure">
+          <!-- Haut -->
+          <path d="M0 0H800V190H0Z" fill="#f3e2cf"/>
+          <path d="M0 60H800V190H0Z" fill="#e8c9a4"/>
+          <path d="M0 60C200 52 300 66 400 60S650 52 800 60" fill="none" stroke="#c99a6c" stroke-width="3"/>
+          <!-- Gefäß -->
+          <rect x="0" y="210" width="800" height="150" fill="url(#gPlasma)"/>
+          <path d="M0 196H800V214H0Z" fill="#e9a39a"/>
+          <path d="M0 356H800V376H0Z" fill="#e9a39a"/>
+          <g id="gerinnZellen"></g>
+          <!-- Wunde: Lücke in Haut und Gefäßwand -->
+          <g class="g-layer s1"><path d="M356 60L372 70 360 120 384 214H418L440 120 428 70 446 60Z" fill="#e9b39e" stroke="#c97c6a" stroke-width="2"/></g>
+          <!-- austretendes Blut -->
+          <g class="g-layer s1">
+            <path d="M362 66L372 70 362 120 386 214H416L438 120 428 70 440 62C430 50 412 56 400 52S372 50 362 66Z" fill="#c22a2f" opacity=".85"/>
+            <use href="#rbc" transform="translate(395 160) scale(.26)"/><use href="#rbc" transform="translate(410 110) scale(.26)"/><use href="#rbcSeite" transform="translate(388 90) rotate(30) scale(.26)"/><use href="#rbc" transform="translate(402 196) scale(.26)"/>
+          </g>
+          <g class="g-layer s1only"><circle class="tropfen" cx="400" cy="52" r="7" fill="#c22a2f"/></g>
+          <!-- Blutplättchen normal (Schritt 1) -->
+          <g class="g-layer s1only">
+            <use href="#plt" transform="translate(380 190) scale(.14)"/><use href="#plt" transform="translate(420 180) scale(.14)"/><use href="#plt" transform="translate(372 140) scale(.14)"/><use href="#plt" transform="translate(428 130) scale(.14)"/>
+          </g>
+          <!-- Blutplättchen aktiviert (ab Schritt 2) -->
+          <g class="g-layer s2">
+            <use href="#pltAktiv" transform="translate(380 190) scale(.16)"/><use href="#pltAktiv" transform="translate(420 180) scale(.16)"/><use href="#pltAktiv" transform="translate(372 140) scale(.16)"/><use href="#pltAktiv" transform="translate(428 130) scale(.16)"/><use href="#pltAktiv" transform="translate(400 100) scale(.16)"/>
+            <g fill="none" stroke="#b07ec6" stroke-width="2"><circle class="burst" cx="380" cy="190" r="12"/><circle class="burst" cx="420" cy="180" r="12" style="animation-delay:.4s"/><circle class="burst" cx="372" cy="140" r="12" style="animation-delay:.8s"/><circle class="burst" cx="428" cy="130" r="12" style="animation-delay:.2s"/></g>
+          </g>
+          <!-- Fibrinnetz -->
+          <g class="g-layer s3" fill="none" stroke="#fdf6ee" stroke-width="2.2" stroke-linecap="round">
+            <path d="M364 70L436 120M372 64L420 200M430 66L380 196M360 110L440 160M368 160L432 90M376 200L438 104M362 92L426 210M392 60L404 214M366 130L440 128M384 72L370 180M420 74L430 186"/>
+          </g>
+          <!-- eingefangene rote Blutzellen -->
+          <g class="g-layer s4">
+            <use href="#rbc" transform="translate(384 120) scale(.24)"/><use href="#rbc" transform="translate(414 146) scale(.24)"/><use href="#rbcSeite" transform="translate(400 76) rotate(-20) scale(.26)"/><use href="#rbc" transform="translate(392 178) scale(.24)"/><use href="#rbc" transform="translate(422 96) scale(.22)"/><use href="#rbc" transform="translate(374 92) scale(.2)"/>
+            <path d="M364 70L436 120M372 64L420 200M430 66L380 196M360 110L440 160M368 160L432 90" fill="none" stroke="#fdf6ee" stroke-width="2" opacity=".9"/>
+          </g>
+          <!-- Schritt 5: neue Haut + Schorf -->
+          <g class="g-layer s5">
+            <path d="M362 66L372 70 362 120 386 214H416L438 120 428 70 440 62Z" fill="#e8c9a4"/>
+            <path d="M384 196H418V214H384Z" fill="#e9a39a"/>
+            <path d="M372 120H430" stroke="#f0a99a" stroke-width="3"/>
+            <path d="M350 62C356 38 380 30 400 32S446 38 452 62C430 74 372 74 350 62Z" fill="#6e1a1c" stroke="#4a0f12" stroke-width="2"/>
+            <g fill="#8c2a2a"><circle cx="380" cy="50" r="5"/><circle cx="404" cy="44" r="6"/><circle cx="428" cy="52" r="5"/></g>
+          </g>
+          <!-- Beschriftung -->
+          <g font-family="Karla,sans-serif" font-weight="700" font-size="17" fill="#3a1620">
+            <text x="14" y="30" class="de">Haut</text><text x="14" y="30" class="en">skin</text>
+            <text x="14" y="388" class="de">Blutgefäß</text><text x="14" y="388" class="en">blood vessel</text>
+          </g>
+        </svg>
+      </div>
+      <div class="schritte" id="schritte" role="group" aria-label="Schritte / steps"></div>
+      <div class="karte" id="schrittText" aria-live="polite"></div>
+      <div class="knopfreihe"><button class="knopf zweit" type="button" id="schrittZurueck">←</button><button class="knopf" type="button" id="schrittWeiter"><span class="de">Weiter →</span><span class="en">Next →</span></button></div>
+    </div>
+    <div>
+      <div class="karte">
+        <h3><span class="de">Flussdiagramm bauen</span><span class="en">Build the flow chart</span></h3>
+        <p class="de">Aufgabe 5 aus dem Buch: Tippe die Karten in der richtigen Reihenfolge an.</p>
+        <p class="en">Task 5 from the book: tap the cards in the correct order.</p>
+        <div class="karten-pool" id="flussPool"></div>
+        <div class="fluss" id="fluss"></div>
+        <div class="rueck" id="flussRueck" aria-live="polite"></div>
+        <button class="knopf zweit" type="button" id="flussNeu" style="margin-top:8px"><span class="de">Neu mischen</span><span class="en">Shuffle again</span></button>
+      </div>
+      <details class="profi">
+        <summary><span class="de">Aufgabe 6: Bedeutung der Blutgerinnung</span><span class="en">Task 6: why blood clotting matters</span></summary>
+        <p class="de">Durch die Blutgerinnung schließt sich eine Wunde schnell. So verliert der Körper nicht zu viel Blut, und es können weniger Krankheitserreger eindringen. Ist keine Blutgerinnung möglich, lassen sich Wunden nur schwer schließen, und es kann zu großen Blutverlusten kommen. Verliert ein Erwachsener mehr als einen Liter Blut, besteht Lebensgefahr.</p>
+        <p class="en">Clotting closes a wound quickly. This way the body does not lose too much blood, and fewer pathogens can get in. If blood cannot clot, wounds are hard to close and large blood losses can occur. If an adult loses more than one litre of blood, their life is in danger.</p>
+      </details>
+      <details class="profi">
+        <summary><span class="de">Blutplasma oder Blutserum?</span><span class="en">Blood plasma or blood serum?</span></summary>
+        <p class="de"><b>Blutserum</b> ist Blutplasma, dem das Protein entzogen wurde, das für die Bildung von Fibrin nötig ist. Serum kann also nicht mehr gerinnen.</p>
+        <p class="en"><b>Blood serum</b> is blood plasma from which the protein needed to make fibrin has been removed. Serum therefore can no longer clot.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 8 Plasma -->
+<section id="plasma">
+  <div class="sec-kopf"><span class="nr">08</span><h2><span class="de">Was schwimmt im Blutplasma?</span><span class="en">What floats in the blood plasma?</span></h2></div>
+  <p class="sec-intro de">Das Blutplasma ist der flüssige Teil des Blutes und besteht überwiegend aus Wasser. Es ist ein Transportmittel: Darin gelöst sind Stoffe, die der Körper verteilt oder loswerden muss. Sortiere: Tippe zuerst einen Begriff an, dann den passenden Korb.</p>
+  <p class="sec-intro en">Blood plasma is the liquid part of blood and is mostly water. It is a means of transport: dissolved in it are substances the body distributes or needs to get rid of. Sort them: first tap a term, then the matching basket.</p>
+  <div class="karte">
+    <div class="stoffe" id="stoffe"></div>
+    <div class="sortier">
+      <button type="button" class="korb plasma" data-korb="plasma"><h3><span class="de">Im Plasma gelöst</span><span class="en">Dissolved in plasma</span></h3><div class="inhalt-korb" id="korbPlasma"></div></button>
+      <button type="button" class="korb fest" data-korb="fest"><h3><span class="de">Feste Bestandteile (Zellen)</span><span class="en">Solid components (cells)</span></h3><div class="inhalt-korb" id="korbFest"></div></button>
+    </div>
+    <div class="rueck" id="sortRueck" aria-live="polite"></div>
+    <button class="knopf zweit" type="button" id="sortNeu"><span class="de">Neu starten</span><span class="en">Restart</span></button>
+  </div>
+</section>
+
+<!-- 9 Rechnen -->
+<section id="rechnen">
+  <div class="sec-kopf"><span class="nr">09</span><h2><span class="de">Rechnen mit Blutzellen</span><span class="en">Calculating with blood cells</span></h2></div>
+  <div class="zwei">
+    <div class="karte rechen">
+      <h3><span class="de">Aufgabe 2 aus dem Buch</span><span class="en">Task 2 from the book</span></h3>
+      <p class="de">In einem Milliliter Blut sind etwa 5 Milliarden rote Blutzellen. Berechne die Anzahl der roten Blutzellen in <b>fünf Litern</b> Blut!</p>
+      <p class="en">One millilitre of blood contains about 5 billion red blood cells. Calculate the number of red blood cells in <b>five litres</b> of blood!</p>
+      <label for="rechenEingabe" class="hinweis"><span class="de">Dein Ergebnis (Zahl oder z. B. „25 Milliarden“)</span><span class="en">Your answer (number, or e.g. "25 billion")</span></label>
+      <input type="text" id="rechenEingabe" inputmode="text" autocomplete="off">
+      <div class="knopfreihe">
+        <button class="knopf" type="button" id="rechenPruefen"><span class="de">Prüfen</span><span class="en">Check</span></button>
+        <button class="knopf zweit" type="button" id="rechenTipp"><span class="de">Tipp</span><span class="en">Hint</span></button>
+        <button class="knopf zweit" type="button" id="rechenLoesung"><span class="de">Lösungsweg</span><span class="en">Solution</span></button>
+      </div>
+      <div class="rueck" id="rechenRueck" aria-live="polite"></div>
+      <div id="rechenWeg" hidden>
+        <p class="de">1 L = 1000 mL, also 5 L = 5000 mL.<br>5 000 000 000 · 5000 = <b>25 000 000 000 000</b><br>= 25 Billionen = 2,5 · 10<sup>13</sup> rote Blutzellen.</p>
+        <p class="en">1 L = 1000 mL, so 5 L = 5000 mL.<br>5,000,000,000 × 5000 = <b>25,000,000,000,000</b><br>= 25 trillion = 2.5 × 10<sup>13</sup> red blood cells.</p>
+        <p class="hinweis de">Achtung: Im Deutschen ist eine „Billion“ 1 000 000 000 000 (eine Million Millionen). Im Englischen heißt das „trillion“.</p>
+        <p class="hinweis en">Careful: in German a "Billion" means 1,000,000,000,000 (a million millions), which is a "trillion" in English. A German "Milliarde" is an English "billion".</p>
+      </div>
+    </div>
+    <div class="karte">
+      <h3><span class="de">Blutrechner</span><span class="en">Blood calculator</span></h3>
+      <label for="literRegler" class="hinweis"><span class="de">Blutmenge</span><span class="en">Amount of blood</span>: <b id="literWert"></b></label>
+      <input type="range" id="literRegler" min="0.5" max="6" step="0.5" value="1">
+      <div class="messwert"><span class="de">rote Blutzellen</span><span class="en">red blood cells</span><b id="mRbc"></b></div>
+      <div class="messwert"><span class="de">Blutplättchen</span><span class="en">platelets</span><b id="mPlt"></b></div>
+      <div class="messwert"><span class="de">weiße Blutzellen</span><span class="en">white blood cells</span><b id="mWbc"></b></div>
+      <p class="hinweis de">Zum Vergleich: Auf der Erde leben etwa 8 Milliarden Menschen. Schon in einem einzigen Milliliter Blut sind fast so viele rote Blutzellen.</p>
+      <p class="hinweis en">For comparison: about 8 billion people live on Earth. A single millilitre of blood already holds almost as many red blood cells.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 Tabellen -->
+<section id="tabellen">
+  <div class="sec-kopf"><span class="nr">10</span><h2><span class="de">Arbeitsblatt-Check: Tabellen</span><span class="en">Worksheet check: tables</span></h2></div>
+  <p class="sec-intro de">Überlege erst selbst, dann deck die Felder einzeln auf und vergleiche mit deinem Arbeitsblatt.</p>
+  <p class="sec-intro en">Think first, then reveal the cells one by one and compare with your worksheet.</p>
+  <h3><span class="de">Blutbestandteile: Bau und Funktion</span><span class="en">Blood components: structure and function</span></h3>
+  <div class="tabelle-wrap"><table id="tab1"></table></div>
+  <h3 style="margin-top:30px"><span class="de">Aufgabe 4: Rote und weiße Blutzellen im Vergleich</span><span class="en">Task 4: red and white blood cells compared</span></h3>
+  <div class="tabelle-wrap"><table id="tab2"></table></div>
+  <div class="knopfreihe"><button class="knopf zweit" type="button" id="alleAuf"><span class="de">Alle aufdecken</span><span class="en">Reveal all</span></button><button class="knopf zweit" type="button" id="alleZu"><span class="de">Alle verdecken</span><span class="en">Hide all</span></button></div>
+</section>
+
+<!-- 11 Lernliste -->
+<section id="kannich">
+  <div class="sec-kopf"><span class="nr">11</span><h2><span class="de">Kann ich …? Die Lernliste</span><span class="en">Can I …? The checklist</span></h2></div>
+  <p class="sec-intro de">Hake ab, was du kannst. Klappe eine Zeile auf, um die Antwort zu sehen. Dein Stand wird in diesem Browser gespeichert.</p>
+  <p class="sec-intro en">Tick what you can do. Open a line to see the answer. Your progress is saved in this browser.</p>
+  <p class="fortschritt" id="kcStand"></p>
+  <div id="kcListe"></div>
+</section>
+
+<!-- 12 Quiz -->
+<section id="quiz">
+  <div class="sec-kopf"><span class="nr">12</span><h2><span class="de">Teste dich selbst</span><span class="en">Test yourself</span></h2></div>
+  <p class="punktestand" id="quizStand" aria-live="polite"></p>
+  <div id="quizFragen"></div>
+  <button class="knopf" type="button" id="quizNeu"><span class="de">Quiz neu starten</span><span class="en">Restart quiz</span></button>
+</section>
+
+<footer>
+  <p class="de">Grundlage: Schulbuch „Körper des Menschen: Blutkreislauf und Atmung“, S. 46–48 (Blut: Zusammensetzung und Aufgaben) und Arbeitsblatt „Bestandteile des Blutes“ (Cornelsen). Zahlen wie im Buch; andere Quellen nennen z. B. 120 statt 110 Tage Lebensdauer für rote Blutzellen.</p>
+  <p class="en">Based on the school textbook chapter "Human body: circulation and breathing", pp. 46–48 (Blood: composition and functions) and the worksheet "Components of blood" (Cornelsen). Numbers follow the textbook; other sources give e.g. 120 instead of 110 days for the lifespan of red blood cells.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let LANG = 'de';
+const L = o => (o && typeof o === 'object') ? (o[LANG] ?? o.de) : o;
+const rerender = [];
+const fmtZahl = (n, d=1) => n.toLocaleString(LANG === 'de' ? 'de-DE' : 'en-GB', {maximumFractionDigits:d});
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function icon(typ){
+  const m = {rbc:'<use href="#rbc" transform="translate(20 20) scale(.36)"/>', wbc:'<use href="#wbc" transform="translate(20 20) scale(.34)"/>', plt:'<use href="#plt" transform="translate(20 20) scale(.3)"/>', plasma:'<rect x="4" y="8" width="32" height="24" rx="5" fill="url(#gPlasma)" stroke="#3a1620" stroke-width="2"/><path d="M10 20q5-5 10 0t10 0" stroke="#c99512" stroke-width="2" fill="none"/>'};
+  return '<svg viewBox="0 0 40 40" aria-hidden="true">'+(m[typ]||'')+'</svg>';
+}
+
+/* ---------- Weiße Blutzelle: welliger Rand ---------- */
+(function(){
+  let d=''; const n=26;
+  for(let i=0;i<=n;i++){
+    const a=i/n*Math.PI*2, r=46+4.5*Math.sin(a*7)+2.5*Math.sin(a*11+1);
+    const x=(r*Math.cos(a)).toFixed(1), y=(r*Math.sin(a)).toFixed(1);
+    d += (i?'L':'M')+x+' '+y;
+  }
+  document.getElementById('wbcRand').setAttribute('d', d+'Z');
+})();
+
+/* ---------- Daten ---------- */
+const INFO = {
+  rbc:{
+    name:{de:'Rote Blutzellen',en:'Red blood cells'},
+    alias:{de:'auch: rote Blutkörperchen',en:'also: erythrocytes'},
+    bau:{de:'Kleine runde Scheibe, in der Mitte von beiden Seiten eingedellt. Kein Zellkern. Mit dem roten Blutfarbstoff Hämoglobin gefüllt.',en:'Small round disc, dented in the middle on both sides. No nucleus. Filled with the red pigment haemoglobin.'},
+    funktion:{de:'Transport von Sauerstoff (mithilfe von Hämoglobin); helfen auch beim Transport von Kohlenstoffdioxid.',en:'Transport oxygen (with the help of haemoglobin); also help to transport carbon dioxide.'},
+    groesse:{de:'etwa 7 µm (7 tausendstel mm)',en:'about 7 µm (7 thousandths of a mm)'},
+    anzahl:{de:'etwa 5 Milliarden pro mL',en:'about 5 billion per mL'},
+    leben:{de:'etwa 110 Tage',en:'about 110 days'},
+    ort:{de:'rotes Knochenmark',en:'red bone marrow'},
+    kern:{de:'nein',en:'no'}
+  },
+  wbc:{
+    name:{de:'Weiße Blutzellen',en:'White blood cells'},
+    alias:{de:'auch: weiße Blutkörperchen',en:'also: leukocytes'},
+    bau:{de:'Größer als rote Blutzellen, mit Zellkern, ohne Hämoglobin. Können ihre Gestalt stark verändern. Es gibt verschiedene Arten.',en:'Larger than red blood cells, with a nucleus, without haemoglobin. Can change their shape a lot. There are different kinds.'},
+    funktion:{de:'Abwehr von Krankheitserregern und Fremdkörpern. Einige kriechen aktiv, verlassen die Blutgefäße und fressen Erreger.',en:'Defence against pathogens and foreign bodies. Some crawl actively, leave the blood vessels and eat pathogens.'},
+    groesse:{de:'etwa 10–20 µm (1–2 hundertstel mm)',en:'about 10–20 µm (1–2 hundredths of a mm)'},
+    anzahl:{de:'5–8 Millionen pro mL',en:'5–8 million per mL'},
+    leben:{de:'je nach Art verschieden',en:'depends on the kind'},
+    ort:{de:'beginnt im roten Knochenmark, oft an anderen Stellen fortgesetzt',en:'starts in the red bone marrow, often continued elsewhere'},
+    kern:{de:'ja',en:'yes'}
+  },
+  plt:{
+    name:{de:'Blutplättchen',en:'Platelets'},
+    alias:{de:'Zellbruchstücke',en:'also: thrombocytes (cell fragments)'},
+    bau:{de:'Winzige Bruchstücke besonderer Zellen, ohne Zellkern. Reißen leicht auf.',en:'Tiny fragments of special cells, without a nucleus. Break open easily.'},
+    funktion:{de:'Wundverschluss: Bei einer Verletzung reißen sie auf und setzen Stoffe frei. Diese lassen Fibrinfäden entstehen (Blutgerinnung).',en:'Closing wounds: when injured, they break open and release substances. These make fibrin threads form (blood clotting).'},
+    groesse:{de:'2–3 µm (2–3 tausendstel mm)',en:'2–3 µm (2–3 thousandths of a mm)'},
+    anzahl:{de:'200–300 Millionen pro mL',en:'200–300 million per mL'},
+    leben:{de:'nur 8–14 Tage',en:'only 8–14 days'},
+    ort:{de:'Knochenmark',en:'bone marrow'},
+    kern:{de:'nein',en:'no'}
+  },
+  plasma:{
+    name:{de:'Blutplasma',en:'Blood plasma'},
+    alias:{de:'flüssiger Bestandteil',en:'the liquid component'},
+    bau:{de:'Gelbliche Flüssigkeit, überwiegend Wasser. Darin gelöst: Glukose, Fette, Proteine, Hormone, Mineralstoffe, Vitamine, Abfallstoffe und Kohlenstoffdioxid.',en:'Yellowish liquid, mostly water. Dissolved in it: glucose, fats, proteins, hormones, minerals, vitamins, waste products and carbon dioxide.'},
+    funktion:{de:'Transport der gelösten Stoffe und der Blutzellen. Enthält auch das Protein, aus dem bei der Gerinnung Fibrin wird.',en:'Transports the dissolved substances and the blood cells. Also contains the protein that becomes fibrin during clotting.'},
+    groesse:{de:'—',en:'—'},
+    anzahl:{de:'etwa 56 % des Blutes',en:'about 56 % of blood'},
+    leben:{de:'—',en:'—'},
+    ort:{de:'—',en:'—'},
+    kern:{de:'— (keine Zelle)',en:'— (not a cell)'}
+  }
+};
+const FELDER = [
+  ['bau',{de:'Bau',en:'Structure'}],['funktion',{de:'Funktion',en:'Function'}],['groesse',{de:'Größe',en:'Size'}],
+  ['anzahl',{de:'Anzahl',en:'Number'}],['kern',{de:'Zellkern',en:'Nucleus'}],['leben',{de:'Lebensdauer',en:'Lifespan'}],['ort',{de:'Bildung',en:'Made in'}]
+];
+
+/* ---------- Sprache ---------- */
+function setLang(l, push){
+  LANG = (l === 'en') ? 'en' : 'de';
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('.sprache button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+  document.title = LANG === 'de' ? 'Zusammensetzung des Blutes | Biologie Klasse 7' : 'Composition of Blood | Biology Year 7';
+  try{ localStorage.setItem('blut-lang', LANG); }catch(e){}
+  if(push){ try{ const u=new URL(location.href); u.searchParams.set('lang',LANG); history.replaceState(null,'',u); }catch(e){} }
+  rerender.forEach(f => f());
+}
+document.querySelectorAll('.sprache button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+
+/* ---------- 1 Reagenzglas ---------- */
+const glasSvg = $('#glasSvg');
+$('#glasStart').addEventListener('click', () => glasSvg.classList.add('getrennt'));
+$('#glasReset').addEventListener('click', () => {
+  glasSvg.classList.remove('getrennt');
+  glasSvg.querySelectorAll('.sinkt').forEach(c => { c.style.animation='none'; c.getBoundingClientRect(); c.style.animation=''; });
+});
+function blutMenge(){
+  const kg = Number($('#masse').value);
+  const liter = kg * 0.075;
+  $('#masseWert').textContent = kg;
+  $('#blutLiter').textContent = fmtZahl(liter) + ' L';
+  const box = $('#flaschen'); box.innerHTML = '';
+  for(let i=0;i<Math.ceil(liter);i++){
+    const f = Math.min(1, liter - i);
+    box.insertAdjacentHTML('beforeend','<div class="flasche"><i style="height:'+(f*100).toFixed(0)+'%"></i></div>');
+  }
+}
+$('#masse').addEventListener('input', blutMenge);
+rerender.push(blutMenge);
+
+/* ---------- 2 Silbenrätsel ---------- */
+const SILBEN = ['Blut-','Blut-','Blut-','Blut-','-chen','-len','-len','-ma','-plas-','-plätt-','-ro-','-ße','-te','-wei-','-zel-','-zel-'];
+const WOERTER = [
+  {teile:['ro','te','blut','zel','len'], de:'Rote Blutzellen', en:'red blood cells', typ:'rbc'},
+  {teile:['wei','ße','blut','zel','len'], de:'Weiße Blutzellen', en:'white blood cells', typ:'wbc'},
+  {teile:['blut','plätt','chen'], de:'Blutplättchen', en:'platelets', typ:'plt'},
+  {teile:['blut','plas','ma'], de:'Blutplasma', en:'blood plasma', typ:'plasma'}
+];
+const rein = s => s.replace(/-/g,'').toLowerCase();
+let sReihe = [], sAuswahl = [], sGefunden = new Set();
+function silbenNeu(){ sReihe = shuffle(SILBEN.map((t,i)=>({t,i,weg:false}))); sAuswahl=[]; sGefunden=new Set(); $('#silbenRueck').textContent=''; silbenZeichnen(); }
+function wortAnzeige(teile){
+  // "ro te blut zel len" -> "Rote Blutzellen" (Leerzeichen vor "blut", wenn nicht am Anfang)
+  let s=''; teile.forEach((t,k)=>{ if(t==='blut' && k>0) s+=' '; s+=t; });
+  return s.split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+}
+function silbenZeichnen(){
+  const box = $('#silben'); box.innerHTML='';
+  sReihe.forEach(s => {
+    const b = document.createElement('button'); b.type='button'; b.className='silbe'+(s.weg?' weg':'')+(sAuswahl.includes(s)?' gewaehlt':'');
+    b.textContent = s.t; b.disabled = s.weg || sAuswahl.includes(s);
+    b.addEventListener('click', () => silbeWaehlen(s));
+    box.appendChild(b);
+  });
+  const bs = $('#baustelle');
+  bs.innerHTML = sAuswahl.length ? wortAnzeige(sAuswahl.map(s=>rein(s.t))) : '<span class="leer">'+L({de:'Tippe die erste Silbe an …',en:'Tap the first syllable …'})+'</span>';
+  const ul = $('#gefunden'); ul.innerHTML='';
+  WOERTER.forEach((w,k) => {
+    const ok = sGefunden.has(k);
+    ul.insertAdjacentHTML('beforeend','<li class="'+(ok?'ok':'')+'">'+(ok?icon(w.typ):'<span style="width:34px;text-align:center">?</span>')+'<span>'+(ok ? w.de+(LANG==='en'?' = '+w.en:'') : L({de:'Wort ',en:'Word '})+(k+1)+' · '+w.teile.length+L({de:' Silben',en:' syllables'}))+'</span></li>');
+  });
+}
+function silbeWaehlen(s){
+  sAuswahl.push(s);
+  const teile = sAuswahl.map(x=>rein(x.t));
+  const offen = WOERTER.map((w,k)=>({w,k})).filter(o=>!sGefunden.has(o.k));
+  const passend = offen.filter(o => teile.every((t,i)=>o.w.teile[i]===t));
+  const rk = $('#silbenRueck');
+  if(!passend.length){
+    rk.className='rueck schlecht'; rk.textContent = L({de:'Diese Silbe passt hier nicht. Versuch es anders!',en:'That syllable does not fit here. Try another one!'});
+    sAuswahl.pop(); silbenZeichnen(); $('#baustelle').classList.add('wackel'); setTimeout(()=>$('#baustelle').classList.remove('wackel'),320); return;
+  }
+  const fertig = passend.find(o => o.w.teile.length === teile.length);
+  if(fertig){
+    sGefunden.add(fertig.k); sAuswahl.forEach(x=>x.weg=true); sAuswahl=[];
+    rk.className='rueck gut';
+    rk.textContent = sGefunden.size===4 ? L({de:'Super! Alle vier Bestandteile gefunden. 🎉',en:'Great! All four components found. 🎉'}) : L({de:'Richtig: ',en:'Correct: '})+fertig.w.de+(LANG==='en'?' ('+fertig.w.en+')':'')+'!';
+  } else { rk.textContent=''; }
+  silbenZeichnen();
+}
+$('#silbeZurueck').addEventListener('click', () => { sAuswahl.pop(); silbenZeichnen(); });
+$('#silbeNeu').addEventListener('click', silbenNeu);
+silbenNeu(); rerender.push(silbenZeichnen);
+
+/* ---------- 3 Blutstrom ---------- */
+const SVGNS='http://www.w3.org/2000/svg';
+const stromG = $('#stromZellen');
+const zellen = [];
+const Y0=60, Y1=280, MITTE=(Y0+Y1)/2, HALB=(Y1-Y0)/2;
+function neueZelle(typ, x){
+  const g = document.createElementNS(SVGNS,'g'); g.setAttribute('class','zelle'); g.dataset.typ=typ;
+  const u = document.createElementNS(SVGNS,'use');
+  let href='#rbc', s=.6, y;
+  if(typ==='rbc'){ href = Math.random()<.35 ? '#rbcSeite' : '#rbc'; s=.56; y=Y0+20+Math.random()*(HALB*2-40); }
+  if(typ==='wbc'){ href='#wbc'; s=.82; y = Math.random()<.5 ? Y0+34 : Y1-34; }
+  if(typ==='plt'){ href='#plt'; s=.2; y=Y0+10+Math.random()*(HALB*2-20); }
+  u.setAttribute('href',href); g.appendChild(u); stromG.appendChild(g);
+  const z = {g,typ,x,y,s,rot:Math.random()*360,drehv:(Math.random()-.5)*60,phase:Math.random()*6.3};
+  const r=(y-MITTE)/HALB; z.v = typ==='wbc' ? 22 : 30 + 120*(1-r*r);
+  g.addEventListener('click', e => { e.stopPropagation(); zeigeInfo(typ, g); });
+  zellen.push(z); setzen(z, 0);
+}
+function setzen(z,t){
+  const wy = z.y + Math.sin(t*1.3+z.phase)*3;
+  z.g.setAttribute('transform','translate('+z.x.toFixed(1)+' '+wy.toFixed(1)+') rotate('+z.rot.toFixed(1)+') scale('+z.s+')');
+}
+for(let i=0;i<30;i++) neueZelle('rbc', Math.random()*1100-50);
+for(let i=0;i<12;i++) neueZelle('plt', Math.random()*1100-50);
+neueZelle('wbc', 250); neueZelle('wbc', 780);
+// Weiße Blutzellen nach vorne
+zellen.filter(z=>z.typ==='wbc').forEach(z=>stromG.appendChild(z.g));
+$('#stromPlasma').addEventListener('click', () => zeigeInfo('plasma'));
+let stromLaeuft = !REDUCED, stromSichtbar = true, letzt = 0, zeit = 0;
+function stromSchritt(ts){
+  const dt = letzt ? Math.min(.05,(ts-letzt)/1000) : 0; letzt = ts;
+  if(stromLaeuft && stromSichtbar){
+    zeit += dt;
+    zellen.forEach(z => {
+      z.x += z.v*dt; z.rot += z.drehv*dt*(z.typ==='wbc'?.3:1);
+      if(z.x > 1060){ z.x = -60; }
+      setzen(z, zeit);
+    });
+  }
+  requestAnimationFrame(stromSchritt);
+}
+requestAnimationFrame(stromSchritt);
+if('IntersectionObserver' in window){ new IntersectionObserver(es => { stromSichtbar = es[0].isIntersecting; }).observe($('#stromSvg')); }
+function pauseText(){ $('#stromPause').innerHTML = stromLaeuft ? L({de:'⏸ Pause',en:'⏸ Pause'}) : L({de:'▶ Weiter',en:'▶ Play'}); }
+$('#stromPause').addEventListener('click', () => { stromLaeuft=!stromLaeuft; pauseText(); });
+const gesehen = new Set(); let aktivTyp = null;
+function zeigeInfo(typ, g){
+  aktivTyp = typ; gesehen.add(typ);
+  stromG.querySelectorAll('.markiert').forEach(x=>x.classList.remove('markiert'));
+  if(g) g.classList.add('markiert');
+  steckbrief();
+}
+function steckbrief(){
+  const box = $('#steckbrief');
+  if(!aktivTyp){
+    box.innerHTML = '<h3>'+L({de:'Steckbrief',en:'Profile'})+'</h3><p>'+L({de:'Tippe im Blutgefäß auf eine Zelle oder auf das gelbe Plasma. Du kannst auch die Knöpfe unter dem Bild benutzen.',en:'Tap a cell or the yellow plasma in the blood vessel. You can also use the buttons below the picture.'})+'</p>'+
+      '<p class="hinweis">'+L({de:'Tipp: Mit „Pause“ hältst du den Blutstrom an.',en:'Tip: use "Pause" to stop the bloodstream.'})+'</p>';
+  } else {
+    const d = INFO[aktivTyp];
+    let h = '<div style="display:flex;gap:12px;align-items:center">'+icon(aktivTyp).replace('<svg','<svg style="width:56px;height:56px;flex:none"')+'<div><h3>'+L(d.name)+'</h3><p class="rolle">'+L(d.alias)+'</p></div></div><dl>';
+    FELDER.forEach(([k,lab]) => { if(L(d[k])!=='—') h += '<dt>'+L(lab)+'</dt><dd>'+L(d[k])+'</dd>'; });
+    box.innerHTML = h+'</dl>';
+  }
+  const ul = $('#stromLegende'); ul.innerHTML='';
+  ['rbc','wbc','plt','plasma'].forEach(t => {
+    const li=document.createElement('li'); const b=document.createElement('button'); b.type='button';
+    b.className=(gesehen.has(t)?'gesehen ':'')+(aktivTyp===t?'aktiv':''); b.innerHTML=icon(t)+'<span>'+L(INFO[t].name)+'</span>';
+    b.addEventListener('click',()=>{ const z = zellen.find(z=>z.typ===t && z.x>40 && z.x<960); zeigeInfo(t, z ? z.g : null); });
+    li.appendChild(b); ul.appendChild(li);
+  });
+  $('#stromStand').textContent = L({de:'Entdeckt: ',en:'Discovered: '})+gesehen.size+' / 4'+(gesehen.size===4?L({de:' – alle gefunden! ✓',en:' – all found! ✓'}):'');
+  $('#stromBalken').style.width = (gesehen.size/4*100)+'%';
+  pauseText();
+}
+steckbrief(); rerender.push(steckbrief);
+
+/* ---------- 4 Größe & Anzahl ---------- */
+function tab(welche){
+  const g = welche==='g';
+  $('#tabGroesse').setAttribute('aria-selected', String(g)); $('#tabAnzahl').setAttribute('aria-selected', String(!g));
+  $('#panelGroesse').hidden = !g; $('#panelAnzahl').hidden = g;
+}
+$('#tabGroesse').addEventListener('click',()=>tab('g')); $('#tabAnzahl').addEventListener('click',()=>tab('a'));
+(function(){
+  const n=800, arr=new Array(n).fill('');
+  const idx=shuffle([...Array(n).keys()]);
+  for(let i=0;i<38;i++) arr[idx[i]]='p';
+  arr[idx[38]]='w';
+  $('#punkte').innerHTML = arr.map(c=>'<i'+(c?' class="'+c+'"':'')+'></i>').join('');
+})();
+$('#wbcFinden').addEventListener('click', () => {
+  const w = $('#punkte .w'); if(!w) return;
+  w.animate([{transform:'scale(1.9)'},{transform:'scale(4)'},{transform:'scale(1.9)'}],{duration:REDUCED?1:900,iterations:REDUCED?1:3});
+});
+
+/* ---------- 5 Rote Blutzelle ---------- */
+function dreh(){
+  const g = Number($('#drehRegler').value), rad = g*Math.PI/180;
+  const sy = Math.max(.02, Math.cos(rad));
+  $('#rbcDreh').setAttribute('transform','scale(1 '+sy.toFixed(3)+')');
+  const p = Math.max(0, Math.min(1, (g-55)/30));
+  $('#rbcDreh').setAttribute('opacity', (1-p).toFixed(2));
+  $('#rbcProfil').setAttribute('opacity', p.toFixed(2));
+  $('#drehText').textContent = g < 20 ? L({de:'von oben (Vogelperspektive)',en:'from the top (bird\'s-eye view)'}) : g > 75 ? L({de:'von der Seite',en:'from the side'}) : L({de:'schräg',en:'at an angle'});
+}
+function o2(){
+  const an = $('#o2Schalter').checked;
+  $('#rbcScheibe').setAttribute('fill', an ? 'url(#gRbcO2)' : 'url(#gRbc)');
+  document.querySelectorAll('.sauerstoff circle').forEach((c,i) => { c.style.transitionDelay = (an? i*.08 : 0)+'s'; c.style.opacity = an ? 1 : 0; });
+}
+$('#drehRegler').addEventListener('input', dreh); $('#o2Schalter').addEventListener('change', o2);
+dreh(); o2(); rerender.push(dreh);
+
+/* ---------- 6 Fresszelle ---------- */
+(function(){
+  const cv = $('#spielCanvas'), ctx = cv.getContext('2d');
+  const ZIEL = 10;
+  let W=600, H=380, dpr=1, laeuft=false, frisst=0, start=0, ende=0;
+  const wbc = {x:120,y:190,r:38,dir:0,v:0};
+  let ziel = {x:120,y:190};
+  let bak = [], verdaut = [], deko = [];
+  function groesse(){
+    const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio||1);
+    W = r.width; H = r.height; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(!laeuft) zeichnen(0);
+  }
+  function neuBak(){ return {x:40+Math.random()*(W-80), y:60+Math.random()*(H-100), a:Math.random()*6.3, va:(Math.random()-.5)*1.2, vx:(Math.random()-.5)*40, vy:(Math.random()-.5)*40, t:Math.random()*6, ess:0}; }
+  function reset(){
+    frisst=0; wbc.x=W*.2; wbc.y=H*.55; ziel={x:wbc.x,y:wbc.y}; verdaut=[];
+    bak=[]; for(let i=0;i<5;i++) bak.push(neuBak());
+    deko=[]; for(let i=0;i<9;i++) deko.push({x:Math.random()*W,y:Math.random()*H,v:12+Math.random()*18,s:.25+Math.random()*.15,seite:Math.random()<.3});
+    hud();
+  }
+  function hud(){
+    $('#spielZahl').textContent = L({de:'Gefressen: ',en:'Eaten: '})+frisst+' / '+ZIEL;
+    const s = laeuft ? Math.floor((performance.now()-start)/1000) : (ende? Math.round(ende) : 0);
+    $('#spielZeit').textContent = '⏱ '+s+' s';
+  }
+  function punkt(e){ const r=cv.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+  cv.addEventListener('pointermove', e => { ziel = punkt(e); });
+  cv.addEventListener('pointerdown', e => { ziel = punkt(e); cv.focus({preventScroll:true}); });
+  const tasten = {};
+  cv.addEventListener('keydown', e => { if(e.key.startsWith('Arrow')){ tasten[e.key]=true; e.preventDefault(); } });
+  cv.addEventListener('keyup', e => { tasten[e.key]=false; });
+  function blob(x,y,r,t,dir,zug){
+    ctx.beginPath();
+    const n=32;
+    for(let i=0;i<=n;i++){
+      const a=i/n*Math.PI*2;
+      let rr = r*(1+.06*Math.sin(a*6+t*2.2)+.04*Math.sin(a*9-t*3));
+      const c = Math.cos(a-dir); if(c>0) rr += r*.38*zug*Math.pow(c,5);
+      const px=x+rr*Math.cos(a), py=y+rr*Math.sin(a);
+      i?ctx.lineTo(px,py):ctx.moveTo(px,py);
+    }
+    ctx.closePath();
+  }
+  function zeichneRbc(d){
+    ctx.save(); ctx.translate(d.x,d.y); ctx.globalAlpha=.55;
+    const r=58*d.s;
+    if(d.seite){ ctx.scale(1,.35); }
+    const g=ctx.createRadialGradient(0,0,r*.1,0,0,r);
+    g.addColorStop(0,'#c0303a'); g.addColorStop(.6,'#ee6b5c'); g.addColorStop(1,'#a51f2a');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.fill(); ctx.restore();
+  }
+  function zeichneBak(b){
+    ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.a); const s=1-b.ess; ctx.scale(s,s);
+    ctx.strokeStyle='#2f6b2a'; ctx.lineWidth=1.6; ctx.beginPath();
+    for(let i=0;i<=12;i++){ const px=14+i*2, py=Math.sin(i*.9+b.t*8)*3; i?ctx.lineTo(px,py):ctx.moveTo(px,py);} ctx.stroke();
+    ctx.lineCap='round'; ctx.strokeStyle='#2f6b2a'; ctx.lineWidth=15; ctx.beginPath(); ctx.moveTo(-10,0); ctx.lineTo(10,0); ctx.stroke();
+    ctx.strokeStyle='#7cc35a'; ctx.lineWidth=11; ctx.beginPath(); ctx.moveTo(-10,0); ctx.lineTo(10,0); ctx.stroke();
+    ctx.fillStyle='#b7e38f'; ctx.beginPath(); ctx.arc(-4,-2,2,0,7); ctx.arc(5,1,1.6,0,7); ctx.fill();
+    ctx.restore();
+  }
+  function zeichnen(t){
+    ctx.clearRect(0,0,W,H);
+    const bg=ctx.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#fbe7c6'); bg.addColorStop(1,'#f3cdb4'); ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+    // Gewebe-Andeutung
+    ctx.strokeStyle='rgba(181,103,94,.18)'; ctx.lineWidth=2;
+    for(let i=0;i<6;i++){ ctx.beginPath(); ctx.ellipse((i*170+40)%W, (i*97+60)%H, 70, 40, i, 0, 7); ctx.stroke(); }
+    deko.forEach(zeichneRbc);
+    bak.forEach(zeichneBak);
+    // weiße Blutzelle
+    const zug = Math.min(1, wbc.v/90);
+    blob(wbc.x,wbc.y,wbc.r,t,wbc.dir,zug);
+    const g=ctx.createRadialGradient(wbc.x-10,wbc.y-12,4,wbc.x,wbc.y,wbc.r*1.3); g.addColorStop(0,'#fbf6fd'); g.addColorStop(1,'#c9b1e6');
+    ctx.fillStyle=g; ctx.fill(); ctx.strokeStyle='#7d5fae'; ctx.lineWidth=2.5; ctx.stroke();
+    verdaut.forEach(v => { ctx.fillStyle='rgba(95,160,70,'+(.8*v.f)+')'; ctx.beginPath(); ctx.arc(wbc.x+v.dx, wbc.y+v.dy, 4+3*v.f, 0, 7); ctx.fill(); });
+    ctx.fillStyle='#5b3a8f'; ctx.strokeStyle='#3d2266'; ctx.lineWidth=1.5;
+    [[-11,-3,11,9],[4,-11,9,8],[9,7,10,8]].forEach(([dx,dy,rx,ry]) => { ctx.beginPath(); ctx.ellipse(wbc.x+dx-Math.cos(wbc.dir)*6*zug, wbc.y+dy-Math.sin(wbc.dir)*6*zug, rx, ry, 0, 0, 7); ctx.fill(); ctx.stroke(); });
+  }
+  let letzt=0;
+  function schritt(ts){
+    if(!laeuft) return;
+    const dt = letzt ? Math.min(.05,(ts-letzt)/1000) : 0; letzt=ts; const t=ts/1000;
+    const k = 260*dt;
+    if(tasten.ArrowLeft) ziel.x=wbc.x-60; if(tasten.ArrowRight) ziel.x=wbc.x+60;
+    if(tasten.ArrowUp) ziel.y=wbc.y-60; if(tasten.ArrowDown) ziel.y=wbc.y+60;
+    if(tasten.ArrowLeft||tasten.ArrowRight||tasten.ArrowUp||tasten.ArrowDown){ ziel.x=Math.max(20,Math.min(W-20,ziel.x)); ziel.y=Math.max(20,Math.min(H-20,ziel.y)); }
+    const dx=ziel.x-wbc.x, dy=ziel.y-wbc.y, d=Math.hypot(dx,dy);
+    const vmax=150; const v = Math.min(vmax, d*2.2);
+    if(d>1){ wbc.dir = Math.atan2(dy,dx); wbc.x += dx/d*v*dt; wbc.y += dy/d*v*dt; }
+    wbc.v += (v-wbc.v)*Math.min(1,dt*5);
+    deko.forEach(r => { r.x += r.v*dt; if(r.x>W+30){ r.x=-30; r.y=Math.random()*H; } });
+    bak.forEach(b => {
+      b.t+=dt;
+      if(b.ess>0){ b.ess+=dt*2.2; b.x+=(wbc.x-b.x)*Math.min(1,dt*6); b.y+=(wbc.y-b.y)*Math.min(1,dt*6); return; }
+      b.vx += (Math.random()-.5)*k; b.vy += (Math.random()-.5)*k;
+      const sp=Math.hypot(b.vx,b.vy); if(sp>55){ b.vx*=55/sp; b.vy*=55/sp; }
+      b.x+=b.vx*dt; b.y+=b.vy*dt; b.a+=b.va*dt;
+      if(b.x<20||b.x>W-20) b.vx*=-1; if(b.y<50||b.y>H-20) b.vy*=-1;
+      b.x=Math.max(20,Math.min(W-20,b.x)); b.y=Math.max(50,Math.min(H-20,b.y));
+      if(Math.hypot(b.x-wbc.x,b.y-wbc.y) < wbc.r+8){ b.ess=.01; }
+    });
+    for(let i=bak.length-1;i>=0;i--){
+      if(bak[i].ess>=1){
+        bak.splice(i,1); frisst++;
+        verdaut.push({dx:(Math.random()-.5)*30, dy:(Math.random()-.5)*30, f:1});
+        if(frisst + bak.length < ZIEL) bak.push(neuBak());
+        hud();
+      }
+    }
+    verdaut.forEach(v=>v.f=Math.max(0,v.f-dt*.12));
+    zeichnen(t);
+    if(Math.floor(t*4)%2===0) hud();
+    if(frisst>=ZIEL){ fertig(); return; }
+    requestAnimationFrame(schritt);
+  }
+  function fertig(){
+    laeuft=false; ende=(performance.now()-start)/1000; hud(); endeText(); $('#spielEnde').classList.add('an');
+  }
+  function endeText(){
+    $('#spielEndeText').innerHTML = '<h3>'+L({de:'Geschafft! ',en:'Done! '})+fmtZahl(ende,0)+' s</h3><p>'+
+      L({de:'Deine Fresszelle hat '+ZIEL+' Bakterien aufgefressen. In echt sterben Fresszellen dabei häufig ab. Abgestorbene weiße Blutzellen bilden den <b>Eiter</b>, den man manchmal in entzündeten Wunden sieht.',
+         en:'Your phagocyte ate '+ZIEL+' bacteria. In real life, phagocytes often die doing this. Dead white blood cells form the <b>pus</b> you sometimes see in inflamed wounds.'})+
+      '</p><button class="knopf" type="button" id="spielNochmal">'+L({de:'Nochmal spielen',en:'Play again'})+'</button>';
+    $('#spielNochmal').addEventListener('click', los);
+  }
+  function los(){
+    $('#spielStart').classList.add('aus'); $('#spielEnde').classList.remove('an');
+    reset(); laeuft=true; start=performance.now(); letzt=0; cv.focus({preventScroll:true}); requestAnimationFrame(schritt);
+  }
+  $('#spielLos').addEventListener('click', los);
+  new ResizeObserver(groesse).observe(cv);
+  groesse(); reset(); zeichnen(0);
+  rerender.push(() => { hud(); if($('#spielEnde').classList.contains('an')) endeText(); });
+})();
+
+/* ---------- 7 Gerinnung ---------- */
+(function(){
+  // Zellen im Gefäß (statisch)
+  const g = $('#gerinnZellen'); let h='';
+  for(let i=0;i<16;i++){ const x=20+i*50+(i%3)*8, y=240+((i*37)%100); h += '<use href="'+(i%4===0?'#rbcSeite':'#rbc')+'" transform="translate('+x+' '+y+') scale(.24)"/>'; }
+  for(let i=0;i<6;i++){ h += '<use href="#plt" transform="translate('+(60+i*130)+' '+(232+(i*29)%110)+') scale(.12)"/>'; }
+  h += '<use href="#wbc" transform="translate(620 300) scale(.36)"/>';
+  g.innerHTML = h;
+})();
+const SCHRITTE = [
+  {de:'<b>Unverletzt:</b> Im Blutgefäß unter der Haut fließen rote und weiße Blutzellen und Blutplättchen im Plasma.',en:'<b>Uninjured:</b> red and white blood cells and platelets flow in the plasma inside the blood vessel under the skin.'},
+  {de:'<b>1 · Verletzung:</b> Haut und Blutgefäß werden verletzt. Blut tritt aus der Wunde aus.',en:'<b>1 · Injury:</b> skin and blood vessel are injured. Blood comes out of the wound.'},
+  {de:'<b>2 · Blutplättchen reißen auf:</b> An der Wunde reißen die Blutplättchen auf und setzen Stoffe frei, die sich in ihrem Inneren befinden.',en:'<b>2 · Platelets break open:</b> at the wound the platelets break open and release substances from inside them.'},
+  {de:'<b>3 · Fibrinfäden:</b> Die freigesetzten Stoffe wandeln ein bestimmtes Protein des Blutplasmas um. So entstehen winzige Proteinfäden, das <b>Fibrin</b>. Sie bilden ein engmaschiges, schleimiges Netz.',en:'<b>3 · Fibrin threads:</b> the released substances change a certain protein in the blood plasma. This forms tiny protein threads: <b>fibrin</b>. They make a fine, sticky net.'},
+  {de:'<b>4 · Blutpfropf:</b> Rote Blutzellen bleiben im Netz hängen. Es entsteht ein Blutpfropf, der die Wunde verschließt. Das nennt man <b>Blutgerinnung</b>.',en:'<b>4 · Blood clot:</b> red blood cells get stuck in the net. A clot forms that closes the wound. This is called <b>blood clotting</b>.'},
+  {de:'<b>5 · Schorf:</b> Das getrocknete Fibrin bildet mit den gefangenen Blutzellen den <b>Schorf</b>. Darunter wächst neue Haut.',en:'<b>5 · Scab:</b> the dried fibrin and the trapped blood cells form the <b>scab</b>. New skin grows underneath.'}
+];
+let schritt = 0;
+function schrittZeigen(){
+  $('#gerinnSvg').setAttribute('data-s', String(schritt));
+  $('#schrittText').innerHTML = '<p>'+L(SCHRITTE[schritt])+'</p>';
+  const box=$('#schritte'); box.innerHTML='';
+  SCHRITTE.forEach((_,i)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=i===0?'0':String(i);
+    b.setAttribute('aria-label', (LANG==='de'?'Schritt ':'Step ')+i); if(i===schritt) b.setAttribute('aria-current','step');
+    b.addEventListener('click',()=>{ schritt=i; schrittZeigen(); }); box.appendChild(b); });
+  $('#schrittZurueck').disabled = schritt===0; $('#schrittWeiter').disabled = schritt===SCHRITTE.length-1;
+}
+$('#schrittWeiter').addEventListener('click',()=>{ if(schritt<SCHRITTE.length-1){ schritt++; schrittZeigen(); } });
+$('#schrittZurueck').addEventListener('click',()=>{ if(schritt>0){ schritt--; schrittZeigen(); } });
+schrittZeigen(); rerender.push(schrittZeigen);
+
+const FLUSS = [
+  {de:'Haut und Blutgefäß werden verletzt',en:'Skin and blood vessel are injured'},
+  {de:'Blutplättchen reißen auf',en:'Platelets break open'},
+  {de:'Stoffe aus den Blutplättchen werden freigesetzt',en:'Substances from the platelets are released'},
+  {de:'Ein Protein des Plasmas wird zu Fibrinfäden',en:'A plasma protein turns into fibrin threads'},
+  {de:'Fibrinnetz fängt rote Blutzellen ein',en:'Fibrin net traps red blood cells'},
+  {de:'Blutpfropf verschließt die Wunde',en:'Clot closes the wound'},
+  {de:'Schorf entsteht, neue Haut wächst',en:'A scab forms, new skin grows'}
+];
+let flussOrdnung=[], flussPlatz=0;
+function flussNeu(){ flussOrdnung = shuffle([...FLUSS.keys()]); flussPlatz=0; $('#flussRueck').textContent=''; flussZeichnen(); }
+function flussZeichnen(){
+  const pool=$('#flussPool'); pool.innerHTML='';
+  flussOrdnung.filter(i=>i>=flussPlatz).forEach(i=>{
+    const b=document.createElement('button'); b.type='button'; b.textContent=L(FLUSS[i]);
+    b.addEventListener('click',()=>{
+      const rk=$('#flussRueck');
+      if(i===flussPlatz){ flussPlatz++; rk.className='rueck gut'; rk.textContent = flussPlatz===FLUSS.length ? L({de:'Perfekt! Das ist der Ablauf der Blutgerinnung. ✓',en:'Perfect! That is how blood clotting works. ✓'}) : L({de:'Richtig!',en:'Correct!'}); flussZeichnen(); }
+      else { rk.className='rueck schlecht'; rk.textContent=L({de:'Noch nicht. Was passiert davor?',en:'Not yet. What happens before that?'}); b.classList.add('wackel'); setTimeout(()=>b.classList.remove('wackel'),320); }
+    });
+    pool.appendChild(b);
+  });
+  const f=$('#fluss'); f.innerHTML='';
+  FLUSS.forEach((s,i)=>{
+    if(i) f.insertAdjacentHTML('beforeend','<div class="pfeil" aria-hidden="true">↓</div>');
+    f.insertAdjacentHTML('beforeend','<div class="platz'+(i<flussPlatz?' voll':'')+'"><span class="n">'+(i+1)+'</span>'+(i<flussPlatz?L(s):'')+'</div>');
+  });
+}
+$('#flussNeu').addEventListener('click', flussNeu);
+flussNeu(); rerender.push(flussZeichnen);
+
+/* ---------- 8 Plasma sortieren ---------- */
+const STOFFE = [
+  {de:'Wasser',en:'Water',k:'plasma'},{de:'Glukose (Traubenzucker)',en:'Glucose (sugar)',k:'plasma'},{de:'Fette',en:'Fats',k:'plasma'},
+  {de:'Proteine (Eiweiße)',en:'Proteins',k:'plasma'},{de:'Hormone',en:'Hormones',k:'plasma'},{de:'Mineralstoffe',en:'Minerals',k:'plasma'},
+  {de:'Vitamine',en:'Vitamins',k:'plasma'},{de:'Abfallstoffe',en:'Waste products',k:'plasma'},{de:'Kohlenstoffdioxid',en:'Carbon dioxide',k:'plasma'},
+  {de:'Rote Blutzellen',en:'Red blood cells',k:'fest'},{de:'Weiße Blutzellen',en:'White blood cells',k:'fest'},{de:'Blutplättchen',en:'Platelets',k:'fest'},
+  {de:'Hämoglobin',en:'Haemoglobin',k:'fest',tipp:{de:'Hämoglobin schwimmt nicht frei im Plasma, es steckt in den roten Blutzellen.',en:'Haemoglobin does not float freely in the plasma; it is inside the red blood cells.'}}
+];
+let sortReihe=[], sortGewaehlt=null, sortFertig=new Set();
+function sortNeu(){ sortReihe=shuffle([...STOFFE.keys()]); sortGewaehlt=null; sortFertig=new Set(); $('#sortRueck').textContent=''; sortZeichnen(); }
+function sortZeichnen(){
+  const box=$('#stoffe'); box.innerHTML='';
+  sortReihe.filter(i=>!sortFertig.has(i)).forEach(i=>{
+    const b=document.createElement('button'); b.type='button'; b.className='stoff'+(sortGewaehlt===i?' gewaehlt':''); b.textContent=L(STOFFE[i]);
+    b.setAttribute('aria-pressed', String(sortGewaehlt===i));
+    b.addEventListener('click',()=>{ sortGewaehlt = sortGewaehlt===i ? null : i; sortZeichnen(); });
+    box.appendChild(b);
+  });
+  document.querySelectorAll('.korb').forEach(k=>k.classList.toggle('bereit', sortGewaehlt!==null));
+  ['plasma','fest'].forEach(k=>{
+    $(k==='plasma'?'#korbPlasma':'#korbFest').innerHTML = [...sortFertig].filter(i=>STOFFE[i].k===k).map(i=>'<span>'+L(STOFFE[i])+'</span>').join('');
+  });
+  if(sortFertig.size===STOFFE.length){ const rk=$('#sortRueck'); rk.className='rueck gut'; rk.textContent=L({de:'Alles richtig sortiert! Das Plasma ist das Transportmittel des Blutes. ✓',en:'All sorted correctly! Plasma is the transport medium of blood. ✓'}); }
+}
+document.querySelectorAll('.korb').forEach(k=>k.addEventListener('click',()=>{
+  const rk=$('#sortRueck');
+  if(sortGewaehlt===null){ rk.className='rueck'; rk.textContent=L({de:'Tippe zuerst einen Begriff an.',en:'Tap a term first.'}); return; }
+  const s=STOFFE[sortGewaehlt];
+  if(s.k===k.dataset.korb){ sortFertig.add(sortGewaehlt); rk.className='rueck gut'; rk.textContent = s.tipp ? L({de:'Richtig! ',en:'Correct! '})+L(s.tipp) : L({de:'Richtig!',en:'Correct!'}); sortGewaehlt=null; }
+  else { rk.className='rueck schlecht'; rk.textContent = s.tipp ? L(s.tipp) : (s.k==='plasma' ? L({de:'Nein, das ist keine Zelle. Es ist im Plasma gelöst.',en:'No, that is not a cell. It is dissolved in the plasma.'}) : L({de:'Nein, das sind Zellen (oder Zellbruchstücke). Sie gehören zu den festen Bestandteilen.',en:'No, these are cells (or cell fragments). They belong to the solid components.'})); k.classList.add('wackel'); setTimeout(()=>k.classList.remove('wackel'),320); }
+  sortZeichnen();
+}));
+$('#sortNeu').addEventListener('click', sortNeu);
+sortNeu(); rerender.push(sortZeichnen);
+
+/* ---------- 9 Rechnen ---------- */
+function gross(n){
+  const E = LANG==='de' ? [[1e12,'Billionen','Billion'],[1e9,'Milliarden','Milliarde'],[1e6,'Millionen','Million']] : [[1e12,'trillion','trillion'],[1e9,'billion','billion'],[1e6,'million','million']];
+  for(const [w,pl,sg] of E){ if(n>=w){ const v=n/w; return fmtZahl(v)+' '+(v===1?sg:pl); } }
+  return fmtZahl(n,0);
+}
+function rechner(){
+  const l=Number($('#literRegler').value), ml=l*1000;
+  $('#literWert').textContent = fmtZahl(l)+' L = '+fmtZahl(ml,0)+' mL';
+  $('#mRbc').textContent = gross(5e9*ml);
+  $('#mPlt').textContent = gross(200e6*ml)+' – '+gross(300e6*ml);
+  $('#mWbc').textContent = gross(5e6*ml)+' – '+gross(8e6*ml);
+}
+$('#literRegler').addEventListener('input', rechner); rechner(); rerender.push(rechner);
+let rechenStatus = null;
+function rechenText(){
+  const rk=$('#rechenRueck');
+  const T = {
+    gut:{de:'Richtig! 25 Billionen rote Blutzellen. ✓',en:'Correct! 25 trillion red blood cells. ✓'},
+    ml:{de:'Fast! Du hast mit 5 mL gerechnet. Denk dran: 1 Liter = 1000 Milliliter.',en:'Almost! You calculated with 5 mL. Remember: 1 litre = 1000 millilitres.'},
+    falsch:{de:'Das stimmt noch nicht. Rechne die Liter zuerst in Milliliter um.',en:'Not right yet. First convert the litres into millilitres.'},
+    leer:{de:'Gib zuerst ein Ergebnis ein.',en:'Enter an answer first.'},
+    tipp:{de:'Tipp: 5 L = ? mL. Dann: Anzahl pro mL · Anzahl der mL.',en:'Hint: 5 L = ? mL. Then: number per mL × number of mL.'}
+  };
+  if(!rechenStatus){ rk.textContent=''; return; }
+  rk.className = 'rueck '+(rechenStatus==='gut'?'gut':rechenStatus==='tipp'||rechenStatus==='leer'?'':'schlecht');
+  rk.textContent = L(T[rechenStatus]);
+}
+$('#rechenPruefen').addEventListener('click', () => {
+  const roh = $('#rechenEingabe').value.trim().toLowerCase();
+  if(!roh){ rechenStatus='leer'; rechenText(); return; }
+  const s = roh.replace(/[\s'’_]/g,'').replace(/(\d)[.,](?=\d{3}(\D|$))/g,'$1').replace(/(\d)[.,](?=\d{3}(\D|$))/g,'$1').replace(',', '.');
+  let wert = null;
+  const m = s.match(/^(\d+(?:\.\d+)?)(billionen|billion|trillions?|milliarden|milliarde|billions|millionen|millions?)?$/);
+  const mE = s.match(/^(\d+(?:\.\d+)?)(?:e|[x*·×]10\^?)(\d+)$/);
+  if(m){
+    const f = {billionen:1e12, billion:(LANG==='de'?1e12:1e9), trillion:1e12, trillions:1e12, milliarden:1e9, milliarde:1e9, billions:1e9, millionen:1e6, million:1e6, millions:1e6};
+    wert = parseFloat(m[1]) * (m[2] ? f[m[2]] : 1);
+  } else if(mE){ wert = parseFloat(mE[1]) * Math.pow(10, Number(mE[2])); }
+  if(wert !== null && Math.abs(wert-2.5e13) < 1e9) rechenStatus='gut';
+  else if(wert !== null && Math.abs(wert-2.5e10) < 1e6) rechenStatus='ml';
+  else rechenStatus='falsch';
+  rechenText();
+  if(rechenStatus==='gut') $('#rechenWeg').hidden=false;
+});
+$('#rechenEingabe').addEventListener('keydown', e => { if(e.key==='Enter') $('#rechenPruefen').click(); });
+$('#rechenTipp').addEventListener('click', () => { rechenStatus='tipp'; rechenText(); });
+$('#rechenLoesung').addEventListener('click', () => { $('#rechenWeg').hidden = !$('#rechenWeg').hidden; });
+rerender.push(rechenText);
+
+/* ---------- 10 Tabellen ---------- */
+const TAB1 = {
+  kopf:[{de:'Blutbestandteil',en:'Component'},{de:'Bau',en:'Structure'},{de:'Funktion',en:'Function'},{de:'Skizze (Tipp)',en:'Sketch (tip)'}],
+  zeilen:[
+    [{de:'Rote Blutzellen',en:'Red blood cells'}, INFO.rbc.bau, INFO.rbc.funktion, {de:'Von oben: Kreis, Mitte dunkler. Von der Seite: wie eine Hantel.',en:'From the top: circle, darker middle. From the side: like a dumbbell.'}],
+    [{de:'Weiße Blutzellen',en:'White blood cells'}, INFO.wbc.bau, {de:'Abwehr von Krankheitserregern und Fremdkörpern (z. B. auffressen), damit wir nicht krank werden.',en:'Defence against pathogens and foreign bodies (e.g. eating them), so we do not get ill.'}, {de:'Größere, unregelmäßige Zelle mit gelapptem Zellkern.',en:'Larger, irregular cell with a lobed nucleus.'}],
+    [{de:'Blutplättchen',en:'Platelets'}, INFO.plt.bau, {de:'Blutgerinnung: Wundverschluss. Reißen auf, setzen Stoffe frei, es entstehen Fibrinfäden.',en:'Blood clotting: closing wounds. They break open, release substances, fibrin threads form.'}, {de:'Viele winzige, unregelmäßige Plättchen.',en:'Many tiny, irregular flakes.'}],
+    [{de:'Blutplasma',en:'Blood plasma'}, {de:'Flüssig, gelblich, überwiegend Wasser (ca. 56 % des Blutes); darin sind viele Stoffe gelöst.',en:'Liquid, yellowish, mostly water (about 56 % of blood); many substances are dissolved in it.'}, {de:'Transport von Nährstoffen, Hormonen, Mineralstoffen, Vitaminen, Abfallstoffen, Kohlenstoffdioxid und der Blutzellen.',en:'Transport of nutrients, hormones, minerals, vitamins, waste products, carbon dioxide and the blood cells.'}, {de:'Keine feste Form: z. B. gelbe Schicht im Reagenzglas.',en:'No fixed shape: e.g. the yellow layer in the test tube.'}]
+  ]
+};
+const TAB2 = {
+  kopf:[{de:'Merkmal',en:'Feature'},{de:'Rote Blutzellen',en:'Red blood cells'},{de:'Weiße Blutzellen',en:'White blood cells'}],
+  zeilen:[
+    [{de:'Form',en:'Shape'},{de:'Scheibe, in der Mitte eingedellt; feste Form',en:'disc dented in the middle; fixed shape'},{de:'unregelmäßig, kann die Gestalt stark verändern',en:'irregular, can change shape a lot'}],
+    [{de:'Größe',en:'Size'},{de:'ca. 7 µm',en:'about 7 µm'},{de:'ca. 10–20 µm (größer)',en:'about 10–20 µm (larger)'}],
+    [{de:'Anzahl pro mL',en:'Number per mL'},{de:'ca. 5 Milliarden',en:'about 5 billion'},{de:'5–8 Millionen (viel seltener)',en:'5–8 million (much rarer)'}],
+    [{de:'Zellkern',en:'Nucleus'},{de:'nein',en:'no'},{de:'ja',en:'yes'}],
+    [{de:'Hämoglobin',en:'Haemoglobin'},{de:'ja (rote Farbe)',en:'yes (red colour)'},{de:'nein',en:'no'}],
+    [{de:'Bewegung',en:'Movement'},{de:'passiv mit dem Blutstrom',en:'passively with the bloodstream'},{de:'einige kriechen aktiv, können Blutgefäße verlassen',en:'some crawl actively, can leave blood vessels'}],
+    [{de:'Aufgabe',en:'Job'},{de:'Transport von Sauerstoff (und Kohlenstoffdioxid)',en:'transport of oxygen (and carbon dioxide)'},{de:'Abwehr von Krankheitserregern und Fremdkörpern',en:'defence against pathogens and foreign bodies'}]
+  ]
+};
+const offen = new Set();
+function tabelle(id, T){
+  let h='<thead><tr>'+T.kopf.map(k=>'<th scope="col">'+L(k)+'</th>').join('')+'</tr></thead><tbody>';
+  T.zeilen.forEach((z,r)=>{
+    h+='<tr><th scope="row">'+L(z[0])+'</th>';
+    z.slice(1).forEach((c,s)=>{ const key=id+'-'+r+'-'+s;
+      h+= offen.has(key) ? '<td class="offen">'+L(c)+'</td>' : '<td><button type="button" class="auf" data-key="'+key+'">'+L({de:'aufdecken',en:'reveal'})+'</button></td>'; });
+    h+='</tr>';
+  });
+  const t=document.getElementById(id); t.innerHTML=h+'</tbody>';
+  t.querySelectorAll('.auf').forEach(b=>b.addEventListener('click',()=>{ offen.add(b.dataset.key); tabellen(); }));
+}
+function tabellen(){ tabelle('tab1',TAB1); tabelle('tab2',TAB2); }
+$('#alleAuf').addEventListener('click',()=>{ [['tab1',TAB1],['tab2',TAB2]].forEach(([id,T])=>T.zeilen.forEach((z,r)=>z.slice(1).forEach((_,s)=>offen.add(id+'-'+r+'-'+s)))); tabellen(); });
+$('#alleZu').addEventListener('click',()=>{ offen.clear(); tabellen(); });
+tabellen(); rerender.push(tabellen);
+
+/* ---------- 11 Lernliste ---------- */
+const KC = [
+  {f:{de:'… die vier Bestandteile des Blutes nennen und in feste und flüssige einteilen?',en:'… name the four components of blood and sort them into solid and liquid?'},a:{de:'Flüssig: Blutplasma (ca. 56 %). Fest (ca. 44 %): rote Blutzellen, weiße Blutzellen, Blutplättchen.',en:'Liquid: blood plasma (about 56 %). Solid (about 44 %): red blood cells, white blood cells, platelets.'},l:'#glas'},
+  {f:{de:'… Stoffe nennen, die im Blutplasma gelöst sind?',en:'… name substances dissolved in blood plasma?'},a:{de:'Wasser (Hauptbestandteil), Glukose, Fette, Proteine, Hormone, Mineralstoffe, Vitamine, Abfallstoffe, Kohlenstoffdioxid.',en:'Water (main part), glucose, fats, proteins, hormones, minerals, vitamins, waste products, carbon dioxide.'},l:'#plasma'},
+  {f:{de:'… den Bau der roten Blutzellen beschreiben und erklären, warum er zur Funktion passt?',en:'… describe the structure of red blood cells and explain why it fits their function?'},a:{de:'Eingedellte Scheibe → größere Oberfläche → mehr Sauerstoff aufnehmen/abgeben. Kein Zellkern → mehr Platz für Hämoglobin → mehr Sauerstoff transportieren.',en:'Dented disc → larger surface → more oxygen taken up/released. No nucleus → more room for haemoglobin → more oxygen transported.'},l:'#rot'},
+  {f:{de:'… erklären, warum rote Blutzellen ständig neu gebildet werden?',en:'… explain why red blood cells are constantly replaced?'},a:{de:'Ohne Zellkern leben sie nur etwa 110 Tage. Neue werden im roten Knochenmark gebildet.',en:'Without a nucleus they live only about 110 days. New ones are made in the red bone marrow.'},l:'#rot'},
+  {f:{de:'… rote und weiße Blutzellen nach Form, Größe, Anzahl und Aufgabe vergleichen?',en:'… compare red and white blood cells by shape, size, number and job?'},a:{de:'Rot: eingedellte Scheibe, 7 µm, 5 Milliarden/mL, Sauerstofftransport. Weiß: veränderliche Gestalt, 10–20 µm, 5–8 Millionen/mL, Abwehr.',en:'Red: dented disc, 7 µm, 5 billion/mL, oxygen transport. White: changing shape, 10–20 µm, 5–8 million/mL, defence.'},l:'#tabellen'},
+  {f:{de:'… beschreiben, wie weiße Blutzellen Krankheitserreger bekämpfen?',en:'… describe how white blood cells fight pathogens?'},a:{de:'Einige kriechen aktiv, verlassen die Blutgefäße und fressen Erreger auf. Dabei sterben sie oft ab; Eiter besteht überwiegend aus abgestorbenen weißen Blutzellen.',en:'Some crawl actively, leave the blood vessels and eat pathogens. They often die doing so; pus consists mostly of dead white blood cells.'},l:'#weiss'},
+  {f:{de:'… Blutplättchen beschreiben?',en:'… describe platelets?'},a:{de:'Bruchstücke besonderer Zellen, 2–3 µm, ohne Zellkern, 200–300 Millionen/mL, leben 8–14 Tage, werden im Knochenmark gebildet.',en:'Fragments of special cells, 2–3 µm, no nucleus, 200–300 million/mL, live 8–14 days, made in the bone marrow.'},l:'#gerinnung'},
+  {f:{de:'… den Ablauf der Blutgerinnung als Flussdiagramm darstellen?',en:'… show the steps of blood clotting as a flow chart?'},a:{de:'Verletzung → Blutplättchen reißen auf → Stoffe frei → Plasma-Protein wird zu Fibrin → Netz fängt rote Blutzellen → Blutpfropf verschließt Wunde → Schorf.',en:'Injury → platelets break open → substances released → plasma protein becomes fibrin → net traps red blood cells → clot closes wound → scab.'},l:'#gerinnung'},
+  {f:{de:'… die Bedeutung der Blutgerinnung erläutern?',en:'… explain why blood clotting matters?'},a:{de:'Wunden schließen sich schnell, so gibt es keinen großen Blutverlust. Mehr als 1 Liter Blutverlust ist für Erwachsene lebensgefährlich.',en:'Wounds close quickly, so there is no large blood loss. Losing more than 1 litre is life-threatening for adults.'},l:'#gerinnung'},
+  {f:{de:'… Blutplasma und Blutserum unterscheiden?',en:'… tell blood plasma and blood serum apart?'},a:{de:'Serum ist Plasma ohne das Protein, das für die Fibrinbildung nötig ist.',en:'Serum is plasma without the protein needed to form fibrin.'},l:'#gerinnung'},
+  {f:{de:'… die Anzahl der roten Blutzellen in 5 Litern Blut berechnen?',en:'… calculate the number of red blood cells in 5 litres of blood?'},a:{de:'5 L = 5000 mL; 5 Milliarden · 5000 = 25 Billionen (2,5 · 10¹³).',en:'5 L = 5000 mL; 5 billion × 5000 = 25 trillion (2.5 × 10¹³).'},l:'#rechnen'}
+];
+const KC_KEY='bio7-blut-kannich';
+let kcStand={}; try{ kcStand=JSON.parse(localStorage.getItem(KC_KEY)||'{}')||{}; }catch(e){ kcStand={}; }
+function kc(){
+  const box=$('#kcListe'); box.innerHTML='';
+  KC.forEach((k,i)=>{
+    const d=document.createElement('div'); d.className='kc'+(kcStand[i]?' erledigt':'');
+    d.innerHTML='<input type="checkbox" id="kc'+i+'"'+(kcStand[i]?' checked':'')+' aria-label="'+L({de:'Kann ich',en:'I can'})+'"><details><summary>'+L({de:'Kann ich ',en:'Can I '})+L(k.f)+'</summary><div class="antwort"><p>'+L(k.a)+'</p><a href="'+k.l+'">'+L({de:'→ zum Abschnitt',en:'→ go to section'})+'</a></div></details>';
+    d.querySelector('input').addEventListener('change',e=>{ kcStand[i]=e.target.checked; try{ localStorage.setItem(KC_KEY,JSON.stringify(kcStand)); }catch(err){} kc(); });
+    box.appendChild(d);
+  });
+  const n=KC.filter((_,i)=>kcStand[i]).length;
+  $('#kcStand').textContent = n+' / '+KC.length+L({de:' abgehakt',en:' ticked'});
+}
+kc(); rerender.push(kc);
+
+/* ---------- 12 Quiz ---------- */
+const QUIZ = [
+  {q:{de:'Wie viel Prozent des Blutes macht das Blutplasma etwa aus?',en:'About what percentage of blood is plasma?'},o:[{de:'44 %',en:'44 %'},{de:'56 %',en:'56 %'},{de:'90 %',en:'90 %'},{de:'10 %',en:'10 %'}],r:1,e:{de:'56 % flüssig (Plasma), 44 % feste Bestandteile.',en:'56 % liquid (plasma), 44 % solid components.'}},
+  {q:{de:'Welcher Bestandteil transportiert den Sauerstoff?',en:'Which component transports oxygen?'},o:[{de:'Weiße Blutzellen',en:'White blood cells'},{de:'Blutplättchen',en:'Platelets'},{de:'Rote Blutzellen',en:'Red blood cells'},{de:'Fibrin',en:'Fibrin'}],r:2,e:{de:'Mithilfe des Hämoglobins.',en:'With the help of haemoglobin.'}},
+  {q:{de:'Welchen Vorteil hat es, dass rote Blutzellen keinen Zellkern haben?',en:'What is the advantage of red blood cells having no nucleus?'},o:[{de:'Sie leben dadurch länger.',en:'They live longer.'},{de:'Mehr Platz für Hämoglobin.',en:'More room for haemoglobin.'},{de:'Sie können kriechen.',en:'They can crawl.'},{de:'Sie können Erreger fressen.',en:'They can eat pathogens.'}],r:1,e:{de:'Mehr Hämoglobin = mehr Sauerstoff. Der Nachteil: nur ca. 110 Tage Lebensdauer.',en:'More haemoglobin = more oxygen. The drawback: only about 110 days of life.'}},
+  {q:{de:'Wozu dient die Delle in der Mitte der roten Blutzelle?',en:'What is the dent in the middle of a red blood cell good for?'},o:[{de:'Sie vergrößert die Oberfläche.',en:'It increases the surface.'},{de:'Dort sitzt der Zellkern.',en:'The nucleus sits there.'},{de:'Sie macht die Zelle schwerer.',en:'It makes the cell heavier.'},{de:'Dort wird Fibrin gebildet.',en:'Fibrin is made there.'}],r:0,e:{de:'Größere Oberfläche: mehr Sauerstoff kann aufgenommen und abgegeben werden.',en:'Larger surface: more oxygen can be taken up and released.'}},
+  {q:{de:'Welche Blutbestandteile haben einen Zellkern?',en:'Which blood components have a nucleus?'},o:[{de:'Nur die roten Blutzellen',en:'Only red blood cells'},{de:'Nur die weißen Blutzellen',en:'Only white blood cells'},{de:'Rote und weiße Blutzellen',en:'Red and white blood cells'},{de:'Blutplättchen',en:'Platelets'}],r:1,e:{de:'Rote Blutzellen und Blutplättchen haben keinen Zellkern.',en:'Red blood cells and platelets have no nucleus.'}},
+  {q:{de:'Wie groß ist eine rote Blutzelle?',en:'How big is a red blood cell?'},o:[{de:'7 mm',en:'7 mm'},{de:'0,7 mm',en:'0.7 mm'},{de:'7 µm',en:'7 µm'},{de:'70 µm',en:'70 µm'}],r:2,e:{de:'7 Mikrometer = 7 tausendstel Millimeter.',en:'7 micrometres = 7 thousandths of a millimetre.'}},
+  {q:{de:'Was ist Fibrin?',en:'What is fibrin?'},o:[{de:'Ein Hormon',en:'A hormone'},{de:'Proteinfäden, die ein Netz bilden',en:'Protein threads that form a net'},{de:'Ein Teil des Hämoglobins',en:'Part of haemoglobin'},{de:'Eine Art weiße Blutzelle',en:'A kind of white blood cell'}],r:1,e:{de:'Fibrin entsteht bei der Blutgerinnung aus einem Protein des Plasmas.',en:'Fibrin forms from a plasma protein during blood clotting.'}},
+  {q:{de:'Woraus besteht Eiter überwiegend?',en:'What does pus mainly consist of?'},o:[{de:'Abgestorbenen roten Blutzellen',en:'Dead red blood cells'},{de:'Blutplasma',en:'Blood plasma'},{de:'Abgestorbenen weißen Blutzellen',en:'Dead white blood cells'},{de:'Fibrin',en:'Fibrin'}],r:2,e:{de:'Weiße Blutzellen sterben beim Fressen von Erregern häufig ab.',en:'White blood cells often die while eating pathogens.'}},
+  {q:{de:'Wo werden rote Blutzellen gebildet?',en:'Where are red blood cells made?'},o:[{de:'Im Herzen',en:'In the heart'},{de:'Im roten Knochenmark',en:'In the red bone marrow'},{de:'In der Lunge',en:'In the lungs'},{de:'Im Blutplasma',en:'In the blood plasma'}],r:1,e:{de:'Im Inneren einiger Knochen.',en:'Inside some bones.'}},
+  {q:{de:'Was ist im Blutplasma NICHT frei gelöst?',en:'What is NOT freely dissolved in blood plasma?'},o:[{de:'Glukose',en:'Glucose'},{de:'Hormone',en:'Hormones'},{de:'Kohlenstoffdioxid',en:'Carbon dioxide'},{de:'Hämoglobin',en:'Haemoglobin'}],r:3,e:{de:'Hämoglobin steckt in den roten Blutzellen.',en:'Haemoglobin is inside the red blood cells.'}},
+  {q:{de:'Was ist Blutserum?',en:'What is blood serum?'},o:[{de:'Plasma ohne das Protein für die Fibrinbildung',en:'Plasma without the protein for fibrin formation'},{de:'Blut ohne Wasser',en:'Blood without water'},{de:'Eine Mischung aus Blutplättchen',en:'A mix of platelets'},{de:'Das Gleiche wie Eiter',en:'The same as pus'}],r:0,e:{de:'Serum kann deshalb nicht mehr gerinnen.',en:'So serum can no longer clot.'}},
+  {q:{de:'Wie lange leben Blutplättchen?',en:'How long do platelets live?'},o:[{de:'8–14 Tage',en:'8–14 days'},{de:'etwa 110 Tage',en:'about 110 days'},{de:'1 Jahr',en:'1 year'},{de:'ein ganzes Leben',en:'a whole lifetime'}],r:0,e:{de:'Noch kürzer als rote Blutzellen; sie werden im Knochenmark ständig nachgebildet.',en:'Even shorter than red blood cells; they are constantly replaced in the bone marrow.'}}
+];
+let antworten = [];
+function quizNeu(){ antworten = new Array(QUIZ.length).fill(null); quiz(); }
+function quiz(){
+  const box=$('#quizFragen'); box.innerHTML='';
+  QUIZ.forEach((f,i)=>{
+    const d=document.createElement('div'); d.className='frage';
+    d.innerHTML='<p>'+(i+1)+'. '+L(f.q)+'</p>';
+    const o=document.createElement('div'); o.className='optionen';
+    f.o.forEach((opt,j)=>{
+      const b=document.createElement('button'); b.type='button'; b.textContent=L(opt);
+      if(antworten[i]!==null){ b.disabled=true; if(j===f.r) b.classList.add('richtig'); else if(j===antworten[i]) b.classList.add('falsch'); }
+      b.addEventListener('click',()=>{ antworten[i]=j; quiz(); });
+      o.appendChild(b);
+    });
+    d.appendChild(o);
+    if(antworten[i]!==null) d.insertAdjacentHTML('beforeend','<div class="erkl">'+(antworten[i]===f.r?'✓ ':'✗ ')+L(f.e)+'</div>');
+    box.appendChild(d);
+  });
+  const beantwortet=antworten.filter(a=>a!==null).length, richtig=antworten.filter((a,i)=>a===QUIZ[i].r).length;
+  $('#quizStand').textContent = richtig+' / '+QUIZ.length+L({de:' richtig',en:' correct'})+(beantwortet===QUIZ.length ? (richtig===QUIZ.length?L({de:' – perfekt! 🎉',en:' – perfect! 🎉'}):L({de:' – schau dir die falschen nochmal an.',en:' – have another look at the wrong ones.'})) : '');
+}
+$('#quizNeu').addEventListener('click', quizNeu);
+quizNeu(); rerender.push(quiz);
+
+/* ---------- Start ---------- */
+let startLang='de';
+try{ const p=new URLSearchParams(location.search).get('lang'); startLang = p || localStorage.getItem('blut-lang') || 'de'; }catch(e){}
+setLang(startLang, false);
+})();
+</script>
+</body>
+</html>

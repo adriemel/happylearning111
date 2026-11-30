@@ -113,7 +113,7 @@ Everything lives in `public/scenes/classroom/`; no code change needed:
 - Keep the horizon below the front board (~77 % of the stage height) and front layers below ~76 %, or they cover the board.
 
 ## HTML Files
-All 25 HTML files are fully self-contained (inline CSS/JS, some use Google Fonts CDN). No local assets.
+All 26 HTML files are fully self-contained (inline CSS/JS, some use Google Fonts CDN). No local assets.
 
 | File | DE Title | Subject | Lang | API |
 |------|----------|---------|------|-----|
@@ -125,6 +125,7 @@ All 25 HTML files are fully self-contained (inline CSS/JS, some use Google Fonts
 | stoffgemische-labor.html | Heterogene Stoffgemische | Chemie | DE | |
 | quiz-Chemie.html | Quiz: Chemie-Klassenarbeit | Chemie | DE | |
 | pflanzenzelle-fotosynthese.html | Pflanzenzelle & Fotosynthese | Biologie | DE | |
+| blut-zusammensetzung.html | Zusammensetzung des Blutes | Biologie | DE (EN toggle) | |
 | wetter-klima.html | Wetter & Klima Kompass | Erdkunde | DE | |
 | wind-passat.html | Winde & Passat | Erdkunde | DE | |
 | Fabulator.html | Fabulator | Deutsch | DE | ✓ |
