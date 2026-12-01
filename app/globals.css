@@ -163,6 +163,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .toprite { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 
+/* "by AMELiE" signature logo in the top bar (components/AmelieLogo.jsx) */
+.amelie-logo { height: 34px; width: auto; flex: none; margin-right: 10px; display: block; }
+.amelie-logo .al-by      { fill: var(--text-secondary); }
+.amelie-logo .al-a1      { fill: var(--lime); }
+.amelie-logo .al-a2      { fill: color-mix(in srgb, var(--lime) 70%, var(--bg)); }
+.amelie-logo .al-ring-in { fill: var(--text-muted); }
+.amelie-logo .al-ring-out{ fill: var(--text-secondary); }
+.amelie-logo .al-letters { fill: var(--text-primary); }
+.amelie-logo .al-i       { fill: var(--lime); }
+@media (max-width: 480px) { .amelie-logo { display: none; } }
+
 .lang-toggle {
   display: flex; border: 1px solid var(--border); border-radius: 6px; padding: 2px;
   background: var(--bg-card);

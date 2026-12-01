@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useSearch } from "./hooks/useSearch";
+import AmelieLogo from "./AmelieLogo";
 
 function BrandMini() {
   return (
@@ -64,6 +65,7 @@ export default function TopBar({ query, onQuery, lang, onLang, tweaksOpen, onTwe
         <BrandMini />
         <Search value={query} onChange={onQuery} placeholder={searchPlaceholder} />
         <div className="toprite">
+          <AmelieLogo />
           <LangToggle lang={lang} onChange={onLang} />
           <TweaksButton open={tweaksOpen} onClick={onTweaksToggle} />
         </div>
