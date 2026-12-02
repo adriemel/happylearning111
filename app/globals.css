@@ -697,3 +697,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--lime); outline-
   .main { padding-top: 1.5rem; }
   .library-heading .library-action { margin-left: 0; }
 }
+
+/* "Deine Themen" view toggle (Raum | Liste) + space held before the view preference is known */
+.library-heading .view-toggle { margin-left: auto; }
+.library-placeholder { height: clamp(360px, 62vh, 560px); }

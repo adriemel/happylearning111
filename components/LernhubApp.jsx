@@ -10,7 +10,7 @@ import Hero from "./Hero";
 import Section from "./Section";
 import PageCard from "./PageCard";
 import Tweaks from "./Tweaks";
-import ClassroomRing from "./ClassroomRing";
+import NightLibrary from "./NightLibrary";
 
 const BATCH = 12;
 
@@ -83,14 +83,14 @@ export default function LernhubApp() {
                   <button className={tweaks.view === "list" ? "on" : ""} aria-pressed={tweaks.view === "list"} onClick={() => set({ view: "list" })}>{t.viewList}</button>
                 </div>
               </header>
-              {tweaks.view === "room" && <ClassroomRing subjects={subjects} panels={PANELS} lang={lang} />}
+              {tweaks.view === "room" && <NightLibrary panels={PANELS} lang={lang} />}
               {tweaks.view === "list" && <>
                 {subjects.slice(0, topicLimit).map(subject => <Section key={subject} subject={subject}
                   items={PANELS.filter(p => p.subject === subject)} lang={lang}
                   open={openSubject === subject} onToggle={() => setOpenSubject(current => current === subject ? null : subject)} />)}
                 {subjects.length > topicLimit && <button className="library-action load-more" onClick={() => setTopicLimit(n => n + BATCH)}>{t.moreTopics}</button>}
               </>}
-              {!tweaks.view && <div className="classroom-placeholder" aria-hidden="true" />}
+              {!tweaks.view && <div className="library-placeholder" aria-hidden="true" />}
             </section>
           </>
         )}

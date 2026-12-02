@@ -38,7 +38,7 @@ That's it — the card appears automatically in the correct subject section with
 
 The homepage shows the three newest dated entries above a collapsed topic library. Keep `addedAt` unchanged when updating a page; it means first publication, not last edit. Existing dates were backfilled from the first catalog registration in Git history. Undated entries remain discoverable in their topic and search but are excluded from Recently added.
 
-Topics sort alphabetically by the current DE/EN display name. "Deine Themen" has two views, toggled with `Raum | Liste` in its header (the `view` tweak): **Raum** shows the 3D classroom ring (`ClassroomRing`, one board per subject), **Liste** the accordion, where only one topic opens at a time. The library reveals 12 topics at a time, each topic reveals 6 pages at a time, and global search and the additions archive reveal 12 pages at a time. Search covers the whole catalog, including collapsed or not-yet-shown topics. The palette is a midnight-blue dark theme with neon subject colors (retuned 2026-11 so that no two subjects look alike); see Design System.
+Topics sort alphabetically by the current DE/EN display name. "Deine Themen" has two views, toggled with `Raum | Liste` in its header (the `view` tweak): **Raum** shows the Nachtbibliothek (`NightLibrary`, a night-time room with a cabinet holding one book or object per subject), **Liste** the accordion, where only one topic opens at a time. The library reveals 12 topics at a time, each topic reveals 6 pages at a time, and global search and the additions archive reveal 12 pages at a time. Search covers the whole catalog, including collapsed or not-yet-shown topics. The palette is a midnight-blue dark theme with neon subject colors (retuned 2026-11 so that no two subjects look alike); see Design System.
 
 ### Adding a new subject
 If the subject doesn't exist yet, also:
@@ -47,7 +47,7 @@ If the subject doesn't exist yet, also:
 - Add CSS color tokens to the `:root` block in `globals.css` (`--tag-X-bg`, `--tag-X-text`, `--tag-X-border`)
 - Add a `[data-subject="X"] .subject-tag { ... }` binding in `globals.css`
 
-The classroom ring needs nothing extra: the board, its dot and the ring radius follow from `PANELS` automatically, and board/dot colors reuse the `.subject-tag` binding. Optionally add an icon for the subject in `components/SubjectIcon.jsx` (paste the inner SVG of a Lucide icon from lucide.dev); without one the board shows a generic book icon.
+The Nachtbibliothek needs nothing extra: a new subject appears automatically as a book on an extra shelf (sorted by display name; the cabinet and room grow by one shelf), and its colour is read from the `.subject-tag` binding. Optionally add an icon in `components/SubjectIcon.jsx` (paste the inner SVG of a Lucide icon from lucide.dev; without one the cover and book page show a generic book icon), or give it a hand-placed slot in `LAYOUTS` in `components/nightLibrary/scene.js`.
 
 ## Project Structure
 ```
@@ -66,9 +66,13 @@ HappyLearning/
 │   ├── Section.jsx             # Accessible collapsible topic + batched card grid
 │   ├── PageCard.js             # Card: subject tag, lang badge, title, desc, Öffnen/Open, API badge
 │   ├── Tweaks.jsx              # Floating panel: density (Compact/Cozy/Spacious) + descriptions on/off
-│   ├── ClassroomRing.jsx       # "use client" Raum view: CSS 3D ring of subject boards, zoom (GSAP, lazy import), room parallax
-│   ├── classroom.css           # Styles for ClassroomRing (imported by it) + the view toggle placement
-│   ├── SubjectIcon.jsx         # Inline Lucide SVG icon per subject for the classroom boards (ISC license notice inside)
+│   ├── NightLibrary.jsx        # "use client" Raum view: thin wrapper that mounts the Nachtbibliothek scene
+│   ├── nightLibrary/
+│   │   ├── scene.js            # Imperative scene: layouts, books/objects, props, open-book <dialog>, globe animation
+│   │   ├── art.js              # SVG art as strings (dog, robot, plants, globe frame, flask, ukulele, …)
+│   │   ├── nightLibrary.css    # All styles, scoped to .nl (scene) and .nl-dlg (dialog)
+│   │   └── land-110m.json      # Natural Earth 110m land (public domain, via world-atlas 2.0.2), simplified, ice split off
+│   ├── SubjectIcon.jsx         # Lucide SVG icons per subject (exports ICONS/FALLBACK; ISC license notice inside)
 │   └── hooks/
 │       ├── useTweaks.js        # Reads/writes localStorage "lernhub-tweaks"; defaults cozy/show/de, view by motion preference
 │       └── useSearch.js        # ⌘K / / / Escape keyboard shortcuts for the search input
@@ -77,8 +81,7 @@ HappyLearning/
 │   ├── subjects.js             # SUBJECT_ORDER + SUBJECT_META (de/en names + blurbs)
 │   └── i18n.js                 # T dictionary — all UI strings in de + en
 ├── public/
-│   ├── pages/                  # Raw HTML files — never touch these when adding a new page
-│   └── scenes/classroom/       # Room art for ClassroomRing: wall/floor/window/desks.svg + scene.json
+│   └── pages/                  # Raw HTML files — never touch these when adding a new page
 ├── next.config.mjs
 └── package.json
 ```
@@ -100,17 +103,13 @@ Persists `{ density: "cozy", descriptions: "show", lang: "de", view: null }`. To
 - **Cozy** — 3 cols (default)
 - **Spacious** — 3 cols with more gap/padding
 
-## Classroom ring (`ClassroomRing.jsx`)
-- Plain DOM + CSS 3D: stage has `perspective: R`, ring sits at `translateZ(R)` (viewer in the room centre) and rotates by `pos × 360/N`; board `i` is at `rotateY(-i·step) translateZ(-R)` with `R = W·(1 + BOARD_GAP) / (2·tan(π/N))`; `BOARD_GAP` (0.22) leaves a gap between neighbours (0 = they touch). The active board has a backlight glow in its subject color (opacity fade only). Board layout ("poster"): centred icon halo (`SubjectIcon`), large subject title, blurb, page-count pill (no page titles; they appear after zooming in); no visible button: an invisible full-board button (`.board-open`, aria-label "Öffnen: …") makes the whole front board the tap/click/Enter target. Sizes scale with the board width. `pos` is unwrapped (last → first is one step). W/H are recomputed from the stage size (ResizeObserver).
-- Rotation is a CSS transition only (no per-frame JS); drag writes one CSS variable (`--drag`) per animation frame. Room layers are rebased by whole tiles after each move (on `transitionend`, with a 700 ms timer fallback); every layer, including front layers, must keep its `transform` transition or the rebase is skipped and the layer drifts off the stage. Board titles shrink to fit their longest word (`--title-em`, from `TITLE_EM_PER_CHAR`) and never break inside a word. Visibility by circular distance: 1 / 0.8 / 0.3, further boards are `inert` + `aria-hidden`. Never shows boards at ≥ 90°.
-- Zoom (tap/Enter on the front board): GSAP `import("gsap")` on demand moves the camera (`translateZ` + slight scale), the board grows to show the full page list; Esc or "Zurück" zooms out. Reduced motion: no transitions, zoom is instant.
-- Keyboard: Tab to the front board (invisible "Öffnen" button), ←/→ rotate, Enter zooms, Esc back; the A–Z dot strip follows in Tab order. `aria-live` announces the active subject.
-
-### Replacing the room
-Everything lives in `public/scenes/classroom/`; no code change needed:
-- Replace or add SVG layers. Each layer is scaled to its height and repeated horizontally, so its left and right edges must tile. Do not put `--` inside SVG/XML comments (invalid XML, the browser then shows nothing).
-- Edit `scene.json`: per layer `file`, `z` (draw order; `z > ringZ` = in front of the boards, faded out while zoomed), `parallax` (px shift per degree of ring rotation), `tileAspect` (SVG width / height), and `top` / `bottom` / `height` (CSS lengths in the stage). `tokens` documents which palette colors the art uses.
-- Keep the horizon below the front board (~77 % of the stage height) and front layers below ~76 %, or they cover the board.
+## Nachtbibliothek (`NightLibrary.jsx` + `components/nightLibrary/`)
+- A room drawn at a fixed design size and scaled to the section width: `wide` layout (940 px, 3 shelves) and, below 760 px host width, `tall` (420 px, 4 shelves, so phones show it at ~85 % instead of shrinking it). Hand-placed slots per layout live in `LAYOUTS.rows` in `scene.js`; `flower` and `deco` are decorative slots.
+- Items: Chemie = flask, Erdkunde = globe, Musik = ukulele, Games = handheld console (objects with a name tag); all other subjects are books. Display names longer than 9 characters (`LONG_TITLE`) stand face-out as a cover; shorter ones are spines. Names follow the DE/EN toggle.
+- Clicking a subject opens a `<dialog>` styled as an open book (cover flips open; page list on the right, newest first; ‹ › flip to the neighbouring subject; Esc / backdrop / × close). Pages open in a new tab.
+- Props: lamp = light switch (dark mode makes the books glow), window = shooting star, sleeping dog wakes on click or when the ball is thrown, robot waves, plants rustle, the flower blooms on hover (tap on touch), the ukulele shows notes on hover.
+- Globe: real coastlines (`land-110m.json`), orthographic projection with `d3-geo` (lazy import), axis tilted 23.44°, turns west → east (1 turn / 24 s, 3 s on hover). Reduced motion: still frame, no animations.
+- The scene is plain DOM built from strings (`mountNightLibrary(host, opts)` returns `destroy()`); React only remounts it when `PANELS` or the language changes.
 
 ## HTML Files
 All 26 HTML files are fully self-contained (inline CSS/JS, some use Google Fonts CDN). No local assets.
