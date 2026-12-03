@@ -20,14 +20,17 @@
 .nl .prop svg { display: block; overflow: visible; }
 .nl .book { --c: #fff; position: relative; border: 0; padding: 0; cursor: pointer; flex: none; transition: transform .35s cubic-bezier(.2,.8,.2,1.2), filter .3s; -webkit-tap-highlight-color: transparent; }
 .nl .book:hover { transform: translateY(-10px); filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--c) 45%, transparent)); }
+/* While lifted, extend the hit area down to where the item stood, so hovering its lower edge does not flicker on/off */
+.nl .book::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 0; }
+.nl .book:hover::after { height: 14px; }
 .nl :is(.book, .prop):focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; border-radius: 4px; }
 .nl .book svg { display: block; }
 
-.nl .spine { width: var(--w); height: var(--h); border-radius: 3px 3px 1px 1px; display: flex; flex-direction: column; align-items: center; padding: 10px 0 12px; overflow: hidden; color: #12112a;
+.nl .spine { width: var(--w); height: var(--h); border-radius: 3px 3px 1px 1px; display: flex; flex-direction: column; align-items: center; padding: 10px 0 12px; color: #12112a;
   background: linear-gradient(90deg, color-mix(in oklab, var(--c) 70%, #000) 0 8%, var(--c) 30% 70%, color-mix(in oklab, var(--c) 75%, #000)); }
 .nl .spine::before { content: ""; position: absolute; left: 0; right: 0; height: 3px; background: rgb(12 11 28 / .5); top: 40px; }
 .nl .sp-deco { opacity: .8; }
-.nl .sp-title { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 15px/1 var(--nl-ui); letter-spacing: .02em; white-space: nowrap; flex: 1; display: flex; align-items: center; }
+.nl .sp-title { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 15px/1 var(--nl-ui); letter-spacing: .02em; white-space: nowrap; flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; }
 .nl .cover { width: var(--w); height: var(--h); border-radius: 2px 6px 6px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px 10px; text-align: center;
   background: var(--c); color: #12112a; box-shadow: inset 10px 0 0 rgb(0 0 0 / .22), inset 0 0 0 6px rgb(12 11 28 / .15); }
 .nl .cv-title { font: 400 21px/1.02 var(--nl-serif); }
@@ -91,6 +94,36 @@
 .nl .obj:is(:hover, :focus-visible) .notes i:nth-child(3) { animation-delay: 1s; }
 .nl .obj:is(:hover, :focus-visible) .notes i:nth-child(4) { animation-delay: 1.5s; }
 @keyframes nl-note { 0% { opacity: 0; translate: 0 0; rotate: 0deg; } 15% { opacity: 1; } 100% { opacity: 0; translate: var(--nx, 30px) -70px; rotate: 20deg; } }
+/* Flask: boils on hover (faster bubbles, moving surface, fizz rising out of the neck, slight jiggle) */
+.nl .fl { transform-box: fill-box; transform-origin: 50% 100%; }
+.nl .fl-boil, .nl .fl-fizz { opacity: 0; }
+.nl .fl-fizz { transform-box: fill-box; transform-origin: center; }
+.nl .obj:is(:hover, :focus-visible) .fl { animation: nl-jiggle .22s ease-in-out infinite alternate; }
+.nl .obj:is(:hover, :focus-visible) .bub { animation-duration: 1.1s; }
+.nl .obj:is(:hover, :focus-visible) .fl-boil { animation: nl-boil .9s ease-in infinite; }
+.nl .obj:is(:hover, :focus-visible) .fl-surf { animation: nl-surf .6s linear infinite; }
+.nl .obj:is(:hover, :focus-visible) .fl-fizz { animation: nl-fizz 1.4s ease-out infinite; }
+@keyframes nl-jiggle { from { rotate: -1.5deg; } to { rotate: 1.5deg; } }
+@keyframes nl-boil { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-44px); opacity: 0; } }
+@keyframes nl-surf { to { transform: translateX(20px); } }
+@keyframes nl-fizz { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--fx), -34px) scale(1.15); opacity: 0; } }
+
+/* Handheld: Tetris loop on hover (T drops, O fills the gap, bottom row flashes and clears, stack drops one row). Reduced motion keeps the idle sprite. */
+.nl .gb-tt { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .nl .obj:is(:hover, :focus-visible) .gb-idle { display: none; }
+  .nl .obj:is(:hover, :focus-visible) .gb-tt { display: inline; animation: nl-tt-fade 4.4s linear infinite; }
+  .nl .obj:is(:hover, :focus-visible) .tt-t { animation: nl-tt-t 4.4s steps(5, end) infinite; }
+  .nl .obj:is(:hover, :focus-visible) .tt-o { animation: nl-tt-o 4.4s steps(7, end) infinite; }
+  .nl .obj:is(:hover, :focus-visible) .tt-row { animation: nl-tt-flash 4.4s steps(1, end) infinite; }
+  .nl .obj:is(:hover, :focus-visible) .tt-above { animation: nl-tt-drop 4.4s steps(1, end) infinite; }
+}
+@keyframes nl-tt-fade { 0%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes nl-tt-t { 0% { transform: translateY(-30px); } 26%, 100% { transform: none; } }
+@keyframes nl-tt-o { 0%, 30% { transform: translateY(-42px); } 58%, 100% { transform: none; } }
+@keyframes nl-tt-flash { 0%, 58% { opacity: 1; } 61% { opacity: .15; } 64% { opacity: 1; } 67% { opacity: .15; } 70% { opacity: 1; } 72%, 100% { opacity: 0; } }
+@keyframes nl-tt-drop { 0%, 72% { transform: none; } 75%, 100% { transform: translateY(6px); } }
+
 .nl .flower .petals { transform-box: fill-box; transform-origin: center; transform: scale(0) rotate(-40deg); transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
 .nl .flower .bud { transition: opacity .3s; }
 .nl .flower:is(:hover, :focus-visible, .bloom) .petals { transform: none; }
@@ -120,7 +153,18 @@
 .nl .robot .heart { display: none; }
 .nl .robot.spin .heart { display: inline; }
 .nl .robot.spin .eye-dot { display: none; }
+.nl .cab-shelf .robot { flex: none; }
 .nl .js-plant.abs { z-index: 3; }
+
+/* Spider web above the cabinet: hover the spider or click/tap the web and it climbs out of view, then drops back */
+.nl .spider { z-index: 3; }
+.nl .spider .sp-move { transition: transform 1.3s cubic-bezier(.3, 1.35, .5, 1); }
+.nl .spider.hide .sp-move { transform: translateY(-112px); transition: transform .5s cubic-bezier(.5, 0, .8, .4); }
+.nl .spider .sp-bob { animation: nl-sp-bob 3.4s ease-in-out infinite alternate; }
+@keyframes nl-sp-bob { from { translate: 0 -2px; } to { translate: 0 3px; } }
+.nl .spider .sp-legs { transform-box: fill-box; transform-origin: center; }
+.nl .spider.hide .sp-legs { animation: nl-sp-legs .12s steps(2) infinite; }
+@keyframes nl-sp-legs { to { transform: scaleX(.85); } }
 
 /* Dog (sleeps in its basket; click or ball wakes it) */
 .nl .dog-wrap { left: var(--dog-x); bottom: 30px; z-index: 3; }

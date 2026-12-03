@@ -104,10 +104,12 @@ Persists `{ density: "cozy", descriptions: "show", lang: "de", view: null }`. To
 - **Spacious** — 3 cols with more gap/padding
 
 ## Nachtbibliothek (`NightLibrary.jsx` + `components/nightLibrary/`)
-- A room drawn at a fixed design size and scaled to the section width: `wide` layout (940 px, 3 shelves) and, below 760 px host width, `tall` (420 px, 4 shelves, so phones show it at ~85 % instead of shrinking it). Hand-placed slots per layout live in `LAYOUTS.rows` in `scene.js`; `flower` and `deco` are decorative slots.
+- A room drawn at a fixed design size and scaled to the section width: `wide` layout (940 px, 3 shelves) and, below 760 px host width, `tall` (420 px, 4 shelves, so phones show it at ~85 % instead of shrinking it). Hand-placed slots per layout live in `LAYOUTS.rows` in `scene.js`; `flower`, `deco` and `robot` are non-subject slots (`DECOR`; the robot stands on the top shelf next to Biologie).
 - Items: Chemie = flask, Erdkunde = globe, Musik = ukulele, Games = handheld console (objects with a name tag); all other subjects are books. Display names longer than 9 characters (`LONG_TITLE`) stand face-out as a cover; shorter ones are spines. Names follow the DE/EN toggle.
 - Clicking a subject opens a `<dialog>` styled as an open book (cover flips open; page list on the right, newest first; ‹ › flip to the neighbouring subject; Esc / backdrop / × close). Pages open in a new tab.
-- Props: lamp = light switch (dark mode makes the books glow), window = shooting star, sleeping dog wakes on click or when the ball is thrown, robot waves, plants rustle, the flower blooms on hover (tap on touch), the ukulele shows notes on hover.
+- Props: lamp = light switch (dark mode makes the books glow), window = shooting star, sleeping dog wakes on click or when the ball is thrown, robot waves and says a random line (`robotSays` in `i18n.js`), plants rustle, the flower blooms on hover (tap on touch), the ukulele shows notes on hover, the flask boils on hover, the handheld plays a Tetris-style loop on hover (idle sprite under reduced motion).
+- Spider web (`A.web(h)`, wall above the cabinet, position `LAYOUTS.web`): hovering the spider or clicking/tapping the web makes it climb out of view; it drops back after 4.5 s.
+- Shelf items lift 10 px on hover; a `::after` strip below each lifted item keeps the hover stable at its lower edge (otherwise items wobble). Keep `overflow` off `.spine` itself (it sits on `.sp-title`), or the strip is clipped.
 - Globe: real coastlines (`land-110m.json`), orthographic projection with `d3-geo` (lazy import), axis tilted 23.44°, turns west → east (1 turn / 24 s, 3 s on hover). Reduced motion: still frame, no animations.
 - The scene is plain DOM built from strings (`mountNightLibrary(host, opts)` returns `destroy()`); React only remounts it when `PANELS` or the language changes.
 

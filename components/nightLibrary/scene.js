@@ -17,11 +17,12 @@ const BOOK_SIZE = {
   Mathematik: { w: 104, h: 128 }, Physik: { w: 42, h: 122 }, Biologie: { w: 44, h: 126 }, Deutsch: { w: 44, h: 128 },
   Englisch: { w: 46, h: 120 }, Allgemein: { w: 50, h: 130 }, "AI für Kinder": { w: 112, h: 128 },
 };
+const DECOR = new Set(["flower", "deco", "robot"]); // non-subject shelf slots
 const LAYOUTS = {
-  wide: { W: 940, H: 740, cab: [300, 150, 590], win: [40, 76, 210, 260], lamp: 535, cone: [325, 540, 560], robot: 370, plant: 735, monstera: [650, 30], dog: 20, ball: 262, rug: [0, 340], floor: 90,
-    rows: [["Mathematik", "Physik", "Chemie", "Biologie", "deco"], ["Erdkunde", "Deutsch", "Englisch", "flower", "Musik"], ["Allgemein", "AI für Kinder", "Games"]] },
-  tall: { W: 420, H: 1080, cab: [16, 230, 388], win: [18, 40, 124, 150], lamp: 150, cone: [30, 360, 700], robot: 300, plant: -24, monstera: [262, 0], dog: -6, ball: 236, rug: [-40, 330], floor: 150,
-    rows: [["Mathematik", "Physik", "Biologie"], ["Chemie", "Erdkunde", "Deutsch"], ["Englisch", "flower", "Musik", "Allgemein"], ["AI für Kinder", "Games", "deco"]] },
+  wide: { W: 940, H: 740, cab: [300, 150, 590], win: [40, 76, 210, 260], lamp: 535, cone: [325, 540, 560], web: [318, 0], plant: 735, monstera: [650, 30], dog: 20, ball: 262, rug: [0, 340], floor: 90,
+    rows: [["Mathematik", "Physik", "Chemie", "Biologie", "robot", "deco"], ["Erdkunde", "Deutsch", "Englisch", "flower", "Musik"], ["Allgemein", "AI für Kinder", "Games"]] },
+  tall: { W: 420, H: 1080, cab: [16, 230, 388], win: [18, 40, 124, 150], lamp: 150, cone: [30, 360, 700], web: [272, 0], plant: -24, monstera: [262, 0], dog: -6, ball: 236, rug: [-40, 330], floor: 150,
+    rows: [["Mathematik", "Physik", "Biologie", "robot"], ["Chemie", "Erdkunde", "Deutsch"], ["Englisch", "flower", "Musik", "Allgemein"], ["AI für Kinder", "Games", "deco"]] },
 };
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -58,6 +59,7 @@ export function mountNightLibrary(host, { panels, meta, lang, t, icons, fallback
 
   function item(k) {
     if (k === "flower") return `<button type="button" class="prop flower js-plant js-flower" aria-label="${esc(t.flower)}">${A.flower}</button>`;
+    if (k === "robot") return `<button type="button" class="prop robot js-robot" aria-label="${esc(t.robot)}">${A.robot}</button>`;
     if (k === "deco") return `<div class="prop deco-stack" aria-hidden="true">${A.bookStack}</div>`;
     if (!bySubject.has(k)) return "";
     if (OBJECTS[k]) return `<button type="button" class="book obj" ${attrs(k)} style="--c:${COLOR[k]}">${OBJECTS[k]}<span class="tag">${esc(name(k))}</span></button>`;
@@ -145,7 +147,7 @@ export function mountNightLibrary(host, { panels, meta, lang, t, icons, fallback
     const base = LAYOUTS[layoutName];
     const placed = new Set(base.rows.flat());
     const extra = [...bySubject.keys()].filter((k) => !placed.has(k)).sort((a, b) => name(a).localeCompare(name(b), lang));
-    const rows = base.rows.map((r) => r.filter((k) => k === "flower" || k === "deco" || bySubject.has(k)));
+    const rows = base.rows.map((r) => r.filter((k) => DECOR.has(k) || bySubject.has(k)));
     for (let i = 0; i < extra.length; i += EXTRA_PER_ROW[layoutName]) rows.push(extra.slice(i, i + EXTRA_PER_ROW[layoutName]));
     const grow = (rows.length - base.rows.length) * SHELF_H;
     L = { ...base, H: base.H + grow };
@@ -159,7 +161,7 @@ export function mountNightLibrary(host, { panels, meta, lang, t, icons, fallback
       <button type="button" class="abs prop window js-window" aria-label="${esc(t.window)}">${A.stars}<span class="moon"></span></button>
       <button type="button" class="abs prop pendant js-lamp" aria-label="${esc(t.lamp)}" aria-pressed="${on}">${A.shade}</button><div class="abs cone"></div>
       <div class="abs cabinet">${rows.map((r) => `<div class="cab-shelf">${r.map(item).join("")}</div>`).join("")}</div>
-      <button type="button" class="abs prop robot js-robot" style="left:${L.robot}px;top:${L.cab[1] - 112}px" aria-label="${esc(t.robot)}">${A.robot}</button>
+      <button type="button" class="abs prop spider js-spider" style="left:${L.web[0]}px;top:${L.web[1]}px" aria-label="${esc(t.spider)}">${A.web(L.cab[1] - 18 - L.web[1])}</button>
       <button type="button" class="abs prop js-plant" style="left:${L.plant}px;top:${L.cab[1] - 60}px" aria-label="${esc(t.hangingPlant)}">${A.hangingPlant}</button>
       <button type="button" class="abs prop js-plant" style="left:${L.monstera[0]}px;bottom:${L.monstera[1]}px" aria-label="${esc(t.monstera)}">${A.monstera}</button>
       <div class="abs dog-wrap"><div class="dog-bed">${A.basket}<button type="button" class="prop dog js-dog" data-sleep aria-label="${esc(t.dog)}">${A.dog}<span class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span></button></div></div>
@@ -179,6 +181,11 @@ export function mountNightLibrary(host, { panels, meta, lang, t, icons, fallback
     dog.addEventListener("click", wake);
     sc.querySelector(".js-ball").addEventListener("click", (e) => { pulse(e.currentTarget, "roll", 1450); later(wake, 550); });
     sc.querySelector(".js-robot").addEventListener("click", (e) => { pulse(e.currentTarget, "spin", 1300); bubble(e.currentTarget, pick(t.robotSays)); });
+    const spider = sc.querySelector(".js-spider");
+    const shoo = () => { // climbs out of view, comes back down after 4.5 s
+      spider.classList.add("hide"); clearTimeout(spider._back); spider._back = later(() => spider.classList.remove("hide"), 4500);
+    };
+    spider.addEventListener("click", shoo); spider.querySelector(".sp-bob").addEventListener("pointerenter", shoo);
     sc.querySelectorAll(".js-plant").forEach((p) => {
       const go = () => pulse(p, "rustle", 1250);
       p.addEventListener("click", go); p.addEventListener("pointerenter", go);
