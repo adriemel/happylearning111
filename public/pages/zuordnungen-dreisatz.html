@@ -116,9 +116,9 @@ svg.plot .lbl{fill:#e4ddd4;font-size:13px;font-family:system-ui,sans-serif;font-
 .pill.a{background:rgba(91,140,255,.15);color:var(--blue)}
 .pill.w{background:rgba(161,156,184,.15);color:var(--muted)}
 /* decimal notation like the exercise book */
-.dn{position:relative;display:inline-block;font-family:var(--mono);white-space:nowrap;padding-bottom:.7em}
+.dn{position:relative;display:inline-block;font-family:var(--mono);white-space:nowrap;padding-bottom:.95em}
 .dn .cm{color:var(--math);font-weight:800}
-.dn .arc{position:absolute;top:1.2em;height:.42em;border:2px solid var(--math);border-top:0;border-radius:0 0 .7em .7em;left:calc(var(--c) * 1ch);width:calc(var(--k) * 1ch)}
+.dn .arc{position:absolute;top:1.5em;height:.42em;border:2px solid var(--math);border-top:0;border-radius:0 0 .7em .7em;left:calc(var(--c) * 1ch);width:calc(var(--k) * 1ch)}
 .dn .arc::after{content:"";position:absolute;right:-6px;top:-7px;border:5px solid transparent;border-bottom:7px solid var(--math)}
 .ub{border:2px solid var(--math);border-top:0;border-radius:0 0 4px 4px;padding:0 1px}
 .dline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:12px 0;font-family:var(--mono);font-size:20px}
@@ -127,6 +127,8 @@ svg.plot .lbl{fill:#e4ddd4;font-size:13px;font-family:system-ui,sans-serif;font-
 .nb{background:var(--elev);border:1px dashed var(--border);border-radius:12px;padding:6px 16px;margin:12px 0}
 .vocab{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .vocab span{background:var(--card2);border:1px solid var(--border);border-radius:999px;padding:3px 11px;font-size:13.5px}
+h3.part{font-size:21px;margin:30px 0 10px;padding:8px 14px;border-radius:8px;background:rgba(255,138,46,.1);border-left:5px solid var(--math)}
+h3.part.blue{color:var(--blue);background:rgba(91,140,255,.1);border-left-color:var(--blue)}
 details summary{cursor:pointer;color:var(--math);font-weight:700}
 @media (prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease}@keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}}
 </style>
@@ -153,10 +155,10 @@ details summary{cursor:pointer;color:var(--math);font-weight:700}
 <div role="tabpanel" aria-labelledby="t-dez" id="p-dez"><div class="panel-in">
   <h2>0 · Vorwissen: Dezimalzahlen mal und geteilt</h2>
   <p class="muted">Beim Dreisatz kommen oft Kommazahlen vor (Preise, Liter, kg). So wie im Heft:</p>
-  <h3>Schriftliches Multiplizieren</h3>
+  <h3 class="part">✕ Teil 1: Schriftliches Multiplizieren</h3>
   <div class="rule">1) Ohne Komma multiplizieren<br>2) Nachkommastellen zählen (die <span style="color:var(--math)">orange markierten</span> Ziffern)<br>3) Komma im Ergebnis setzen: so viele Stellen von rechts</div>
   <div class="nb" id="dez-ex-mul"></div>
-  <h3>Dividieren: Dezimalzahl : Dezimalzahl</h3>
+  <h3 class="part blue">÷ Teil 2: Dividieren – Dezimalzahl : Dezimalzahl</h3>
   <div class="rule blue">→ <b>Komma verschieben:</b> Bei <i>beiden</i> Zahlen das Komma gleich weit nach rechts schieben, bis der Teiler (die zweite Zahl) keine Kommazahl mehr ist. Dann normal teilen.<br>
   <span class="small muted">Warum das geht: Beide Zahlen werden mal 10 genommen. 13,38 : 0,4 hat dasselbe Ergebnis wie 133,8 : 4. Fehlt eine Stelle, hängst du eine 0 an: 1,8 : 0,25 → 180 : 25.</span></div>
   <div class="nb" id="dez-ex-div"></div>
@@ -464,12 +466,14 @@ $("dez-ex-mul").innerHTML=mulHTML(D("3,8"),D("0,1"))+`<hr style="border:0;border
 $("dez-ex-div").innerHTML=[["13,38","0,4"],["23,45","0,8"],["24,24","0,2"],["1,8","0,25"]].map(([a,b])=>divHTML(D(a),D(b))).join(`<hr style="border:0;border-top:1px dashed var(--border)">`);
 
 let dezCur=null, dezScore=0;
+/* random decimal lo/den..hi/den whose last digit is not 0, so it really has decimals */
+function rdec(lo,hi,den){ let n; do{ n=rnd(lo,hi); }while(n%10===0); return F(n,den); }
 function dezNew(){
   const t=rnd(0,3); let a,b,op;
-  if(t===0){ a=F(rnd(11,99),10); b=F(rnd(2,9)); op="·"; }
-  else if(t===1){ a=pick([F(rnd(11,99),10),F(rnd(101,499),10),F(rnd(101,999),100)]); b=pick([F(rnd(1,9),10),F(rnd(11,49),100)]); op="·"; }
-  else if(t===2){ const d=rnd(2,9); a=mul(F(rnd(11,99),10),F(d)); b=F(d); op=":"; }
-  else { b=pick([F(rnd(2,9),10),F(rnd(11,25),10),F(pick([5,25,75]),100)]); a=mul(pick([F(rnd(2,40)),F(rnd(11,99),10)]),b); op=":"; }
+  if(t===0){ a=rdec(11,99,10); b=F(rnd(2,9)); op="·"; }
+  else if(t===1){ a=pick([rdec(11,99,10),rdec(101,499,10),rdec(101,999,100)]); b=pick([F(rnd(1,9),10),rdec(11,49,100)]); op="·"; }
+  else if(t===2){ const d=rnd(2,9); do{ a=mul(rdec(11,99,10),F(d)); }while(isInt(a)); b=F(d); op=":"; }
+  else { b=pick([F(rnd(2,9),10),rdec(11,25,10),F(pick([5,25,75]),100)]); a=mul(pick([F(rnd(2,40)),rdec(11,99,10)]),b); op=":"; }
   const res=op==="·"?mul(a,b):div(a,b);
   dezCur={a,b,op,res,shift:0,need:op===":"?Math.max(decPlaces(b),0):0};
   $("dez-a").value=""; $("dez-fb").textContent=""; $("dez-fb").className="fb"; $("dez-sol").innerHTML="";
