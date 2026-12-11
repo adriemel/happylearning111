@@ -115,6 +115,18 @@ svg.plot .lbl{fill:#e4ddd4;font-size:13px;font-family:system-ui,sans-serif;font-
 .pill.p{background:rgba(255,138,46,.15);color:var(--math)}
 .pill.a{background:rgba(91,140,255,.15);color:var(--blue)}
 .pill.w{background:rgba(161,156,184,.15);color:var(--muted)}
+/* decimal notation like the exercise book */
+.dn{position:relative;display:inline-block;font-family:var(--mono);white-space:nowrap;padding-bottom:.7em}
+.dn .cm{color:var(--math);font-weight:800}
+.dn .arc{position:absolute;top:1.2em;height:.42em;border:2px solid var(--math);border-top:0;border-radius:0 0 .7em .7em;left:calc(var(--c) * 1ch);width:calc(var(--k) * 1ch)}
+.dn .arc::after{content:"";position:absolute;right:-6px;top:-7px;border:5px solid transparent;border-bottom:7px solid var(--math)}
+.ub{border:2px solid var(--math);border-top:0;border-radius:0 0 4px 4px;padding:0 1px}
+.dline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:12px 0;font-family:var(--mono);font-size:20px}
+.dline .then{color:var(--math);font-weight:800}
+.dlabel{color:var(--math);font-family:system-ui,sans-serif;font-weight:700;font-size:15px}
+.nb{background:var(--elev);border:1px dashed var(--border);border-radius:12px;padding:6px 16px;margin:12px 0}
+.vocab{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.vocab span{background:var(--card2);border:1px solid var(--border);border-radius:999px;padding:3px 11px;font-size:13.5px}
 details summary{cursor:pointer;color:var(--math);font-weight:700}
 @media (prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease}@keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}}
 </style>
@@ -125,8 +137,7 @@ details summary{cursor:pointer;color:var(--math);font-weight:700}
 <div class="sub">Mathe Klasse 6 · üben für die Arbeit</div>
 
 <div class="tablist" role="tablist" aria-label="Kapitel">
-  <button type="button" role="tab" id="t-start" aria-selected="true">✓ Checkliste</button>
-  <button type="button" role="tab" id="t-dez" aria-selected="false" tabindex="-1">0 · Dezimalzahlen</button>
+  <button type="button" role="tab" id="t-dez" aria-selected="true">0 · Dezimalzahlen</button>
   <button type="button" role="tab" id="t-zuo" aria-selected="false" tabindex="-1">1 · Zuordnung &amp; Graph</button>
   <button type="button" role="tab" id="t-besch" aria-selected="false" tabindex="-1">2 · Graph beschreiben</button>
   <button type="button" role="tab" id="t-tab" aria-selected="false" tabindex="-1">3 · Tabelle → Graph</button>
@@ -138,33 +149,27 @@ details summary{cursor:pointer;color:var(--math);font-weight:700}
   <button type="button" role="tab" id="t-test" aria-selected="false" tabindex="-1">★ Probetest</button>
 </div>
 
-<!-- ============ START ============ -->
-<div role="tabpanel" aria-labelledby="t-start" id="p-start"><div class="panel-in">
-  <h2>Checkliste: Was kann ich schon?</h2>
-  <p class="muted">Schätze dich zu jedem Lernziel ein (wird auf diesem Gerät gespeichert). Klicke auf „Üben“, um direkt zum passenden Kapitel zu springen. Fang mit dem an, was dir am schwersten fällt.</p>
-  <div class="cl" id="checklist"></div>
-  <div class="rule lime" style="margin-top:18px"><b>Der wichtigste Trick für die ganze Arbeit:</b> Erst entscheiden, <i>welche Art</i> von Zuordnung es ist, dann rechnen.<br>
-  <b>Proportional:</b> „je mehr, desto mehr“ – beide Seiten mit <b>derselben</b> Rechnung (:4 links → :4 rechts).<br>
-  <b>Antiproportional:</b> „je mehr, desto weniger“ – rechts die <b>Gegenrechnung</b> (:4 links → ·4 rechts).<br>
-  <b>Weder noch:</b> Dann kann man es nicht ausrechnen – das ist dann auch die Antwort!</div>
-</div></div>
-
 <!-- ============ DEZIMAL ============ -->
-<div role="tabpanel" aria-labelledby="t-dez" id="p-dez" hidden><div class="panel-in">
+<div role="tabpanel" aria-labelledby="t-dez" id="p-dez"><div class="panel-in">
   <h2>0 · Vorwissen: Dezimalzahlen mal und geteilt</h2>
-  <p class="muted">Beim Dreisatz kommen oft Kommazahlen vor (Preise, Liter, kg). Diese zwei Regeln brauchst du:</p>
-  <div class="grid2">
-    <div class="rule"><b>Multiplizieren</b><br>1. Rechne ohne Komma.<br>2. Zähle die Nachkommastellen beider Zahlen zusammen.<br>3. So viele Stellen bekommt das Ergebnis.<br><span class="formula">1,2 · 0,3 → 12 · 3 = 36 → 2 Stellen → 0,36</span></div>
-    <div class="rule blue"><b>Dividieren</b><br>1. Teilst du durch eine Kommazahl: Verschiebe bei <i>beiden</i> Zahlen das Komma gleich weit nach rechts, bis der Teiler ganz ist.<br>2. Dann normal teilen; das Komma im Ergebnis setzen, wenn du es beim Rechnen „überschreitest“.<br><span class="formula">1,8 : 0,3 = 18 : 3 = 6</span></div>
-  </div>
+  <p class="muted">Beim Dreisatz kommen oft Kommazahlen vor (Preise, Liter, kg). So wie im Heft:</p>
+  <h3>Schriftliches Multiplizieren</h3>
+  <div class="rule">1) Ohne Komma multiplizieren<br>2) Nachkommastellen zählen (die <span style="color:var(--math)">orange markierten</span> Ziffern)<br>3) Komma im Ergebnis setzen: so viele Stellen von rechts</div>
+  <div class="nb" id="dez-ex-mul"></div>
+  <h3>Dividieren: Dezimalzahl : Dezimalzahl</h3>
+  <div class="rule blue">→ <b>Komma verschieben:</b> Bei <i>beiden</i> Zahlen das Komma gleich weit nach rechts schieben, bis der Teiler (die zweite Zahl) keine Kommazahl mehr ist. Dann normal teilen.<br>
+  <span class="small muted">Warum das geht: Beide Zahlen werden mal 10 genommen. 13,38 : 0,4 hat dasselbe Ergebnis wie 133,8 : 4. Fehlt eine Stelle, hängst du eine 0 an: 1,8 : 0,25 → 180 : 25.</span></div>
+  <div class="nb" id="dez-ex-div"></div>
   <h3>Übung (unendlich viele Aufgaben)</h3>
   <div class="box">
-    <div class="row"><span class="q" id="dez-q" style="font-family:var(--mono);font-size:20px"></span>
-      <label class="sr" for="dez-a" style="position:absolute;left:-9999px">Ergebnis</label>
+    <div class="dline" id="dez-q" aria-live="polite"></div>
+    <div id="dez-tool"></div>
+    <div class="row"><label for="dez-a">Ergebnis:</label>
       <input type="text" inputmode="decimal" class="num" id="dez-a" autocomplete="off">
       <button class="btn" id="dez-check" type="button">Prüfen</button>
       <button class="btn ghost" id="dez-new" type="button">Neue Aufgabe</button></div>
     <div class="fb" id="dez-fb" aria-live="polite"></div>
+    <div id="dez-sol"></div>
     <div class="small muted">Richtig gelöst: <b id="dez-score">0</b> · Tipp: Komma schreiben, z. B. <span class="kbd">2,5</span></div>
   </div>
 </div></div>
@@ -172,30 +177,39 @@ details summary{cursor:pointer;color:var(--math);font-weight:700}
 <!-- ============ ZUORDNUNG ============ -->
 <div role="tabpanel" aria-labelledby="t-zuo" id="p-zuo" hidden><div class="panel-in">
   <h2>1 · Was ist eine Zuordnung?</h2>
-  <div class="rule">Bei einer <b>Zuordnung</b> gehört zu jedem Wert der <b>ersten Größe</b> (Ausgangsgröße) <b>genau ein</b> Wert der <b>zweiten Größe</b> (zugeordnete Größe). Man schreibt kurz: <span class="formula">Strecke (km) → Höhe (m)</span></div>
+  <div class="rule">Bei einer <b>Zuordnung</b> gehört zu jedem Wert der <b>ersten Größe</b> (Ausgangsgröße) <b>genau ein</b> Wert der <b>zweiten Größe</b> (zugeordnete Größe). Man schreibt kurz: <span class="formula">Strecke in km → Höhe in m</span></div>
   <p>Eine Zuordnung kann man darstellen als</p>
-  <ul class="steps"><li><b>Text</b>: „Bei km 8 ist man auf 500 m Höhe.“</li><li><b>Wertetabelle</b>: Strecke | Höhe</li><li><b>Graph</b> im Koordinatensystem: die erste Größe nach rechts (x-Achse), die zweite nach oben (y-Achse).</li><li><b>Zuordnungsvorschrift</b> (Formel), z. B. y = 2,5 · x (kommt in Kapitel 5).</li></ul>
-  <h3>Werte aus einem Graphen ablesen</h3>
+  <ul class="steps"><li><b>Text</b>: „Bei km 4 ist man auf 600 m Höhe.“</li><li><b>Wertetabelle</b>: Strecke | Höhe</li><li><b>Graph</b> im Koordinatensystem: die erste Größe nach rechts (x-Achse), die zweite nach oben (y-Achse).</li><li><b>Zuordnungsvorschrift</b> (eine Formel mit x), z. B. P(x) = 2,5 · x (kommt in Kapitel 5).</li></ul>
+  <div class="box small"><b>Beispiel aus dem Buch: Würfel.</b> Das Volumen eines Würfels mit der Kantenlänge x berechnet man, indem man x dreimal mit sich selbst multipliziert.<br>
+  Zuordnung: Kantenlänge x → Volumen · Zuordnungsvorschrift: <b>V(x) = x · x · x = x³</b><br>
+  <table class="vt" style="margin:8px 0 0"><tr><th>Kantenlänge x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Volumen V</th><td>0</td><td>1</td><td>8</td><td>27</td><td>64</td></tr></table></div>
+  <h3>Graphen lesen</h3>
+  <div class="rule blue"><b>Achte auf die Beschriftung der Achsen</b>, dann weißt du schon, worum es geht (hier: x-Achse Strecke in km, y-Achse Höhe in m). Achte auch auf den <b>Maßstab</b>: Hier ist ein Kästchen nach rechts 1 km und nach oben 50 m.<br>
+  <b>Jeder Punkt</b> auf dem Graphen gibt eine Information, die aus <b>zwei Werten</b> besteht. Kurzschreibweise: <b>Wertepaar (4|600)</b> heißt „bei km 4 ist man auf 600 m“. Erst der Wert nach rechts, dann der Wert nach oben.</div>
   <p>Das ist das <b>Höhenprofil</b> einer Fahrradtour. Zieh am Regler: Der Punkt läuft auf dem Graphen mit.</p>
   <div id="hp-plot"></div>
   <div class="row"><label for="hp-slider" style="min-width:90px">Strecke:</label><input type="range" id="hp-slider" min="0" max="17" step="0.5" value="0" aria-valuetext="km 0"></div>
   <div class="box" id="hp-read" aria-live="polite" style="font-family:var(--mono);font-size:17px"></div>
-  <div class="rule blue small"><b>So liest du ab:</b> Gehe auf der x-Achse zum Wert (z. B. km 8), dann senkrecht nach oben bis zum Graphen, dann waagerecht nach links zur y-Achse und lies dort ab.</div>
+  <div class="rule small"><b>So liest du ab:</b> Gehe auf der x-Achse zum Wert (z. B. km 2), dann senkrecht nach oben bis zum Graphen, dann waagerecht nach links zur y-Achse und lies dort ab.</div>
   <h3>Jetzt du: Lies am Graphen ab (ohne Regler!)</h3>
   <div id="hp-quiz"></div>
 </div></div>
 
 <!-- ============ BESCHREIBEN ============ -->
 <div role="tabpanel" aria-labelledby="t-besch" id="p-besch" hidden><div class="panel-in">
-  <h2>2 · Den Verlauf eines Graphen beschreiben</h2>
-  <p>Im Sachzusammenhang beschreibst du, was in jedem Abschnitt passiert. Benutze diese Wörter:</p>
+  <h2>2 · Graphen beschreiben</h2>
+  <div class="rule"><b>Graphen werden von links nach rechts gelesen.</b> Beschreibe Abschnitt für Abschnitt, was passiert, und nenne dabei die Werte.</div>
+  <p><b>Wichtige Vokabeln und Sprechweisen</b> (Vokabelheft für Graphen):</p>
+  <div class="vocab"><span>beginnt im Ursprung</span><span>steigt</span><span>steigt stark</span><span>steigt schwach</span><span>Hochpunkt</span><span>fällt</span><span>fällt stark</span><span>fällt schwach</span><span>bleibt konstant</span><span>Tiefpunkt</span></div>
   <div class="grid2">
-    <div class="box small"><b class="ok">steigt</b> – der Graph geht nach rechts oben (bergauf)<br><b class="bad">fällt</b> – der Graph geht nach rechts unten (bergab)<br><b style="color:var(--yellow)">bleibt gleich</b> – waagerechte Linie (flach)</div>
-    <div class="box small"><b>stark / steil</b> – die Linie ist steil: in kurzer Strecke viel Höhe<br><b>leicht / flach</b> – die Linie ist flach: in langer Strecke wenig Höhe<br>Immer mit Zahlen: „von km 6 bis km 9 steigt … von 300 m auf 600 m“</div>
+    <div class="box small"><b class="ok">steigt</b>: der Graph geht nach rechts oben<br><b class="bad">fällt</b>: der Graph geht nach rechts unten<br><b style="color:var(--yellow)">bleibt konstant</b>: waagerechte Linie, der Wert ändert sich nicht</div>
+    <div class="box small"><b>stark</b>: steile Linie (hier 75 bis 100 m pro km)<br><b>schwach</b>: flache Linie (hier 25 m pro km)<br>dazwischen einfach <b>steigt</b> / <b>fällt</b> (hier 50 m pro km)<br><b>Hochpunkt</b>: höchste Stelle, danach fällt es · <b>Tiefpunkt</b>: tiefste Stelle, danach steigt es</div>
   </div>
   <div id="seg-plot"></div>
-  <h3>Ordne jedem Abschnitt die passende Beschreibung zu</h3>
+  <h3>Ordne jedem Abschnitt die passende Vokabel zu</h3>
   <div id="seg-quiz"></div>
+  <div class="row" style="margin-top:6px"><label for="seg-hp">Der Hochpunkt ist bei (</label><input type="text" inputmode="decimal" class="num" id="seg-hp" style="width:70px" aria-label="Hochpunkt km"> | <input type="text" inputmode="decimal" class="num" id="seg-hpy" style="width:80px" aria-label="Hochpunkt Höhe"> )</div>
+  <div class="row"><label for="seg-tp">Der Tiefpunkt ist bei (</label><input type="text" inputmode="decimal" class="num" id="seg-tp" style="width:70px" aria-label="Tiefpunkt km"> | <input type="text" inputmode="decimal" class="num" id="seg-tpy" style="width:80px" aria-label="Tiefpunkt Höhe"> )</div>
   <div class="row"><button class="btn" type="button" id="seg-check">Prüfen</button></div>
   <div class="fb" id="seg-fb" aria-live="polite"></div>
   <details id="seg-model" style="margin-top:10px"><summary>Musterbeschreibung (so könntest du es in der Arbeit schreiben)</summary><div class="box" id="seg-text"></div></details>
@@ -204,7 +218,7 @@ details summary{cursor:pointer;color:var(--math);font-weight:700}
 <!-- ============ TABELLE -> GRAPH ============ -->
 <div role="tabpanel" aria-labelledby="t-tab" id="p-tab" hidden><div class="panel-in">
   <h2>3 · Aus einer Wertetabelle einen Graphen zeichnen</h2>
-  <div class="rule"><b>So geht's:</b> 1. Achsen zeichnen und beschriften (erste Größe nach rechts, zweite nach oben, mit Einheit). 2. Sinnvolle Einteilung wählen (z. B. 1 Kästchen = 0,5). 3. Für jedes Wertepaar: auf der x-Achse zum ersten Wert, dann nach oben bis zum zweiten Wert, Punkt setzen (×). 4. Nur verbinden, wenn auch die Werte <i>dazwischen</i> Sinn ergeben.</div>
+  <div class="rule"><b>Graphen zeichnen in 5 Schritten:</b><ol class="steps"><li><b>Festlegen, was dargestellt wird:</b> Welche Größe kommt auf welche Achse? (erste Größe nach rechts, zweite nach oben, mit Einheit)</li><li><b>Achsenbereiche wählen:</b> Bei welchen Werten beginnen die Achsen, wo hören sie auf?</li><li><b>Maßstab festlegen:</b> z. B. x-Achse 1 Kästchen ≙ 1 Heft, y-Achse 1 Kästchen ≙ 0,5 €</li><li><b>Wertepaare aus der Tabelle eintragen</b> (×): erst nach rechts, dann nach oben.</li><li><b>Punkte sinnvoll verbinden</b>, aber nur, wenn auch die Werte <i>dazwischen</i> Sinn ergeben.</li></ol></div>
   <div class="choices" id="tg-sel" role="group" aria-label="Aufgabe wählen"></div>
   <div class="box"><div id="tg-task"></div><div class="scrollx"><table class="vt" id="tg-table"></table></div></div>
   <p class="small muted">Klicke (oder tippe) in das Koordinatensystem, um einen Punkt zu setzen. Nochmal klicken entfernt ihn. Die Punkte rasten auf den Kästchen ein.</p>
@@ -240,25 +254,41 @@ details summary{cursor:pointer;color:var(--math);font-weight:700}
 
 <!-- ============ FAKTOR K ============ -->
 <div role="tabpanel" aria-labelledby="t-k" id="p-k" hidden><div class="panel-in">
-  <h2>5 · Proportionalitätsfaktor k und Zuordnungsvorschrift</h2>
-  <div class="rule"><b>k = zweiter Wert : erster Wert</b> (bei proportionalen Zuordnungen ist das immer dieselbe Zahl).<br>
-  Die <b>Zuordnungsvorschrift</b> ist die Rechenregel: <span class="formula">y = k · x</span> oder in Worten: „erste Größe mal k“.<br>
-  k hat eine Bedeutung: Es ist der Wert, der zu <b>1</b> gehört (Preis für 1 kg, Strecke in 1 Stunde …).</div>
-  <div class="box small"><b>Beispiel:</b> 5 kg kosten 12,50 €.<br>k = 12,50 € : 5 kg = <b>2,50 € pro kg</b><br>Zuordnungsvorschrift: <b>y = 2,5 · x</b> (x in kg, y in €)<br>Preis für 12 kg: y = 2,5 · 12 = <b>30 €</b><br>
-  <span class="muted">Noch ein Beispiel: 1 inch = 2,54 cm → y = 2,54 · x. 4 inches = 2,54 · 4 = 10,16 cm.</span></div>
-  <h3>Übung</h3>
+  <h2>5 · Proportionalitätsfaktor, Zuordnungsvorschrift und Terme</h2>
+  <div class="rule"><b>Situation:</b> 2 kg Äpfel kosten 5 €. Zuordnung: Gewicht x in kg → Preis in €.<br>
+  <b>Proportionalitätsfaktor k = zweiter Wert : erster Wert</b> = 5 € : 2 kg = <b>2,5</b> (€ pro kg). k ist der Wert, der zu <b>1</b> gehört.<br>
+  <b>Zuordnungsvorschrift:</b> <span class="formula">P(x) = 2,5 · x</span> (P für Preis; man kann auch y = 2,5 · x schreiben)<br>
+  <span class="small muted">Der Graph ist eine <b>Halbgerade durch den Ursprung</b>: Er beginnt bei (0|0) und geht nur nach rechts, weil es kein negatives Gewicht gibt.</span></div>
+  <h3>Rechnen mit Proportionalitäten (Beispiel aus dem Buch)</h3>
+  <div class="grid2">
+    <div class="box small"><b>a) Was kosten 9 kg?</b><br><i>tabellarisch:</i> 2 kg → 5 € · :2 → 1 kg → 2,50 € · ·9 → 9 kg → 22,50 €<br><i>mit der Zuordnungsvorschrift:</i> P(9) = 2,5 · 9 = <b>22,5</b><br>9 kg Äpfel kosten 22,50 €.</div>
+    <div class="box small"><b>b) Wie viel bekommt man für 12 €?</b> (rückwärts!)<br><i>tabellarisch:</i> 5 € → 2 kg · :5 → 1 € → 0,4 kg · ·12 → 12 € → 4,8 kg<br><i>mit der Zuordnungsvorschrift:</i> 12 = 2,5 · x, also x = 12 : 2,5 = <b>4,8</b><br>Man bekommt 4,8 kg Äpfel.</div>
+  </div>
+  <h3>Übung: proportional</h3>
   <div class="box" id="kv-box"></div>
   <div class="row"><button class="btn ghost" type="button" id="kv-new">Neue Aufgabe</button></div>
+  <h3>Antiproportional: die Gesamtgröße</h3>
+  <div class="rule blue"><b>Situation:</b> Ein Futtervorrat reicht für 1 Pferd 12 Tage, für 3 Pferde 4 Tage, für 6 Pferde 2 Tage.<br>
+  Das Produkt ist immer gleich: 1 · 12 = 3 · 4 = 6 · 2 = <b>12</b>. Diese Zahl heißt <b>Gesamtgröße</b> (hier: 12 „Pferde-Tage“ Futter).<br>
+  <b>Zuordnungsvorschrift:</b> <span class="formula">F(x) = 12 : x</span> (oder als Bruch 12/x)<br>
+  <span class="small muted">Der Graph ist eine <b>Hyperbel</b>. Sie nähert sich den Koordinatenachsen an, berührt sie aber nie.</span></div>
+  <div class="box" id="gv-box"></div>
+  <div class="row"><button class="btn ghost" type="button" id="gv-new">Neue Aufgabe</button></div>
+  <h3>Terme</h3>
+  <div class="rule lime"><b>Terme</b> sind Rechenausdrücke aus Zahlen, Variablen (z. B. x), Rechenzeichen und Klammern. Beispiel: <span class="formula">3 · (x − 4)</span><br>
+  <b>Einsetzen:</b> Für x schreibst du die Zahl hin und rechnest aus. Klammer zuerst, Punkt vor Strich!<br>
+  Für x = 6: 3 · (6 − 4) = 3 · 2 = <b>6</b></div>
+  <div id="term-quiz"></div>
 </div></div>
 
 <!-- ============ ENTSCHEIDEN ============ -->
 <div role="tabpanel" aria-labelledby="t-ent" id="p-ent" hidden><div class="panel-in">
   <h2>6 · Proportional, antiproportional – oder keins von beiden?</h2>
   <div class="grid2">
-    <div class="rule"><b>Proportional</b> – „je mehr, desto mehr“ (genau im gleichen Verhältnis)<br>doppelt so viel → <b>doppelt</b> so viel<br><b>Quotientengleich:</b> y : x ist immer gleich<br><b>Graph:</b> Gerade durch den Ursprung<br><i>1 kg → 2,50 €, 2 kg → 5 €, 4 kg → 10 €</i></div>
-    <div class="rule blue"><b>Antiproportional</b> (umgekehrt proportional) – „je mehr, desto weniger“ (genau im umgekehrten Verhältnis)<br>doppelt so viel → <b>halb</b> so viel<br><b>Produktgleich:</b> x · y ist immer gleich<br><b>Graph:</b> eine gebogene Kurve (Hyperbel), die die Achsen nie berührt<br><i>1 Roboter → 60 min, 2 → 30 min, 3 → 20 min (1·60 = 2·30 = 3·20 = 60)</i></div>
+    <div class="rule"><b>Proportional</b> – „je mehr, desto mehr“ (genau im gleichen Verhältnis)<br>doppelt so viel → <b>doppelt</b> so viel<br><b>Quotientengleich:</b> y : x ist immer gleich<br><b>Graph:</b> Halbgerade durch den Ursprung<br><b>Vorschrift:</b> y = k · x (z. B. P(x) = 2,5 · x), k heißt <b>Proportionalitätsfaktor</b><br><i>1 kg → 2,50 €, 2 kg → 5 €, 4 kg → 10 €</i></div>
+    <div class="rule blue"><b>Antiproportional</b> (umgekehrt proportional) – „je mehr, desto weniger“ (genau im umgekehrten Verhältnis)<br>doppelt so viel → <b>halb</b> so viel<br><b>Produktgleich:</b> x · y ist immer gleich<br><b>Graph:</b> Hyperbel, nähert sich den Achsen an (berührt sie nie)<br><b>Vorschrift:</b> y = G : x (z. B. F(x) = 60 : x), G heißt <b>Gesamtgröße</b><br><i>1 Roboter → 60 min, 2 → 30 min, 3 → 20 min (1·60 = 2·30 = 3·20 = 60)</i></div>
   </div>
-  <div class="rule lime"><b>Achtung Falle:</b> „Je mehr, desto mehr“ reicht nicht! Beispiel Taxi: 4 € Grundgebühr + 2 € pro km. 1 km kostet 6 €, 2 km kosten 8 € (nicht 12 €). Das ist <b>nicht</b> proportional. Und manchmal gibt es <b>gar keine</b> feste Regel (Alter → Körpergröße, Elfmetertore). Dann kann man nichts ausrechnen.</div>
+  <div class="rule lime"><b>Achtung Falle:</b> „Je mehr, desto mehr“ reicht nicht! Beispiel Taxi: 4 € Grundgebühr + 2 € pro km. 1 km kostet 6 €, 2 km kosten 8 € (nicht 12 €). Das ist <b>nicht</b> proportional. <br><b>Zweite Falle:</b> Würfel: Kantenlänge → Volumen (V(x) = x³). Der Graph beginnt im Ursprung, ist aber <b>gebogen</b>: doppelte Kante → <b>achtfaches</b> Volumen (1 → 1, 2 → 8). Nicht proportional!<br>Und manchmal gibt es <b>gar keine</b> feste Regel (Alter → Körpergröße, Elfmetertore). Dann kann man nichts ausrechnen.</div>
   <div class="grid2"><div id="ent-plot-p"></div><div id="ent-plot-a"></div></div>
   <h3>Übung A: Welche Art ist diese Tabelle?</h3>
   <p class="small muted">Rechne die Quotienten (y : x) und die Produkte (x · y) aus.</p>
@@ -267,6 +297,9 @@ details summary{cursor:pointer;color:var(--math);font-weight:700}
     <div class="row"><button class="btn ghost" type="button" id="et-new">Neue Tabelle</button><span class="small muted">Richtig: <b id="et-score">0</b></span></div></div>
   <h3>Übung B: Sachsituationen</h3>
   <div id="es-list"></div>
+  <h3>Übung C (Aufgabe 15 aus dem Buch): Alles proportional?</h3>
+  <p class="small muted">Welche Zuordnungen sind „je mehr – desto mehr“-Zuordnungen? Welche davon sind sogar proportional? Beantworte für jede Zuordnung beide Fragen.</p>
+  <div id="jm-list"></div>
 </div></div>
 
 <!-- ============ DREISATZ PROP ============ -->
@@ -305,6 +338,10 @@ details summary{cursor:pointer;color:var(--math);font-weight:700}
 <div role="tabpanel" aria-labelledby="t-test" id="p-test" hidden><div class="panel-in">
   <h2>★ Probetest</h2>
   <p class="muted">8 gemischte Aufgaben, wie in der Arbeit. Entscheide zuerst die Art der Zuordnung. Wenn man rechnen kann, gib das Ergebnis ein. Am Ende auf „Auswerten“ klicken; dann siehst du zu jeder Aufgabe den Lösungsweg.</p>
+  <div class="rule lime"><b>Der wichtigste Trick für die ganze Arbeit:</b> Erst entscheiden, <i>welche Art</i> von Zuordnung es ist, dann rechnen.<br>
+  <b>Proportional:</b> „je mehr, desto mehr“ – beide Seiten mit <b>derselben</b> Rechnung (:4 links → :4 rechts).<br>
+  <b>Antiproportional:</b> „je mehr, desto weniger“ – rechts die <b>Gegenrechnung</b> (:4 links → ·4 rechts).<br>
+  <b>Weder noch:</b> Dann kann man es nicht ausrechnen – das ist dann auch die Antwort!</div>
   <div id="test-list"></div>
   <div class="row"><button class="btn" type="button" id="test-eval">Auswerten</button><button class="btn ghost" type="button" id="test-new">Neuer Test</button></div>
   <div class="fb" id="test-fb" aria-live="polite"></div>
@@ -376,31 +413,6 @@ tabs.forEach((t,i)=>{
 function goTo(id){ selectTab($("t-"+id)); window.scrollTo({top:0,behavior:"smooth"}); }
 
 /* =====================================================================
-   Checklist
-   ===================================================================== */
-const GOALS=[
-  ["dez","Vorwissen: Ich kann sicher mit Dezimalzahlen multiplizieren und dividieren."],
-  ["zuo","Ich weiß, was eine Zuordnung ist und wie man sie darstellt. Ich kann Werte aus einem Graphen ablesen."],
-  ["besch","Ich kann den Verlauf eines Graphen im Sachzusammenhang beschreiben."],
-  ["tab","Ich kann aus einer Wertetabelle einen Graphen erstellen."],
-  ["prop","Ich weiß, was eine proportionale Zuordnung ist und kenne ihre Eigenschaften. Ich kann fehlende Werte in einer Tabelle mit k berechnen."],
-  ["k","Ich kann den Proportionalitätsfaktor k und die Zuordnungsvorschrift bestimmen."],
-  ["ent","Ich kann entscheiden, ob eine proportionale oder eine antiproportionale Zuordnung vorliegt."],
-  ["dp","Ich kann den Dreisatz bei proportionalen Zuordnungen im Sachzusammenhang anwenden."],
-  ["da","Ich kann den Dreisatz bei antiproportionalen Zuordnungen im Sachzusammenhang anwenden."]];
-const CL_KEY="zuordnungen-checkliste";
-function loadCL(){ try{return JSON.parse(localStorage.getItem(CL_KEY))||{};}catch{return {};} }
-function renderCL(){ const st=loadCL(); const faces=[["😎","gut verstanden"],["😐","geht so"],["☹️","noch schwer"]];
-  $("checklist").innerHTML=GOALS.map(([id,t])=>`<div class="cl-item"><div><div class="t">${esc(t)}</div><button type="button" class="go" data-go="${id}">Üben →</button></div>
-  <div class="faces" role="group" aria-label="Selbsteinschätzung">${faces.map(([f,l],i)=>`<button type="button" data-cl="${id}" data-v="${i}" aria-pressed="${st[id]===i}" title="${l}" aria-label="${l}">${f}</button>`).join("")}</div></div>`).join("");
-}
-$("checklist").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b)return;
-  if(b.dataset.go) return goTo(b.dataset.go);
-  const st=loadCL(); const v=+b.dataset.v; st[b.dataset.cl]=st[b.dataset.cl]===v?undefined:v;
-  try{localStorage.setItem(CL_KEY,JSON.stringify(st));}catch{} renderCL(); });
-renderCL();
-
-/* =====================================================================
    SVG plot helper
    ===================================================================== */
 const NS="http://www.w3.org/2000/svg";
@@ -427,26 +439,58 @@ function makePlot(host,o){
 }
 
 /* =====================================================================
-   0 · Dezimalzahlen
+   0 · Dezimalzahlen (notation like the exercise book)
    ===================================================================== */
+function plainDec(a){ const k=decPlaces(a); return placeStr(a.n*(10**k/a.d),k); }   /* no thousands dots */
+function placeStr(int,places){ let t=String(int); if(!places) return t; t=t.padStart(places+1,"0"); return t.slice(0,-places)+","+t.slice(-places); }
+function digits(str){ return esc(str).replace(",",'<span class="cm">,</span>'); }
+/* number with orange bracket under its decimal digits */
+function ubNum(str){ const i=str.indexOf(","); return i<0?`<span class="dn">${esc(str)}</span>`:`<span class="dn">${esc(str.slice(0,i))}<span class="cm">,</span><span class="ub">${esc(str.slice(i+1))}</span></span>`; }
+/* number with a curved arrow: comma moves k places to the right */
+function arcNum(str,k){ const i=str.indexOf(","); const c=i<0?str.length:i+0.5, w=i<0?k:k+0.5;
+  return `<span class="dn">${digits(str)}${k>0?`<span class="arc" style="--c:${c};--k:${w}" aria-hidden="true"></span>`:""}</span>`; }
+/* result with bracket under the last `places` digits */
+function ubResult(int,places){ const t=placeStr(int,places); if(!places) return `<span class="dn">${t}</span>`; const i=t.indexOf(",");
+  return `<span class="dn">${t.slice(0,i)}<span class="cm">,</span><span class="ub">${t.slice(i+1)}</span></span>`; }
+const NAMES=["keine","eine","zwei","drei","vier","fünf","sechs"];
+function mulHTML(a,b){ const pa=decPlaces(a),pb=decPlaces(b),ai=a.n*(10**pa/a.d),bi=b.n*(10**pb/b.d),pr=ai*bi,pl=pa+pb, r=mul(a,b), full=placeStr(pr,pl);
+  return `<div class="dline">${ubNum(plainDec(a))} · ${ubNum(plainDec(b))} <span class="then">⇒</span> ${ai} · ${bi} = ${pr}</div>
+  <div class="dline"><span class="dlabel">${pa} + ${pb} = ${NAMES[pl]||pl} Nachkommastelle${pl===1?"":"n"}</span> <span class="then">⇒</span> ${plainDec(a)} · ${plainDec(b)} = ${ubResult(pr,pl)}${full!==plainDec(r)?` = ${plainDec(r)} <span class="dlabel">(Nullen am Ende darf man weglassen)</span>`:""}</div>`; }
+function divHTML(a,b){ const k=Math.max(decPlaces(b),0), f=F(10**k), A=mul(a,f), B=mul(b,f), q=div(a,b);
+  if(k===0) return `<div class="dline">${plainDec(a)} : ${plainDec(b)} = ${plainDec(q)} <span class="dlabel">(Teiler ist schon ganz: einfach teilen, Komma im Ergebnis setzen, wenn du beim Teilen das Komma überschreitest)</span></div>`;
+  return `<div class="dline">${arcNum(plainDec(a),k)} : ${arcNum(plainDec(b),k)} <span class="then">⇒</span> ${plainDec(A)} : ${plainDec(B)} = ${plainDec(q)}</div>
+  <div class="dline"><span class="dlabel">Komma bei beiden Zahlen um ${k} Stelle${k>1?"n":""} nach rechts</span></div>`; }
+$("dez-ex-mul").innerHTML=mulHTML(D("3,8"),D("0,1"))+`<hr style="border:0;border-top:1px dashed var(--border)">`+mulHTML(D("32,8"),D("0,15"));
+$("dez-ex-div").innerHTML=[["13,38","0,4"],["23,45","0,8"],["24,24","0,2"],["1,8","0,25"]].map(([a,b])=>divHTML(D(a),D(b))).join(`<hr style="border:0;border-top:1px dashed var(--border)">`);
+
 let dezCur=null, dezScore=0;
 function dezNew(){
-  const t=rnd(0,3); let a,b,res,how;
-  if(t===0){ a=F(rnd(11,99),10); b=F(rnd(2,9)); res=mul(a,b);
-    how=`Ohne Komma: ${a.n*10/a.d} · ${b.n} = ${res.n*10/res.d}. Eine Nachkommastelle → ${fmt(res)}`; }
-  else if(t===1){ a=F(rnd(2,9),10); b=F(rnd(2,9),10); res=mul(a,b);
-    const ai=a.n*10/a.d, bi=b.n*10/b.d; how=`Ohne Komma: ${ai} · ${bi} = ${ai*bi}. 1 + 1 = 2 Nachkommastellen → ${fmt(res)}`; }
-  else if(t===2){ const d=rnd(2,9), q=F(rnd(11,99),10); a=mul(q,F(d)); b=F(d); res=q;
-    how=`${fmt(a)} : ${d}: Rechne wie mit ganzen Zahlen und setze das Komma im Ergebnis, sobald du beim Teilen über das Komma gehst → ${fmt(res)}. Probe: ${fmt(res)} · ${d} = ${fmt(a)}`; }
-  else { const d=F(rnd(2,9),10), q=F(rnd(2,15)); a=mul(q,d); b=d; res=q;
-    const a10=mul(a,F(10)); how=`Komma bei beiden Zahlen um 1 Stelle nach rechts: ${fmt(a)} : ${fmt(b)} = ${fmt(a10)} : ${fmt(mul(b,F(10)))} = ${fmt(res)}`; }
-  dezCur={res,how}; $("dez-q").textContent=`${fmt(a)} ${t<2?"·":":"} ${fmt(b)} =`;
-  $("dez-a").value=""; $("dez-fb").textContent=""; $("dez-fb").className="fb";
+  const t=rnd(0,3); let a,b,op;
+  if(t===0){ a=F(rnd(11,99),10); b=F(rnd(2,9)); op="·"; }
+  else if(t===1){ a=pick([F(rnd(11,99),10),F(rnd(101,499),10),F(rnd(101,999),100)]); b=pick([F(rnd(1,9),10),F(rnd(11,49),100)]); op="·"; }
+  else if(t===2){ const d=rnd(2,9); a=mul(F(rnd(11,99),10),F(d)); b=F(d); op=":"; }
+  else { b=pick([F(rnd(2,9),10),F(rnd(11,25),10),F(pick([5,25,75]),100)]); a=mul(pick([F(rnd(2,40)),F(rnd(11,99),10)]),b); op=":"; }
+  const res=op==="·"?mul(a,b):div(a,b);
+  dezCur={a,b,op,res,shift:0,need:op===":"?Math.max(decPlaces(b),0):0};
+  $("dez-a").value=""; $("dez-fb").textContent=""; $("dez-fb").className="fb"; $("dez-sol").innerHTML="";
+  dezDraw();
 }
-function dezCheck(){ const p=parseAnswer($("dez-a").value), fb=$("dez-fb");
+function dezDraw(){ const c=dezCur;
+  if(c.op==="·"){ $("dez-q").innerHTML=`${ubNum(plainDec(c.a))} · ${ubNum(plainDec(c.b))} =`; $("dez-tool").innerHTML=`<p class="small muted">Rechne ohne Komma und zähle die orange markierten Nachkommastellen.</p>`; return; }
+  const f=F(10**c.shift);
+  $("dez-q").innerHTML=c.shift?`${arcNum(plainDec(c.a),c.shift)} : ${arcNum(plainDec(c.b),c.shift)} <span class="then">⇒</span> ${plainDec(mul(c.a,f))} : ${plainDec(mul(c.b,f))} =`:`${digits(plainDec(c.a))} : ${digits(plainDec(c.b))} =`;
+  if(c.need===0){ $("dez-tool").innerHTML=`<p class="small muted">Der Teiler ist schon eine ganze Zahl: Du musst kein Komma verschieben.</p>`; return; }
+  $("dez-tool").innerHTML= c.shift<c.need
+    ? `<div class="row"><button class="btn ghost" type="button" id="dez-shift">Komma bei beiden Zahlen 1 Stelle nach rechts ↷</button><span class="small muted">Der Teiler hat noch ein Komma.</span></div>`
+    : `<p class="small ok">✓ Der Teiler ist jetzt ganz. Rechne ${plainDec(mul(c.a,f))} : ${plainDec(mul(c.b,f))}.</p>`;
+  const sb=$("dez-shift"); if(sb) sb.onclick=()=>{ c.shift++; dezDraw(); if($("dez-shift")) $("dez-shift").focus(); };
+}
+function dezCheck(){ const p=parseAnswer($("dez-a").value), fb=$("dez-fb"), c=dezCur;
   if(p.err){fb.className="fb hint";fb.textContent=p.err;return;}
-  if(eq(p.val,dezCur.res)){ dezScore++; $("dez-score").textContent=dezScore; fb.className="fb ok pop"; fb.textContent="✓ Richtig! "+dezCur.how; }
-  else { fb.className="fb bad"; fb.textContent=`✗ Ich lese ${p.read}. Das stimmt nicht. ${dezCur.how}`; } }
+  const sol=c.op==="·"?mulHTML(c.a,c.b):divHTML(c.a,c.b);
+  if(eq(p.val,c.res)){ dezScore++; $("dez-score").textContent=dezScore; fb.className="fb ok pop"; fb.textContent="✓ Richtig!"; }
+  else { fb.className="fb bad"; fb.textContent=`✗ Ich lese ${p.read}. Das stimmt nicht. So geht's:`; }
+  $("dez-sol").innerHTML=`<div class="nb">${sol}</div>`; }
 $("dez-new").onclick=dezNew; $("dez-check").onclick=dezCheck;
 $("dez-a").addEventListener("keydown",e=>{if(e.key==="Enter")dezCheck();});
 dezNew();
@@ -454,7 +498,8 @@ dezNew();
 /* =====================================================================
    1 + 2 · Höhenprofil
    ===================================================================== */
-const HP=[[0,200],[4,300],[6,300],[9,600],[10,600],[13,300],[17,200]];
+/* (km | m). Hochpunkt (4|600), Tiefpunkt (11|300). Slopes: 100, 50, 0, 100, 75, 25 m per km */
+const HP=[[0,200],[4,600],[6,500],[9,500],[11,300],[13,450],[17,550]];
 function hpAt(x){ for(let i=0;i<HP.length-1;i++){ const [x0,y0]=HP[i],[x1,y1]=HP[i+1]; if(x>=x0&&x<=x1) return y0+(y1-y0)*(x-x0)/(x1-x0);} return null; }
 const hpOpts={x0:0,x1:17,y0:0,y1:700,xs:1,xl:1,ys:50,yl:100,xlab:"Strecke in km",ylab:"Höhe in m",aria:"Höhenprofil: Höhe in Metern über der Strecke in Kilometern"};
 function hpPath(P){ return "M"+HP.map(([x,y])=>P.sx(x)+","+P.sy(y)).join(" L"); }
@@ -466,16 +511,17 @@ function hpUpd(){ const x=+$("hp-slider").value, y=hpAt(x);
   v.setAttribute("x1",X);v.setAttribute("x2",X);v.setAttribute("y1",hpP.sy(0));v.setAttribute("y2",Y);
   h.setAttribute("x1",hpP.sx(0));h.setAttribute("x2",X);h.setAttribute("y1",Y);h.setAttribute("y2",Y);
   d.setAttribute("cx",X);d.setAttribute("cy",Y);
-  const t=`km ${fmtNum(x)} → ${fmtNum(y)} m Höhe`; $("hp-read").textContent=t; $("hp-slider").setAttribute("aria-valuetext",t); }
+  const t=`km ${fmtNum(x)} → ${fmtNum(y)} m Höhe · Wertepaar (${fmtNum(x)}|${fmtNum(y)})`; $("hp-read").textContent=t; $("hp-slider").setAttribute("aria-valuetext",t); }
 $("hp-slider").addEventListener("input",hpUpd); hpUpd();
 
 const HPQ=[
-  {q:"Wie hoch bist du bei km 2?",a:"250",u:"m",how:"Bei km 2 senkrecht hoch bis zur Linie, dann nach links: genau zwischen 200 und 300 → 250 m."},
-  {q:"Wie hoch bist du bei km 8?",a:"500",u:"m",how:"Bei km 8 hoch bis zur Linie, nach links: 500 m."},
-  {q:"Wie hoch ist der höchste Punkt der Tour?",a:"600",u:"m",how:"Der höchste Punkt ist das flache Stück oben von km 9 bis km 10: 600 m."},
-  {q:"Bei welchem Kilometer bist du auf der Abfahrt (nach dem Gipfel) auf 400 m?",a:"12",u:"km",how:"Bei 400 m waagerecht nach rechts, bis du die abfallende Linie triffst, dann runter: km 12. (Auf dem Hinweg warst du schon bei km 7 auf 400 m.)"},
-  {q:"Wie hoch bist du bei km 15?",a:"250",u:"m",how:"Von km 13 (300 m) bis km 17 (200 m) geht es 100 m runter, also 25 m pro km. Bei km 15: 300 − 50 = 250 m."},
-  {q:"Wie viele Höhenmeter fährst du auf der ganzen Tour bergauf?",a:"400",u:"m",how:"Bergauf: von 200 auf 300 m (100 m) und von 300 auf 600 m (300 m). Zusammen 100 + 300 = 400 m."}];
+  {q:"Wie hoch bist du bei km 2?",a:"400",u:"m",how:"Bei km 2 senkrecht hoch bis zur Linie, dann nach links: 400 m. Wertepaar (2|400)."},
+  {q:"Wie hoch bist du bei km 7?",a:"500",u:"m",how:"Von km 6 bis km 9 bleibt die Höhe konstant bei 500 m."},
+  {q:"Wie hoch ist der Hochpunkt (die Bergspitze)?",a:"600",u:"m",how:"Der höchste Punkt ist bei km 4: 600 m. Wertepaar (4|600)."},
+  {q:"Bei welchem Kilometer liegt der Tiefpunkt (das Tal)?",a:"11",u:"km",how:"Die tiefste Stelle zwischen den Bergen ist bei km 11 (300 m). Wertepaar (11|300)."},
+  {q:"Zwischen km 9 und km 11 geht es bergab. Bei welchem Kilometer bist du dort auf 400 m?",a:"10",u:"km",how:"Bei 400 m waagerecht nach rechts, bis du die abfallende Linie zwischen km 9 und 11 triffst, dann runter: km 10."},
+  {q:"Wie hoch bist du bei km 15?",a:"500",u:"m",how:"Von km 13 (450 m) bis km 17 (550 m) geht es 100 m hoch, also 25 m pro km. Bei km 15: 450 + 50 = 500 m."},
+  {q:"Wie viele Höhenmeter fährst du auf der ganzen Tour bergauf?",a:"650",u:"m",how:"Bergauf: 200 → 600 m (400 m), 300 → 450 m (150 m), 450 → 550 m (100 m). Zusammen 400 + 150 + 100 = 650 m."}];
 function mkInputQuiz(host,items,prefix){
   host.innerHTML=items.map((it,i)=>`<div class="prob"><div class="q">${it.q}</div><div class="row">
    <input type="text" inputmode="decimal" class="num" id="${prefix}${i}" aria-label="Antwort" autocomplete="off"> <span>${esc(it.u)}</span>
@@ -489,25 +535,30 @@ function mkInputQuiz(host,items,prefix){
 }
 mkInputQuiz($("hp-quiz"),HPQ,"hpq");
 
-/* segments */
-const SEG=[ {n:"A",from:0,to:4,a:"steigt leicht"},{n:"B",from:4,to:6,a:"bleibt gleich"},{n:"C",from:6,to:9,a:"steigt stark"},
-            {n:"D",from:9,to:10,a:"bleibt gleich"},{n:"E",from:10,to:13,a:"fällt stark"},{n:"F",from:13,to:17,a:"fällt leicht"} ];
-const SEGOPT=["steigt leicht","steigt stark","bleibt gleich","fällt leicht","fällt stark"];
+/* segments, book vocabulary */
+const SEG=[ {n:"A",from:0,to:4,a:"steigt stark"},{n:"B",from:4,to:6,a:"fällt"},{n:"C",from:6,to:9,a:"bleibt konstant"},
+            {n:"D",from:9,to:11,a:"fällt stark"},{n:"E",from:11,to:13,a:"steigt stark"},{n:"F",from:13,to:17,a:"steigt schwach"} ];
+const SEGOPT=["steigt","steigt stark","steigt schwach","fällt","fällt stark","fällt schwach","bleibt konstant"];
 const segP=makePlot($("seg-plot"),hpOpts);
 segP.layer.innerHTML=`<path d="${hpPath(segP)}" fill="none" stroke="#ff8a2e" stroke-width="3" stroke-linejoin="round"/>`+
-  SEG.map(s=>{ const xm=(s.from+s.to)/2, ym=hpAt(xm); return `<line x1="${segP.sx(s.from)}" y1="${segP.sy(0)}" x2="${segP.sx(s.from)}" y2="${segP.sy(hpAt(s.from))}" stroke="#4a4780" stroke-dasharray="3 4"/>
-    <circle cx="${segP.sx(xm)}" cy="${segP.sy(ym)-22}" r="13" fill="#15142f" stroke="#ff8a2e"/><text x="${segP.sx(xm)}" y="${segP.sy(ym)-18}" text-anchor="middle" style="fill:#ff8a2e;font-weight:800;font-size:14px">${s.n}</text>`; }).join("");
-$("seg-quiz").innerHTML=`<div class="grid2">`+SEG.map((s,i)=>`<div class="row" style="margin:4px 0"><label for="seg${i}" style="min-width:170px"><b>${s.n}</b> (km ${s.from} bis ${s.to}):</label>
+  SEG.map(s=>{ const xm=(s.from+s.to)/2, sl=hpAt(s.to)-hpAt(s.from), ym=hpAt(xm), dx=sl>0?-20:sl<0?20:0; return `<line x1="${segP.sx(s.from)}" y1="${segP.sy(0)}" x2="${segP.sx(s.from)}" y2="${segP.sy(hpAt(s.from))}" stroke="#4a4780" stroke-dasharray="3 4"/>
+    <circle cx="${segP.sx(xm)+dx}" cy="${segP.sy(ym)-24}" r="13" fill="#15142f" stroke="#ff8a2e"/><text x="${segP.sx(xm)+dx}" y="${segP.sy(ym)-20}" text-anchor="middle" style="fill:#ff8a2e;font-weight:800;font-size:14px">${s.n}</text>`; }).join("")+
+  [[4,600],[11,300]].map(([x,y])=>`<circle cx="${segP.sx(x)}" cy="${segP.sy(y)}" r="5" fill="#ff6b6b"/>`).join("");
+$("seg-quiz").innerHTML=`<div class="grid2">`+SEG.map((s,i)=>`<div class="row" style="margin:4px 0"><label for="seg${i}" style="min-width:150px"><b>${s.n}</b> (km ${s.from} bis ${s.to}):</label>
   <select id="seg${i}"><option value="">– wählen –</option>${SEGOPT.map(o=>`<option>${o}</option>`).join("")}</select> <span id="seg${i}m" aria-hidden="true"></span></div>`).join("")+`</div>`;
-$("seg-check").onclick=()=>{ let ok=0;
+$("seg-check").onclick=()=>{ let ok=0, tot=SEG.length+2;
   SEG.forEach((s,i)=>{ const v=$("seg"+i).value, m=$("seg"+i+"m"); if(v===s.a){ok++;m.textContent="✓";m.className="ok";} else {m.textContent=v?"✗":"?";m.className="bad";} });
+  const pt=(ix,iy,x,y)=>{ const a=parseAnswer($(ix).value), b=parseAnswer($(iy).value); const good=!a.err&&!b.err&&eq(a.val,F(x))&&eq(b.val,F(y));
+    [ix,iy].forEach(id=>$(id).style.borderColor=good?"var(--lime)":"var(--red)"); return good; };
+  if(pt("seg-hp","seg-hpy",4,600)) ok++; if(pt("seg-tp","seg-tpy",11,300)) ok++;
   const fb=$("seg-fb");
-  if(ok===SEG.length){fb.className="fb ok pop";fb.textContent="✓ Alles richtig! Schau dir jetzt die Musterbeschreibung an."; $("seg-model").open=true;}
-  else {fb.className="fb bad";fb.textContent=`${ok} von ${SEG.length} richtig. Tipp: Vergleiche, wie viele Meter es pro km hoch oder runter geht. 100 m pro km ist steil, 25 m pro km ist flach.`;} };
-$("seg-text").innerHTML=SEG.map(s=>{ const y0=hpAt(s.from), y1=hpAt(s.to), per=Math.abs(y1-y0)/(s.to-s.from);
-  if(y0===y1) return `<p><b>${s.n}:</b> Von km ${s.from} bis km ${s.to} <b>bleibt</b> die Höhe <b>gleich</b> bei ${y0} m${s.n==="D"?" (Gipfel, höchster Punkt)":""}.</p>`;
-  const up=y1>y0; return `<p><b>${s.n}:</b> Von km ${s.from} bis km ${s.to} ${up?"<b>steigt</b>":"<b>fällt</b>"} der Weg ${s.a.includes("stark")?"<b>stark</b>":"<b>leicht</b>"} von ${y0} m auf ${y1} m (${up?"+":"−"}${Math.abs(y1-y0)} m auf ${s.to-s.from} km, also ${per} m pro km).</p>`; }).join("")
-  +`<p class="muted">Gesamt: Die Tour ist 17 km lang, startet auf 200 m und endet auf 200 m. Höchster Punkt: 600 m (km 9–10).</p>`;
+  if(ok===tot){fb.className="fb ok pop";fb.textContent="✓ Alles richtig! Schau dir jetzt die Musterbeschreibung an."; $("seg-model").open=true;}
+  else {fb.className="fb bad";fb.textContent=`${ok} von ${tot} richtig. Tipp: Zähle, wie viele Meter es pro km hoch oder runter geht: etwa 100 m pro km (oder mehr als 50) = stark, 50 = einfach steigt/fällt, 25 = schwach. Wertepaare: (km|m).`;} };
+$("seg-text").innerHTML=`<p>Der Graph beginnt bei <b>(0|200)</b>: Die Tour startet auf 200 m Höhe.</p>`+SEG.map(s=>{ const y0=hpAt(s.from), y1=hpAt(s.to), per=Math.abs(y1-y0)/(s.to-s.from);
+  if(y0===y1) return `<p><b>${s.n}:</b> Von km ${s.from} bis km ${s.to} <b>bleibt</b> die Höhe <b>konstant</b> bei ${y0} m.</p>`;
+  const extra=s.n==="A"?" bis zum <b>Hochpunkt (4|600)</b>":s.n==="D"?" bis zum <b>Tiefpunkt (11|300)</b>":"";
+  return `<p><b>${s.n}:</b> Von km ${s.from} bis km ${s.to} <b>${s.a}</b> der Graph von ${y0} m auf ${y1} m${extra} (${y1>y0?"+":"−"}${Math.abs(y1-y0)} m auf ${s.to-s.from} km, also ${per} m pro km).</p>`; }).join("")
+  +`<p>Der Graph endet bei <b>(17|550)</b>.</p><p class="muted small">Die Wörter „stark“ und „schwach“ vergleichen die Abschnitte miteinander: Je steiler die Linie, desto stärker steigt oder fällt der Graph.</p>`;
 
 /* =====================================================================
    3 · Tabelle -> Graph
@@ -521,7 +572,10 @@ const TG=[
    note:"Keine proportionale Zuordnung (keine Gerade durch den Ursprung). Die Temperatur ändert sich aber stetig, auch zwischen den vollen Stunden. Deshalb darf man die Punkte verbinden."},
   {name:"Pumpen",text:"Ein Becken wird von gleich starken Pumpen geleert.",xn:"Anzahl Pumpen",yn:"Zeit in h",xs:[1,2,3,4,6],ys:["12","6","4","3","2"],
    o:{x0:0,x1:7,y0:0,y1:13,xs:1,xl:1,ys:1,yl:2},join:false,
-   note:"Antiproportional: Die Punkte liegen auf einer gebogenen Kurve (Hyperbel), Produkt immer 12. Halbe Pumpen gibt es nicht, also eigentlich nicht verbinden."}];
+   note:"Antiproportional: Die Punkte liegen auf einer gebogenen Kurve (Hyperbel), Produkt immer 12. Halbe Pumpen gibt es nicht, also eigentlich nicht verbinden."},
+  {name:"Wanderung",text:"Familie Berg wandert. Die Tabelle zeigt, wie weit sie nach jeder Stunde gekommen ist.",xn:"Zeit in h",yn:"Strecke in km",xs:[0,1,2,3,4,5],ys:["0","5","9","9","13","16"],
+   o:{x0:0,x1:6,y0:0,y1:18,xs:1,xl:1,ys:1,yl:2},join:true,
+   note:"Die Strecke wächst auch zwischen den vollen Stunden, deshalb darf man verbinden. Der Graph beginnt im Ursprung, ist aber keine Gerade: nicht proportional. Von 2 h bis 3 h bleibt die Strecke konstant bei 9 km: Da hat die Familie Pause gemacht. Am Ende steigt der Graph schwächer: Sie werden müde."}];
 let tgCur=0, tgPts=[], tgPlot=null, tgJoined=false;
 $("tg-sel").innerHTML=TG.map((t,i)=>`<button type="button" class="choice" data-tg="${i}" aria-pressed="${i===0}">${t.name}</button>`).join("");
 $("tg-sel").addEventListener("click",e=>{const b=e.target.closest("[data-tg]"); if(b){tgCur=+b.dataset.tg; tgInit();}});
@@ -585,26 +639,56 @@ $("pt-check").onclick=()=>{ const {c,k,xs,known}=ptCur, fb=$("pt-fb"); const msg
 $("pt-new").onclick=ptNew; ptNew();
 
 /* =====================================================================
-   5 · k und Zuordnungsvorschrift
+   5 · k, Zuordnungsvorschrift, Gesamtgröße, Terme
    ===================================================================== */
 const KV=[
-  {t:(a,b)=>`${a} kg Kartoffeln kosten ${b} €.`,xu:"kg",yu:"€",m:true,ks:["1,2","0,8","1,5","2,5","0,9"],xs:[2,3,4,5,6],x2:[7,9,10,12,15],q:x=>`Wie viel kosten ${x} kg?`},
-  {t:(a,b)=>`Ein Auto fährt gleichmäßig in ${a} Stunden ${b} km.`,xu:"h",yu:"km",ks:["60","80","90","75"],xs:[2,3,4],x2:[5,6,7],q:x=>`Wie weit kommt es in ${x} Stunden?`},
-  {t:(a,b)=>`${a} Liter Benzin kosten ${b} €.`,xu:"l",yu:"€",m:true,ks:["1,8","1,6","1,7","1,9"],xs:[5,10,20],x2:[15,30,40,45],q:x=>`Wie viel kosten ${x} Liter?`},
-  {t:(a,b)=>`${a} inches sind ${b} cm.`,xu:"inch",yu:"cm",ks:["2,54"],xs:[2,3,5],x2:[4,6,10],q:x=>`Wie viel cm sind ${x} inches?`}];
+  {t:(a,b)=>`${a} kg Kartoffeln kosten ${b} €.`,xu:"kg",yu:"€",m:true,ks:["1,2","0,8","1,5","2,5","0,9"],xs:[2,3,4,5,6],x2:[7,9,10,12,15],q:x=>`Wie viel kosten ${x} kg?`,r:y=>`Wie viel kg bekommt man für ${y} €?`},
+  {t:(a,b)=>`Ein Auto fährt gleichmäßig in ${a} Stunden ${b} km.`,xu:"h",yu:"km",ks:["60","80","90","75"],xs:[2,3,4],x2:[5,6,7],q:x=>`Wie weit kommt es in ${x} Stunden?`,r:y=>`Wie viele Stunden braucht es für ${y} km?`},
+  {t:(a,b)=>`${a} Liter Benzin kosten ${b} €.`,xu:"l",yu:"€",m:true,ks:["1,8","1,6","1,7","1,9"],xs:[5,10,20],x2:[15,30,40,45],q:x=>`Wie viel kosten ${x} Liter?`,r:y=>`Wie viele Liter bekommt man für ${y} €?`},
+  {t:(a,b)=>`${a} inches sind ${b} cm.`,xu:"inch",yu:"cm",ks:["2,54"],xs:[2,3,5],x2:[4,6,10],q:x=>`Wie viel cm sind ${x} inches?`,r:y=>`Wie viele inches sind ${y} cm?`}];
 let kvCur=null;
-function kvNew(){ const T=pick(KV), k=D(pick(T.ks)), x1=pick(T.xs), x2=pick(T.x2.filter(v=>v!==x1)), y1=mul(k,F(x1)), y2=mul(k,F(x2));
-  kvCur={T,k,x1,x2,y1,y2};
+function kvNew(){ const T=pick(KV), k=D(pick(T.ks)), x1=pick(T.xs), x2=pick(T.x2.filter(v=>v!==x1));
+  let x3; do{ x3=F(rnd(3,29),2); }while(eq(x3,F(x1))||eq(x3,F(x2))||isInt(x3)&&Math.random()<.5);
+  const y1=mul(k,F(x1)), y2=mul(k,F(x2)), y3=mul(k,x3);
+  kvCur={T,k,x1,x2,x3,y1,y2,y3};
   $("kv-box").innerHTML=`<p class="q"><b>${T.t(x1,fmt(y1,{money:T.m}))}</b></p>
-  <div class="row"><label for="kv-k">a) k = ${T.yu} pro ${T.xu}:</label><input type="text" inputmode="decimal" class="num" id="kv-k" autocomplete="off"> ${T.yu}</div>
+  <div class="row"><label for="kv-k">a) Proportionalitätsfaktor k (${T.yu} pro ${T.xu}):</label><input type="text" inputmode="decimal" class="num" id="kv-k" autocomplete="off"></div>
   <div class="row"><span>b) Zuordnungsvorschrift: y = </span><input type="text" inputmode="decimal" class="num" id="kv-v" aria-label="Faktor in der Zuordnungsvorschrift" autocomplete="off"><span> · x</span></div>
   <div class="row"><label for="kv-y">c) ${T.q(x2)}</label><input type="text" inputmode="decimal" class="num" id="kv-y" autocomplete="off"> ${T.yu}</div>
+  <div class="row"><label for="kv-x">d) Rückwärts: ${T.r(fmt(y3,{money:T.m}))}</label><input type="text" inputmode="decimal" class="num" id="kv-x" autocomplete="off"> ${T.xu}</div>
   <div class="row"><button class="btn" type="button" id="kv-check">Prüfen</button></div><div class="fb" id="kv-fb" aria-live="polite"></div>`;
   $("kv-check").onclick=kvCheck; }
-function kvCheck(){ const {T,k,x1,x2,y1,y2}=kvCur; const r=["kv-k","kv-v","kv-y"].map((id,i)=>{ const p=parseAnswer($(id).value); const ok=!p.err&&eq(p.val,i<2?k:y2); $(id).style.borderColor=ok?"var(--lime)":"var(--red)"; return ok;});
-  const fb=$("kv-fb"); const sol=`k = ${fmt(y1,{money:T.m})} : ${x1} = ${fmt(k)} ${T.yu} pro ${T.xu} · Vorschrift: y = ${fmt(k)} · x · ${x2} ${T.xu}: y = ${fmt(k)} · ${x2} = ${fmt(y2,{money:T.m})} ${T.yu}`;
+function kvCheck(){ const {T,k,x1,x2,x3,y1,y2,y3}=kvCur; const want=[k,k,y2,x3];
+  const r=["kv-k","kv-v","kv-y","kv-x"].map((id,i)=>{ const p=parseAnswer($(id).value); const ok=!p.err&&eq(p.val,want[i]); $(id).style.borderColor=ok?"var(--lime)":"var(--red)"; return ok;});
+  const fb=$("kv-fb"); const sol=`a) k = ${fmt(y1,{money:T.m})} : ${x1} = ${fmt(k)} · b) y = ${fmt(k)} · x · c) y = ${fmt(k)} · ${x2} = ${fmt(y2,{money:T.m})} ${T.yu} · d) ${fmt(y3,{money:T.m})} = ${fmt(k)} · x, also x = ${fmt(y3,{money:T.m})} : ${fmt(k)} = ${fmt(x3)} ${T.xu}`;
   if(r.every(Boolean)){fb.className="fb ok pop";fb.textContent="✓ Super! "+sol;} else {fb.className="fb bad";fb.textContent="Lösung: "+sol;} }
 $("kv-new").onclick=kvNew; kvNew();
+
+const GV=[
+  {t:(a,b)=>`Ein Futtervorrat reicht für ${a} Pferde ${b} Tage.`,xu:"Pferde",yu:"Tage",q:x=>`Wie lange reicht er für ${x} Pferde?`},
+  {t:(a,b)=>`${a} gleich starke Pumpen leeren ein Becken in ${b} Stunden.`,xu:"Pumpen",yu:"h",q:x=>`Wie lange brauchen ${x} Pumpen?`},
+  {t:(a,b)=>`Ein Gewinn wird gerecht geteilt: Bei ${a} Personen bekommt jede ${b} €.`,xu:"Personen",yu:"€",m:true,q:x=>`Wie viel bekommt jede Person, wenn es ${x} Personen sind?`}];
+let gvCur=null;
+function gvNew(){ const T=pick(GV), G=pick([24,36,48,60,72,120]); const ds=shuffle(divisors(G).filter(d=>d>=2&&d<=12)); const x1=ds[0], x2=ds[1];
+  gvCur={T,G:F(G),x1,x2,y1:F(G/x1),y2:F(G/x2)};
+  $("gv-box").innerHTML=`<p class="q"><b>${T.t(x1,fmt(gvCur.y1,{money:T.m}))}</b></p>
+  <div class="row"><label for="gv-g">a) Gesamtgröße G = ${x1} · ${fmt(gvCur.y1,{money:T.m})} =</label><input type="text" inputmode="decimal" class="num" id="gv-g" autocomplete="off"></div>
+  <div class="row"><span>b) Zuordnungsvorschrift: y = </span><input type="text" inputmode="decimal" class="num" id="gv-v" aria-label="Gesamtgröße in der Zuordnungsvorschrift" autocomplete="off"><span> : x</span></div>
+  <div class="row"><label for="gv-y">c) ${T.q(x2)}</label><input type="text" inputmode="decimal" class="num" id="gv-y" autocomplete="off"> ${T.yu}</div>
+  <div class="row"><button class="btn" type="button" id="gv-check">Prüfen</button></div><div class="fb" id="gv-fb" aria-live="polite"></div>`;
+  $("gv-check").onclick=()=>{ const c=gvCur, want=[c.G,c.G,c.y2];
+    const r=["gv-g","gv-v","gv-y"].map((id,i)=>{ const p=parseAnswer($(id).value); const ok=!p.err&&eq(p.val,want[i]); $(id).style.borderColor=ok?"var(--lime)":"var(--red)"; return ok;});
+    const sol=`a) G = ${c.x1} · ${fmt(c.y1)} = ${fmt(c.G)} · b) y = ${fmt(c.G)} : x · c) y = ${fmt(c.G)} : ${c.x2} = ${fmt(c.y2,{money:c.T.m})} ${c.T.yu}. Probe: ${c.x2} · ${fmt(c.y2)} = ${fmt(c.G)} ✓`;
+    const fb=$("gv-fb"); if(r.every(Boolean)){fb.className="fb ok pop";fb.textContent="✓ Super! "+sol;} else {fb.className="fb bad";fb.textContent="Lösung: "+sol;} }; }
+$("gv-new").onclick=gvNew;
+
+const TERMS=[
+  {q:"Berechne den Term 3 · (x − 4) für x = 10.",a:"18",u:"",how:"3 · (10 − 4) = 3 · 6 = 18"},
+  {q:"Berechne P(x) = 2,5 · x für x = 9.",a:"22,5",u:"",how:"P(9) = 2,5 · 9 = 22,5"},
+  {q:"Berechne V(x) = x³ = x · x · x für x = 3.",a:"27",u:"",how:"V(3) = 3 · 3 · 3 = 27"},
+  {q:"Berechne F(x) = 12 : x für x = 3.",a:"4",u:"",how:"F(3) = 12 : 3 = 4"},
+  {q:"Berechne den Term 2 · x + 5 für x = 1,5.",a:"8",u:"",how:"2 · 1,5 + 5 = 3 + 5 = 8 (Punkt vor Strich)"},
+  {q:"Berechne den Term 4 · (x + 0,5) für x = 2.",a:"10",u:"",how:"4 · (2 + 0,5) = 4 · 2,5 = 10"}];
 
 /* =====================================================================
    6 · Entscheiden
@@ -657,6 +741,23 @@ $("es-list").addEventListener("click",e=>{ const b=e.target.closest(".choice"); 
   box.querySelectorAll(".choice").forEach(c=>c.classList.remove("right","wrong"));
   if(b.dataset.v===a){b.classList.add("right");$("es"+i).className="fb small ok";$("es"+i).textContent="✓ "+why;}
   else {b.classList.add("wrong");$("es"+i).className="fb small bad";$("es"+i).textContent="✗ Nochmal überlegen: Was passiert, wenn du die erste Größe verdoppelst?";} });
+
+const JM=[
+  {t:"a) Teppichboden (Fläche in m²) → Preis",jm:["ja"],pr:"ja",why:"Jeder m² kostet gleich viel: doppelte Fläche, doppelter Preis. Je mehr – desto mehr und sogar proportional."},
+  {t:"b) Alter eines Menschen → Körpergröße",jm:["ja","nein"],pr:"nein",why:"Nur in der Kindheit gilt „je älter, desto größer“. Erwachsene wachsen nicht mehr (im Alter wird man sogar etwas kleiner). Proportional ist es nie: Mit 20 ist man nicht doppelt so groß wie mit 10."},
+  {t:"c) Gewicht der Äpfel → Preis",jm:["ja"],pr:"ja",why:"Gleicher Preis pro kg: doppeltes Gewicht, doppelter Preis. Proportional."},
+  {t:"d) Uhrzeit → Temperatur",jm:["nein"],pr:"nein",why:"Die Temperatur steigt am Tag und fällt am Abend wieder. Keine „je mehr – desto mehr“-Zuordnung und nicht proportional."},
+  {t:"e) Seitenlänge eines Würfels → Volumen eines Würfels",jm:["ja"],pr:"nein",why:"Je länger die Kante, desto größer das Volumen. Aber doppelte Kante → achtfaches Volumen (V = x³: 1 → 1, 2 → 8). Also nicht proportional."},
+  {t:"f) Gewicht eines Pakets → Paketporto",jm:["ja","nein"],pr:"nein",why:"Das Porto geht nach Gewichtsstufen (z. B. bis 2 kg, bis 5 kg, bis 10 kg). Innerhalb einer Stufe kostet es gleich viel, schwerer wird es nie billiger. Ein doppelt so schweres Paket kostet aber nicht doppelt so viel: nicht proportional."}];
+$("jm-list").innerHTML=JM.map((it,i)=>`<div class="prob" data-jm="${i}"><div class="q">${esc(it.t)}</div>
+  <div class="row small">„Je mehr – desto mehr“? <span class="choices" style="margin:0" data-k="jm"><button type="button" class="choice" data-v="ja">ja</button><button type="button" class="choice" data-v="nein">nein</button></span></div>
+  <div class="row small">Sogar proportional? <span class="choices" style="margin:0" data-k="pr"><button type="button" class="choice" data-v="ja">ja</button><button type="button" class="choice" data-v="nein">nein</button></span></div>
+  <div class="fb small" aria-live="polite"></div></div>`).join("");
+$("jm-list").addEventListener("click",e=>{ const b=e.target.closest(".choice"); if(!b)return; const grp=b.parentElement, card=b.closest(".prob"), it=JM[+card.dataset.jm];
+  grp.querySelectorAll(".choice").forEach(c=>{c.classList.remove("right","wrong");c.removeAttribute("aria-pressed");}); b.setAttribute("aria-pressed","true");
+  const ok=grp.dataset.k==="jm"?it.jm.includes(b.dataset.v):it.pr===b.dataset.v; b.classList.add(ok?"right":"wrong");
+  const done=[...card.querySelectorAll("[data-k]")].every(g=>g.querySelector(".right")); const fb=card.querySelector(".fb");
+  if(done){fb.className="fb small ok";fb.textContent="✓ "+it.why;} else if(!ok){fb.className="fb small bad";fb.textContent="✗ Überleg nochmal: Was passiert beim Verdoppeln?";} else {fb.textContent="";} });
 
 /* =====================================================================
    Dreisatz engine
@@ -808,10 +909,15 @@ window.__selfTest=function(){ const errs=[];
     if(!eq(r,D(P.ans))) errs.push(P.id+": engine "+fmt(r)+" ≠ ans "+P.ans);
     const direct=P.type==="p"?div(mul(D(P.y1),D(P.x2)),D(P.x1)):div(mul(D(P.y1),D(P.x1)),D(P.x2));
     if(!eq(direct,D(P.ans))) errs.push(P.id+": formula mismatch"); }
-  if(hpAt(2)!==250||hpAt(8)!==500||hpAt(12)!==400||hpAt(15)!==250||Math.max(...HP.map(p=>p[1]))!==600) errs.push("Höhenprofil-Fragen passen nicht zum Graphen");
+  if(hpAt(2)!==400||hpAt(7)!==500||hpAt(10)!==400||hpAt(15)!==500||Math.max(...HP.map(p=>p[1]))!==600||hpAt(11)!==300) errs.push("Höhenprofil-Fragen passen nicht zum Graphen");
+  let up=0; for(let i=1;i<HP.length;i++) up+=Math.max(0,HP[i][1]-HP[i-1][1]); if(up!==650) errs.push("Höhenmeter bergauf ≠ 650");
+  for(const s of SEG){ const per=(hpAt(s.to)-hpAt(s.from))/(s.to-s.from); const w=per===0?"bleibt konstant":(per>0?"steigt":"fällt")+(Math.abs(per)>=75?" stark":Math.abs(per)<=25?" schwach":"");
+    if(w!==s.a) errs.push("Segment "+s.n+": "+w+" ≠ "+s.a); }
+
   return errs; };
 { const e=window.__selfTest(); if(e.length) console.error("SELFTEST", e); }
 
+gvNew(); mkInputQuiz($("term-quiz"),TERMS,"tq");
 /* deep link */
 { const h=location.hash.slice(1); if(h&&$("t-"+h)) selectTab($("t-"+h)); }
 </script>
