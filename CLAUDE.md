@@ -114,13 +114,14 @@ Persists `{ density: "cozy", descriptions: "show", lang: "de", view: null }`. To
 - The scene is plain DOM built from strings (`mountNightLibrary(host, opts)` returns `destroy()`); React only remounts it when `PANELS` or the language changes.
 
 ## HTML Files
-All 26 HTML files are fully self-contained (inline CSS/JS, some use Google Fonts CDN). No local assets.
+All 27 HTML files are fully self-contained (inline CSS/JS, some use Google Fonts CDN). No local assets.
 
 | File | DE Title | Subject | Lang | API |
 |------|----------|---------|------|-----|
 | BrownMovement.html | Brownsche Molekularbewegung | Chemie | DE | |
 | schatten_v2.html | Licht & Schatten | Physik | DE | |
 | bruchrechnung-v5.html | Bruchrechnung | Mathematik | DE | |
+| zuordnungen-dreisatz.html | Zuordnungen & Dreisatz | Mathematik | DE | |
 | mondphasen.html | Mondphasen | Physik | DE | |
 | trennverfahren-labor.html | Trennverfahren-Labor | Chemie | DE | |
 | stoffgemische-labor.html | Heterogene Stoffgemische | Chemie | DE | |

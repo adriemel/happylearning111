@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zuordnungen &amp; Dreisatz</title>
+<style>
+:root{
+  --bg:#0c0b1c;--card:#12112a;--card2:#181736;--elev:#15142f;--border:#272548;
+  --text:#e4ddd4;--muted:#a19cb8;--math:#ff8a2e;--lime:#b5f23d;--blue:#5b8cff;
+  --red:#ff6b6b;--yellow:#f5e642;--purple:#c77dff;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;min-height:100vh;padding:28px 16px 80px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:clamp(26px,4.5vw,40px);font-weight:800;letter-spacing:-.01em;text-align:center}
+h1 span{color:var(--math)}
+.sub{text-align:center;color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:6px 0 22px}
+h2{font-size:22px;margin:0 0 6px}
+h3{font-size:16px;margin:22px 0 8px;color:var(--math)}
+p{margin:6px 0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+/* tabs */
+.tablist{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:14px;scroll-padding-inline:2rem;scrollbar-width:thin}
+.tablist [role=tab]{flex:none;position:relative;padding:8px 13px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tablist [role=tab]:hover{color:var(--text)}
+.tablist [role=tab][aria-selected=true]{color:var(--math);background:var(--card2)}
+.tablist [role=tab][aria-selected=true]::after{content:"";position:absolute;inset:auto 8px 3px;border-block-end:3px solid var(--math);border-radius:2px}
+.tablist [role=tab]:focus-visible{outline:2px solid var(--math);outline-offset:2px}
+.panel-in{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px 22px}
+@media (max-width:560px){.panel-in{padding:18px 14px}}
+/* boxes */
+.rule{background:rgba(255,138,46,.07);border:1px solid rgba(255,138,46,.25);border-left:4px solid var(--math);border-radius:8px;padding:12px 14px;margin:12px 0}
+.rule.blue{background:rgba(91,140,255,.07);border-color:rgba(91,140,255,.3);border-left-color:var(--blue)}
+.rule.lime{background:rgba(181,242,61,.06);border-color:rgba(181,242,61,.25);border-left-color:var(--lime)}
+.rule b{color:var(--text)}
+.box{background:var(--elev);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.kbd{font-family:var(--mono);background:var(--card2);border:1px solid var(--border);border-radius:5px;padding:0 6px}
+/* forms */
+input[type=text],input[type=number],select{background:#0f0e24;border:1px solid var(--border);border-radius:7px;color:var(--text);font:inherit;padding:7px 10px;font-size:15px}
+input[type=text]:focus,select:focus{outline:2px solid var(--math);outline-offset:1px;border-color:transparent}
+input.num{width:110px;text-align:right;font-family:var(--mono)}
+input.name{width:130px}
+input[type=range]{accent-color:var(--math);width:100%;block-size:2rem}
+input[type=range]:focus-visible{outline:2px solid var(--math);outline-offset:4px}
+button.btn{background:var(--math);color:#1a0f02;border:none;border-radius:8px;padding:9px 18px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+button.btn:hover{filter:brightness(1.08)}
+button.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+button.btn.ghost:hover{border-color:var(--math)}
+button:focus-visible{outline:2px solid var(--math);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.fb{min-height:1.4em;margin-top:8px;font-weight:600}
+.ok{color:var(--lime)}
+.bad{color:var(--red)}
+.hint{color:var(--yellow)}
+/* choice buttons */
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.choice{background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.choice:hover{border-color:var(--math)}
+.choice.right{border-color:var(--lime);color:var(--lime)}
+.choice.wrong{border-color:var(--red);color:var(--red);text-decoration:line-through}
+/* tables */
+table.vt{border-collapse:collapse;margin:10px 0;font-family:var(--mono);font-size:15px}
+table.vt th,table.vt td{border:1px solid var(--border);padding:6px 12px;text-align:center;min-width:56px}
+table.vt th{background:var(--card2);color:var(--muted);font-weight:600;text-align:left}
+table.vt td input{width:72px;text-align:center;padding:4px}
+.scrollx{overflow-x:auto}
+/* checklist */
+.cl{display:grid;gap:8px;margin-top:12px}
+.cl-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--elev);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.cl-item .t{font-size:14.5px}
+.cl-item .go{font-size:12.5px;color:var(--math);background:none;border:none;cursor:pointer;font:inherit;font-weight:700;padding:0;margin-top:2px;text-decoration:underline}
+.faces{display:flex;gap:4px}
+.faces button{font-size:22px;line-height:1;background:transparent;border:2px solid transparent;border-radius:50%;padding:3px;cursor:pointer;filter:grayscale(1);opacity:.55}
+.faces button[aria-pressed=true]{filter:none;opacity:1;border-color:var(--math)}
+/* plot */
+svg.plot{width:100%;height:auto;display:block;background:#0f0e24;border:1px solid var(--border);border-radius:10px;touch-action:manipulation}
+svg.plot .gl{stroke:#232147;stroke-width:1}
+svg.plot .gl.major{stroke:#34325e}
+svg.plot .ax{stroke:#8a86a8;stroke-width:1.6}
+svg.plot text{fill:#a19cb8;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+svg.plot .lbl{fill:#e4ddd4;font-size:13px;font-family:system-ui,sans-serif;font-weight:600}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+/* dreisatz arrow table */
+.dt{display:grid;grid-template-columns:auto auto 2px auto auto;align-items:center;justify-content:start;column-gap:12px;margin:12px 0;font-family:var(--mono);font-size:16px}
+.dt .hd{color:var(--muted);font-size:12.5px;padding-bottom:4px;border-bottom:2px solid #8a86a8;text-align:center;font-family:system-ui,sans-serif;font-weight:700}
+.dt .sep{background:#8a86a8;align-self:stretch}
+.dt .v{text-align:center;padding:3px 6px}
+.dt .v.target{color:var(--lime);font-weight:700}
+.dt .v.unit{color:var(--yellow)}
+.dt .op{font-size:13px;white-space:nowrap}
+.dt .op.l{text-align:right;color:var(--math)}
+.dt .op.r{text-align:left}
+.dt .op.r.same{color:var(--math)}
+.dt .op.r.inv{color:var(--blue)}
+.dt .opcell{height:22px}
+.steps{margin:8px 0 0 0;padding-left:20px}
+.steps li{margin:4px 0}
+.formula{font-family:var(--mono);background:#0f0e24;border:1px solid var(--border);border-radius:8px;padding:8px 12px;display:inline-block;margin:6px 0}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.frac>span:last-child{padding:0 4px}
+/* problems */
+.prob{background:var(--elev);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+.prob .q{font-size:15.5px}
+.prob .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-bottom:6px;border:1px solid var(--border);color:var(--muted)}
+.sol{margin-top:10px;border-top:1px dashed var(--border);padding-top:10px}
+.score{font-size:20px;font-weight:800}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.pill.p{background:rgba(255,138,46,.15);color:var(--math)}
+.pill.a{background:rgba(91,140,255,.15);color:var(--blue)}
+.pill.w{background:rgba(161,156,184,.15);color:var(--muted)}
+details summary{cursor:pointer;color:var(--math);font-weight:700}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease}@keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Zuordnungen <span>&amp;</span> Dreisatz</h1>
+<div class="sub">Mathe Klasse 6 · üben für die Arbeit</div>
+
+<div class="tablist" role="tablist" aria-label="Kapitel">
+  <button type="button" role="tab" id="t-start" aria-selected="true">✓ Checkliste</button>
+  <button type="button" role="tab" id="t-dez" aria-selected="false" tabindex="-1">0 · Dezimalzahlen</button>
+  <button type="button" role="tab" id="t-zuo" aria-selected="false" tabindex="-1">1 · Zuordnung &amp; Graph</button>
+  <button type="button" role="tab" id="t-besch" aria-selected="false" tabindex="-1">2 · Graph beschreiben</button>
+  <button type="button" role="tab" id="t-tab" aria-selected="false" tabindex="-1">3 · Tabelle → Graph</button>
+  <button type="button" role="tab" id="t-prop" aria-selected="false" tabindex="-1">4 · Proportional</button>
+  <button type="button" role="tab" id="t-k" aria-selected="false" tabindex="-1">5 · Faktor k &amp; Vorschrift</button>
+  <button type="button" role="tab" id="t-ent" aria-selected="false" tabindex="-1">6 · Prop. oder antiprop.?</button>
+  <button type="button" role="tab" id="t-dp" aria-selected="false" tabindex="-1">7 · Dreisatz proportional</button>
+  <button type="button" role="tab" id="t-da" aria-selected="false" tabindex="-1">8 · Dreisatz antiproportional</button>
+  <button type="button" role="tab" id="t-test" aria-selected="false" tabindex="-1">★ Probetest</button>
+</div>
+
+<!-- ============ START ============ -->
+<div role="tabpanel" aria-labelledby="t-start" id="p-start"><div class="panel-in">
+  <h2>Checkliste: Was kann ich schon?</h2>
+  <p class="muted">Schätze dich zu jedem Lernziel ein (wird auf diesem Gerät gespeichert). Klicke auf „Üben“, um direkt zum passenden Kapitel zu springen. Fang mit dem an, was dir am schwersten fällt.</p>
+  <div class="cl" id="checklist"></div>
+  <div class="rule lime" style="margin-top:18px"><b>Der wichtigste Trick für die ganze Arbeit:</b> Erst entscheiden, <i>welche Art</i> von Zuordnung es ist, dann rechnen.<br>
+  <b>Proportional:</b> „je mehr, desto mehr“ – beide Seiten mit <b>derselben</b> Rechnung (:4 links → :4 rechts).<br>
+  <b>Antiproportional:</b> „je mehr, desto weniger“ – rechts die <b>Gegenrechnung</b> (:4 links → ·4 rechts).<br>
+  <b>Weder noch:</b> Dann kann man es nicht ausrechnen – das ist dann auch die Antwort!</div>
+</div></div>
+
+<!-- ============ DEZIMAL ============ -->
+<div role="tabpanel" aria-labelledby="t-dez" id="p-dez" hidden><div class="panel-in">
+  <h2>0 · Vorwissen: Dezimalzahlen mal und geteilt</h2>
+  <p class="muted">Beim Dreisatz kommen oft Kommazahlen vor (Preise, Liter, kg). Diese zwei Regeln brauchst du:</p>
+  <div class="grid2">
+    <div class="rule"><b>Multiplizieren</b><br>1. Rechne ohne Komma.<br>2. Zähle die Nachkommastellen beider Zahlen zusammen.<br>3. So viele Stellen bekommt das Ergebnis.<br><span class="formula">1,2 · 0,3 → 12 · 3 = 36 → 2 Stellen → 0,36</span></div>
+    <div class="rule blue"><b>Dividieren</b><br>1. Teilst du durch eine Kommazahl: Verschiebe bei <i>beiden</i> Zahlen das Komma gleich weit nach rechts, bis der Teiler ganz ist.<br>2. Dann normal teilen; das Komma im Ergebnis setzen, wenn du es beim Rechnen „überschreitest“.<br><span class="formula">1,8 : 0,3 = 18 : 3 = 6</span></div>
+  </div>
+  <h3>Übung (unendlich viele Aufgaben)</h3>
+  <div class="box">
+    <div class="row"><span class="q" id="dez-q" style="font-family:var(--mono);font-size:20px"></span>
+      <label class="sr" for="dez-a" style="position:absolute;left:-9999px">Ergebnis</label>
+      <input type="text" inputmode="decimal" class="num" id="dez-a" autocomplete="off">
+      <button class="btn" id="dez-check" type="button">Prüfen</button>
+      <button class="btn ghost" id="dez-new" type="button">Neue Aufgabe</button></div>
+    <div class="fb" id="dez-fb" aria-live="polite"></div>
+    <div class="small muted">Richtig gelöst: <b id="dez-score">0</b> · Tipp: Komma schreiben, z. B. <span class="kbd">2,5</span></div>
+  </div>
+</div></div>
+
+<!-- ============ ZUORDNUNG ============ -->
+<div role="tabpanel" aria-labelledby="t-zuo" id="p-zuo" hidden><div class="panel-in">
+  <h2>1 · Was ist eine Zuordnung?</h2>
+  <div class="rule">Bei einer <b>Zuordnung</b> gehört zu jedem Wert der <b>ersten Größe</b> (Ausgangsgröße) <b>genau ein</b> Wert der <b>zweiten Größe</b> (zugeordnete Größe). Man schreibt kurz: <span class="formula">Strecke (km) → Höhe (m)</span></div>
+  <p>Eine Zuordnung kann man darstellen als</p>
+  <ul class="steps"><li><b>Text</b>: „Bei km 8 ist man auf 500 m Höhe.“</li><li><b>Wertetabelle</b>: Strecke | Höhe</li><li><b>Graph</b> im Koordinatensystem: die erste Größe nach rechts (x-Achse), die zweite nach oben (y-Achse).</li><li><b>Zuordnungsvorschrift</b> (Formel), z. B. y = 2,5 · x (kommt in Kapitel 5).</li></ul>
+  <h3>Werte aus einem Graphen ablesen</h3>
+  <p>Das ist das <b>Höhenprofil</b> einer Fahrradtour. Zieh am Regler: Der Punkt läuft auf dem Graphen mit.</p>
+  <div id="hp-plot"></div>
+  <div class="row"><label for="hp-slider" style="min-width:90px">Strecke:</label><input type="range" id="hp-slider" min="0" max="17" step="0.5" value="0" aria-valuetext="km 0"></div>
+  <div class="box" id="hp-read" aria-live="polite" style="font-family:var(--mono);font-size:17px"></div>
+  <div class="rule blue small"><b>So liest du ab:</b> Gehe auf der x-Achse zum Wert (z. B. km 8), dann senkrecht nach oben bis zum Graphen, dann waagerecht nach links zur y-Achse und lies dort ab.</div>
+  <h3>Jetzt du: Lies am Graphen ab (ohne Regler!)</h3>
+  <div id="hp-quiz"></div>
+</div></div>
+
+<!-- ============ BESCHREIBEN ============ -->
+<div role="tabpanel" aria-labelledby="t-besch" id="p-besch" hidden><div class="panel-in">
+  <h2>2 · Den Verlauf eines Graphen beschreiben</h2>
+  <p>Im Sachzusammenhang beschreibst du, was in jedem Abschnitt passiert. Benutze diese Wörter:</p>
+  <div class="grid2">
+    <div class="box small"><b class="ok">steigt</b> – der Graph geht nach rechts oben (bergauf)<br><b class="bad">fällt</b> – der Graph geht nach rechts unten (bergab)<br><b style="color:var(--yellow)">bleibt gleich</b> – waagerechte Linie (flach)</div>
+    <div class="box small"><b>stark / steil</b> – die Linie ist steil: in kurzer Strecke viel Höhe<br><b>leicht / flach</b> – die Linie ist flach: in langer Strecke wenig Höhe<br>Immer mit Zahlen: „von km 6 bis km 9 steigt … von 300 m auf 600 m“</div>
+  </div>
+  <div id="seg-plot"></div>
+  <h3>Ordne jedem Abschnitt die passende Beschreibung zu</h3>
+  <div id="seg-quiz"></div>
+  <div class="row"><button class="btn" type="button" id="seg-check">Prüfen</button></div>
+  <div class="fb" id="seg-fb" aria-live="polite"></div>
+  <details id="seg-model" style="margin-top:10px"><summary>Musterbeschreibung (so könntest du es in der Arbeit schreiben)</summary><div class="box" id="seg-text"></div></details>
+</div></div>
+
+<!-- ============ TABELLE -> GRAPH ============ -->
+<div role="tabpanel" aria-labelledby="t-tab" id="p-tab" hidden><div class="panel-in">
+  <h2>3 · Aus einer Wertetabelle einen Graphen zeichnen</h2>
+  <div class="rule"><b>So geht's:</b> 1. Achsen zeichnen und beschriften (erste Größe nach rechts, zweite nach oben, mit Einheit). 2. Sinnvolle Einteilung wählen (z. B. 1 Kästchen = 0,5). 3. Für jedes Wertepaar: auf der x-Achse zum ersten Wert, dann nach oben bis zum zweiten Wert, Punkt setzen (×). 4. Nur verbinden, wenn auch die Werte <i>dazwischen</i> Sinn ergeben.</div>
+  <div class="choices" id="tg-sel" role="group" aria-label="Aufgabe wählen"></div>
+  <div class="box"><div id="tg-task"></div><div class="scrollx"><table class="vt" id="tg-table"></table></div></div>
+  <p class="small muted">Klicke (oder tippe) in das Koordinatensystem, um einen Punkt zu setzen. Nochmal klicken entfernt ihn. Die Punkte rasten auf den Kästchen ein.</p>
+  <div id="tg-plot"></div>
+  <div class="row"><button class="btn" type="button" id="tg-check">Prüfen</button><button class="btn ghost" type="button" id="tg-clear">Alle Punkte löschen</button><button class="btn ghost" type="button" id="tg-join" hidden>Punkte verbinden?</button></div>
+  <div class="fb" id="tg-fb" aria-live="polite"></div>
+</div></div>
+
+<!-- ============ PROPORTIONAL ============ -->
+<div role="tabpanel" aria-labelledby="t-prop" id="p-prop" hidden><div class="panel-in">
+  <h2>4 · Proportionale Zuordnungen</h2>
+  <div class="rule">Eine Zuordnung heißt <b>proportional</b>, wenn gilt: Zum <b>Doppelten</b> (Dreifachen, Halben …) der ersten Größe gehört das <b>Doppelte</b> (Dreifache, Halbe …) der zweiten Größe.<br>
+  Beispiel: 1 Brötchen kostet 0,25 €, 2 Brötchen 0,50 €, 5 Brötchen 1,25 €.</div>
+  <h3>Die drei Erkennungszeichen</h3>
+  <div class="grid2">
+    <div class="box small"><b>1. Quotientengleichheit:</b> Teilst du in jeder Spalte <i>zweiter Wert : erster Wert</i>, kommt immer dieselbe Zahl heraus. Diese Zahl heißt <b>Proportionalitätsfaktor k</b>.<br>0,25 : 1 = 0,50 : 2 = 1,25 : 5 = <b>0,25</b></div>
+    <div class="box small"><b>2. Graph:</b> Alle Punkte liegen auf einer <b>geraden Linie durch den Ursprung</b> (0 | 0).<br><br><b>3. Rechnen:</b> Die Werte der zweiten Größe bekommst du, wenn du die erste Größe mit k malnimmst: <b>y = k · x</b>.</div>
+  </div>
+  <h3>Ausprobieren: Wie verändert k den Graphen?</h3>
+  <div class="row"><label for="k-slider">Preis pro kg (k) = <b id="k-val" style="font-family:var(--mono)"></b></label></div>
+  <input type="range" id="k-slider" min="0.5" max="5" step="0.5" value="2.5">
+  <div class="grid2" style="align-items:start">
+    <div id="k-plot"></div>
+    <div class="scrollx"><table class="vt" id="k-table"></table><p class="small muted">Je größer k, desto steiler die Gerade. Die letzte Zeile ist immer gleich: das ist k.</p></div>
+  </div>
+  <h3>Übung: Fehlende Werte in der Tabelle</h3>
+  <p class="small muted">Die Tabelle ist proportional. Finde zuerst k (zweiter Wert : erster Wert bei der vollständigen Spalte), dann rechne y = k · x.</p>
+  <div class="box"><div id="pt-text"></div><div class="scrollx"><table class="vt" id="pt-table"></table></div>
+    <div class="row">k = <input type="text" inputmode="decimal" class="num" id="pt-k" aria-label="Proportionalitätsfaktor k" autocomplete="off">
+    <button class="btn" type="button" id="pt-check">Prüfen</button><button class="btn ghost" type="button" id="pt-new">Neue Tabelle</button></div>
+    <div class="fb" id="pt-fb" aria-live="polite"></div></div>
+</div></div>
+
+<!-- ============ FAKTOR K ============ -->
+<div role="tabpanel" aria-labelledby="t-k" id="p-k" hidden><div class="panel-in">
+  <h2>5 · Proportionalitätsfaktor k und Zuordnungsvorschrift</h2>
+  <div class="rule"><b>k = zweiter Wert : erster Wert</b> (bei proportionalen Zuordnungen ist das immer dieselbe Zahl).<br>
+  Die <b>Zuordnungsvorschrift</b> ist die Rechenregel: <span class="formula">y = k · x</span> oder in Worten: „erste Größe mal k“.<br>
+  k hat eine Bedeutung: Es ist der Wert, der zu <b>1</b> gehört (Preis für 1 kg, Strecke in 1 Stunde …).</div>
+  <div class="box small"><b>Beispiel:</b> 5 kg kosten 12,50 €.<br>k = 12,50 € : 5 kg = <b>2,50 € pro kg</b><br>Zuordnungsvorschrift: <b>y = 2,5 · x</b> (x in kg, y in €)<br>Preis für 12 kg: y = 2,5 · 12 = <b>30 €</b><br>
+  <span class="muted">Noch ein Beispiel: 1 inch = 2,54 cm → y = 2,54 · x. 4 inches = 2,54 · 4 = 10,16 cm.</span></div>
+  <h3>Übung</h3>
+  <div class="box" id="kv-box"></div>
+  <div class="row"><button class="btn ghost" type="button" id="kv-new">Neue Aufgabe</button></div>
+</div></div>
+
+<!-- ============ ENTSCHEIDEN ============ -->
+<div role="tabpanel" aria-labelledby="t-ent" id="p-ent" hidden><div class="panel-in">
+  <h2>6 · Proportional, antiproportional – oder keins von beiden?</h2>
+  <div class="grid2">
+    <div class="rule"><b>Proportional</b> – „je mehr, desto mehr“ (genau im gleichen Verhältnis)<br>doppelt so viel → <b>doppelt</b> so viel<br><b>Quotientengleich:</b> y : x ist immer gleich<br><b>Graph:</b> Gerade durch den Ursprung<br><i>1 kg → 2,50 €, 2 kg → 5 €, 4 kg → 10 €</i></div>
+    <div class="rule blue"><b>Antiproportional</b> (umgekehrt proportional) – „je mehr, desto weniger“ (genau im umgekehrten Verhältnis)<br>doppelt so viel → <b>halb</b> so viel<br><b>Produktgleich:</b> x · y ist immer gleich<br><b>Graph:</b> eine gebogene Kurve (Hyperbel), die die Achsen nie berührt<br><i>1 Roboter → 60 min, 2 → 30 min, 3 → 20 min (1·60 = 2·30 = 3·20 = 60)</i></div>
+  </div>
+  <div class="rule lime"><b>Achtung Falle:</b> „Je mehr, desto mehr“ reicht nicht! Beispiel Taxi: 4 € Grundgebühr + 2 € pro km. 1 km kostet 6 €, 2 km kosten 8 € (nicht 12 €). Das ist <b>nicht</b> proportional. Und manchmal gibt es <b>gar keine</b> feste Regel (Alter → Körpergröße, Elfmetertore). Dann kann man nichts ausrechnen.</div>
+  <div class="grid2"><div id="ent-plot-p"></div><div id="ent-plot-a"></div></div>
+  <h3>Übung A: Welche Art ist diese Tabelle?</h3>
+  <p class="small muted">Rechne die Quotienten (y : x) und die Produkte (x · y) aus.</p>
+  <div class="box"><div class="scrollx"><table class="vt" id="et-table"></table></div>
+    <div class="choices" id="et-choices"></div><div class="fb" id="et-fb" aria-live="polite"></div>
+    <div class="row"><button class="btn ghost" type="button" id="et-new">Neue Tabelle</button><span class="small muted">Richtig: <b id="et-score">0</b></span></div></div>
+  <h3>Übung B: Sachsituationen</h3>
+  <div id="es-list"></div>
+</div></div>
+
+<!-- ============ DREISATZ PROP ============ -->
+<div role="tabpanel" aria-labelledby="t-dp" id="p-dp" hidden><div class="panel-in">
+  <h2>7 · Dreisatz bei proportionalen Zuordnungen</h2>
+  <div class="rule"><b>Beispiel:</b> 4 Dosen kosten 6,60 €. Wie viel kosten 6 Dosen?<br>
+  <b>1. Satz</b> (Was weiß ich?): 4 Dosen kosten 6,60 €.<br>
+  <b>2. Satz</b> (auf die Einheit, also die 1): 1 Dose kostet 6,60 € : 4 = 1,65 €.<br>
+  <b>3. Satz</b> (auf das Gesuchte): 6 Dosen kosten 1,65 € · 6 = 9,90 €.<br>
+  <b>Merke:</b> Links und rechts wird <b>dasselbe</b> gerechnet (:4 und :4, dann ·6 und ·6).</div>
+  <div id="dp-ex"></div>
+  <div class="rule blue small"><b>Geschickt rechnen:</b> Wenn über die 1 eine „krumme“ Zahl herauskommt, geh über eine andere Zahl, durch die beide Werte teilbar sind. Beispiel: 400 g kosten 1,56 €, gesucht 500 g. Über 1 g wären es 0,0039 €; besser über <b>100 g</b>: :4 → 100 g kosten 0,39 €, ·5 → 500 g kosten 1,95 €.</div>
+  <h3>Dreisatz-Rechner: Gib eine eigene Aufgabe ein</h3>
+  <div class="box" id="dp-calc"></div>
+  <h3>Übungsaufgaben</h3>
+  <div id="dp-list"></div>
+</div></div>
+
+<!-- ============ DREISATZ ANTI ============ -->
+<div role="tabpanel" aria-labelledby="t-da" id="p-da" hidden><div class="panel-in">
+  <h2>8 · Dreisatz bei antiproportionalen Zuordnungen</h2>
+  <div class="rule blue"><b>Beispiel:</b> 2 Pumpen brauchen 72 Stunden, um ein Becken zu füllen. Wie lange brauchen 8 Pumpen?<br>
+  <b>1. Satz:</b> 2 Pumpen brauchen 72 h.<br>
+  <b>2. Satz:</b> 1 Pumpe braucht <b>doppelt</b> so lange: 72 h · 2 = 144 h.<br>
+  <b>3. Satz:</b> 8 Pumpen brauchen ein Achtel davon: 144 h : 8 = 18 h.<br>
+  <b>Merke:</b> Rechts wird die <b>Gegenrechnung</b> gemacht (:2 links → ·2 rechts, ·8 links → :8 rechts).<br>
+  <b>Kontrolle:</b> Das Produkt bleibt gleich: 2 · 72 = 144 = 8 · 18 ✓</div>
+  <div id="da-ex"></div>
+  <h3>Dreisatz-Rechner: Gib eine eigene Aufgabe ein</h3>
+  <div class="box" id="da-calc"></div>
+  <h3>Übungsaufgaben</h3>
+  <div id="da-list"></div>
+</div></div>
+
+<!-- ============ TEST ============ -->
+<div role="tabpanel" aria-labelledby="t-test" id="p-test" hidden><div class="panel-in">
+  <h2>★ Probetest</h2>
+  <p class="muted">8 gemischte Aufgaben, wie in der Arbeit. Entscheide zuerst die Art der Zuordnung. Wenn man rechnen kann, gib das Ergebnis ein. Am Ende auf „Auswerten“ klicken; dann siehst du zu jeder Aufgabe den Lösungsweg.</p>
+  <div id="test-list"></div>
+  <div class="row"><button class="btn" type="button" id="test-eval">Auswerten</button><button class="btn ghost" type="button" id="test-new">Neuer Test</button></div>
+  <div class="fb" id="test-fb" aria-live="polite"></div>
+</div></div>
+
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   Exact fraction arithmetic (no floating-point rounding errors)
+   ===================================================================== */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;}
+function F(n,d){ if(d===undefined)d=1; if(!Number.isInteger(n)||!Number.isInteger(d)||d===0) throw new Error("bad fraction "+n+"/"+d);
+  if(d<0){n=-n;d=-d;} const g=gcd(n,d)||1; return {n:n/g,d:d/g}; }
+const mul=(a,b)=>F(a.n*b.n,a.d*b.d), div=(a,b)=>F(a.n*b.d,a.d*b.n),
+      add=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d), sub=(a,b)=>F(a.n*b.d-b.n*a.d,a.d*b.d),
+      eq=(a,b)=>a.n===b.n&&a.d===b.d, cmp=(a,b)=>a.n*b.d-b.n*a.d, isInt=a=>a.d===1;
+/* decimal string ("6,60" or "6.60") -> fraction; used for all data */
+function D(s){ s=String(s).replace(",","."); const neg=s.startsWith("-"); if(neg)s=s.slice(1);
+  const [w,f=""]=s.split("."); const n=parseInt((w||"0")+f,10); return F(neg?-n:n,10**f.length); }
+/* number of decimals if the fraction is a terminating decimal, else -1 */
+function decPlaces(a){ for(let k=0;k<=9;k++){ if((10**k)%a.d===0) return k; } return -1; }
+function groupInt(s){ return s.length>4 ? s.replace(/\B(?=(\d{3})+(?!\d))/g,".") : s; }
+/* format German: comma decimals, thousands dots from 5 digits on; money => 2 decimals */
+function fmt(a,opt){ opt=opt||{}; const k=decPlaces(a);
+  if(k<0){ if(opt.frac!==false) return a.n+"/"+a.d; const v=a.n/a.d; return "≈ "+fmtNum(Math.round(v*100)/100); }
+  let places=k; if(opt.money&&k>0&&k<2) places=2;
+  const neg=a.n<0; const scaled=Math.abs(a.n)*(10**places/a.d); let s=String(Math.round(scaled));
+  if(places>0){ s=s.padStart(places+1,"0"); s=groupInt(s.slice(0,-places))+","+s.slice(-places);} else s=groupInt(s);
+  return (neg?"−":"")+s; }
+function fmtNum(v){ return String(v).replace(".",","); }
+/* Parse a pupil's answer. Returns {val, read} or {err}. */
+function parseAnswer(str){
+  let s=String(str||"").trim().replace(/−/g,"-").replace(/\s+/g,"");
+  if(!s) return {err:"Bitte gib eine Zahl ein."};
+  const m=s.match(/-?\d[\d.,]*/); if(!m) return {err:"Ich finde keine Zahl in deiner Eingabe."};
+  let t=m[0].replace(/[.,]+$/,"");
+  if(t.includes(",")){ if((t.match(/,/g)||[]).length>1) return {err:"Zu viele Kommas."};
+    t=t.replace(/\./g,"").replace(",","."); }
+  else if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(t)){ t=t.replace(/\./g,""); }
+  else if((t.match(/\./g)||[]).length>1) return {err:"Diese Zahl verstehe ich nicht."};
+  const v=D(t); return {val:v, read:fmt(v)}; }
+function money(u){ return u==="€"||u==="Euro"; }
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* =====================================================================
+   Tabs (roving tabindex, selection follows focus)
+   ===================================================================== */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function selectTab(tab,focus){
+  for(const t of tabs){ const on=t===tab; t.setAttribute("aria-selected",on); t.tabIndex=on?0:-1;
+    $(t.id.replace("t-","p-")).hidden=!on; }
+  if(focus) tab.focus();
+  tab.scrollIntoView({block:"nearest",inline:"nearest"});
+  history.replaceState(null,"","#"+tab.id.slice(2));
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener("click",()=>selectTab(t));
+  t.addEventListener("keydown",e=>{ let j=null;
+    if(e.key==="ArrowRight") j=(i+1)%tabs.length; else if(e.key==="ArrowLeft") j=(i-1+tabs.length)%tabs.length;
+    else if(e.key==="Home") j=0; else if(e.key==="End") j=tabs.length-1;
+    if(j!==null){ e.preventDefault(); selectTab(tabs[j],true);} });
+});
+function goTo(id){ selectTab($("t-"+id)); window.scrollTo({top:0,behavior:"smooth"}); }
+
+/* =====================================================================
+   Checklist
+   ===================================================================== */
+const GOALS=[
+  ["dez","Vorwissen: Ich kann sicher mit Dezimalzahlen multiplizieren und dividieren."],
+  ["zuo","Ich weiß, was eine Zuordnung ist und wie man sie darstellt. Ich kann Werte aus einem Graphen ablesen."],
+  ["besch","Ich kann den Verlauf eines Graphen im Sachzusammenhang beschreiben."],
+  ["tab","Ich kann aus einer Wertetabelle einen Graphen erstellen."],
+  ["prop","Ich weiß, was eine proportionale Zuordnung ist und kenne ihre Eigenschaften. Ich kann fehlende Werte in einer Tabelle mit k berechnen."],
+  ["k","Ich kann den Proportionalitätsfaktor k und die Zuordnungsvorschrift bestimmen."],
+  ["ent","Ich kann entscheiden, ob eine proportionale oder eine antiproportionale Zuordnung vorliegt."],
+  ["dp","Ich kann den Dreisatz bei proportionalen Zuordnungen im Sachzusammenhang anwenden."],
+  ["da","Ich kann den Dreisatz bei antiproportionalen Zuordnungen im Sachzusammenhang anwenden."]];
+const CL_KEY="zuordnungen-checkliste";
+function loadCL(){ try{return JSON.parse(localStorage.getItem(CL_KEY))||{};}catch{return {};} }
+function renderCL(){ const st=loadCL(); const faces=[["😎","gut verstanden"],["😐","geht so"],["☹️","noch schwer"]];
+  $("checklist").innerHTML=GOALS.map(([id,t])=>`<div class="cl-item"><div><div class="t">${esc(t)}</div><button type="button" class="go" data-go="${id}">Üben →</button></div>
+  <div class="faces" role="group" aria-label="Selbsteinschätzung">${faces.map(([f,l],i)=>`<button type="button" data-cl="${id}" data-v="${i}" aria-pressed="${st[id]===i}" title="${l}" aria-label="${l}">${f}</button>`).join("")}</div></div>`).join("");
+}
+$("checklist").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b)return;
+  if(b.dataset.go) return goTo(b.dataset.go);
+  const st=loadCL(); const v=+b.dataset.v; st[b.dataset.cl]=st[b.dataset.cl]===v?undefined:v;
+  try{localStorage.setItem(CL_KEY,JSON.stringify(st));}catch{} renderCL(); });
+renderCL();
+
+/* =====================================================================
+   SVG plot helper
+   ===================================================================== */
+const NS="http://www.w3.org/2000/svg";
+function makePlot(host,o){
+  const W=640,H=o.h||380,L=60,R=18,T=18,B=48;
+  const sx=x=>L+(x-o.x0)/(o.x1-o.x0)*(W-L-R), sy=y=>H-B-(y-o.y0)/(o.y1-o.y0)*(H-T-B);
+  let g="";
+  for(let x=o.x0;x<=o.x1+1e-9;x+=o.xs){ const major=Math.abs((x-o.x0)/o.xl-Math.round((x-o.x0)/o.xl))<1e-9;
+    g+=`<line class="gl${major?" major":""}" x1="${sx(x)}" y1="${sy(o.y0)}" x2="${sx(x)}" y2="${sy(o.y1)}"/>`;
+    if(major) g+=`<text x="${sx(x)}" y="${H-B+18}" text-anchor="middle">${fmtNum(+x.toFixed(2))}</text>`; }
+  for(let y=o.y0;y<=o.y1+1e-9;y+=o.ys){ const major=Math.abs((y-o.y0)/o.yl-Math.round((y-o.y0)/o.yl))<1e-9;
+    g+=`<line class="gl${major?" major":""}" x1="${sx(o.x0)}" y1="${sy(y)}" x2="${sx(o.x1)}" y2="${sy(y)}"/>`;
+    if(major) g+=`<text x="${L-8}" y="${sy(y)+4}" text-anchor="end">${fmtNum(+y.toFixed(2))}</text>`; }
+  g+=`<line class="ax" x1="${sx(o.x0)}" y1="${sy(o.y0)}" x2="${sx(o.x1)+8}" y2="${sy(o.y0)}"/><line class="ax" x1="${sx(o.x0)}" y1="${sy(o.y0)}" x2="${sx(o.x0)}" y2="${sy(o.y1)-8}"/>`;
+  g+=`<polygon fill="#8a86a8" points="${sx(o.x1)+12},${sy(o.y0)} ${sx(o.x1)+4},${sy(o.y0)-4} ${sx(o.x1)+4},${sy(o.y0)+4}"/>`;
+  g+=`<polygon fill="#8a86a8" points="${sx(o.x0)},${sy(o.y1)-12} ${sx(o.x0)-4},${sy(o.y1)-4} ${sx(o.x0)+4},${sy(o.y1)-4}"/>`;
+  g+=`<text class="lbl" x="${sx(o.x1)}" y="${H-8}" text-anchor="end">${esc(o.xlab)}</text>`;
+  g+=`<text class="lbl" x="${L+6}" y="${T+2}" dominant-baseline="hanging">${esc(o.ylab)}</text>`;
+  host.innerHTML=`<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||o.ylab+' über '+o.xlab)}">${g}<g class="layer"></g></svg>`;
+  const svg=host.querySelector("svg"), layer=svg.querySelector(".layer");
+  return {svg,layer,sx,sy,W,H,o,
+    toData(evt){ const p=svg.createSVGPoint(); p.x=evt.clientX;p.y=evt.clientY; const q=p.matrixTransform(svg.getScreenCTM().inverse());
+      return {x:o.x0+(q.x-L)/(W-L-R)*(o.x1-o.x0), y:o.y0+(H-B-q.y)/(H-T-B)*(o.y1-o.y0)}; }};
+}
+
+/* =====================================================================
+   0 · Dezimalzahlen
+   ===================================================================== */
+let dezCur=null, dezScore=0;
+function dezNew(){
+  const t=rnd(0,3); let a,b,res,how;
+  if(t===0){ a=F(rnd(11,99),10); b=F(rnd(2,9)); res=mul(a,b);
+    how=`Ohne Komma: ${a.n*10/a.d} · ${b.n} = ${res.n*10/res.d}. Eine Nachkommastelle → ${fmt(res)}`; }
+  else if(t===1){ a=F(rnd(2,9),10); b=F(rnd(2,9),10); res=mul(a,b);
+    const ai=a.n*10/a.d, bi=b.n*10/b.d; how=`Ohne Komma: ${ai} · ${bi} = ${ai*bi}. 1 + 1 = 2 Nachkommastellen → ${fmt(res)}`; }
+  else if(t===2){ const d=rnd(2,9), q=F(rnd(11,99),10); a=mul(q,F(d)); b=F(d); res=q;
+    how=`${fmt(a)} : ${d}: Rechne wie mit ganzen Zahlen und setze das Komma im Ergebnis, sobald du beim Teilen über das Komma gehst → ${fmt(res)}. Probe: ${fmt(res)} · ${d} = ${fmt(a)}`; }
+  else { const d=F(rnd(2,9),10), q=F(rnd(2,15)); a=mul(q,d); b=d; res=q;
+    const a10=mul(a,F(10)); how=`Komma bei beiden Zahlen um 1 Stelle nach rechts: ${fmt(a)} : ${fmt(b)} = ${fmt(a10)} : ${fmt(mul(b,F(10)))} = ${fmt(res)}`; }
+  dezCur={res,how}; $("dez-q").textContent=`${fmt(a)} ${t<2?"·":":"} ${fmt(b)} =`;
+  $("dez-a").value=""; $("dez-fb").textContent=""; $("dez-fb").className="fb";
+}
+function dezCheck(){ const p=parseAnswer($("dez-a").value), fb=$("dez-fb");
+  if(p.err){fb.className="fb hint";fb.textContent=p.err;return;}
+  if(eq(p.val,dezCur.res)){ dezScore++; $("dez-score").textContent=dezScore; fb.className="fb ok pop"; fb.textContent="✓ Richtig! "+dezCur.how; }
+  else { fb.className="fb bad"; fb.textContent=`✗ Ich lese ${p.read}. Das stimmt nicht. ${dezCur.how}`; } }
+$("dez-new").onclick=dezNew; $("dez-check").onclick=dezCheck;
+$("dez-a").addEventListener("keydown",e=>{if(e.key==="Enter")dezCheck();});
+dezNew();
+
+/* =====================================================================
+   1 + 2 · Höhenprofil
+   ===================================================================== */
+const HP=[[0,200],[4,300],[6,300],[9,600],[10,600],[13,300],[17,200]];
+function hpAt(x){ for(let i=0;i<HP.length-1;i++){ const [x0,y0]=HP[i],[x1,y1]=HP[i+1]; if(x>=x0&&x<=x1) return y0+(y1-y0)*(x-x0)/(x1-x0);} return null; }
+const hpOpts={x0:0,x1:17,y0:0,y1:700,xs:1,xl:1,ys:50,yl:100,xlab:"Strecke in km",ylab:"Höhe in m",aria:"Höhenprofil: Höhe in Metern über der Strecke in Kilometern"};
+function hpPath(P){ return "M"+HP.map(([x,y])=>P.sx(x)+","+P.sy(y)).join(" L"); }
+const hpP=makePlot($("hp-plot"),hpOpts);
+hpP.layer.innerHTML=`<path d="${hpPath(hpP)}" fill="none" stroke="#ff8a2e" stroke-width="3" stroke-linejoin="round"/>
+ <line id="hp-v" stroke="#b5f23d" stroke-dasharray="5 4" stroke-width="1.5"/><line id="hp-h" stroke="#b5f23d" stroke-dasharray="5 4" stroke-width="1.5"/><circle id="hp-dot" r="7" fill="#b5f23d"/>`;
+function hpUpd(){ const x=+$("hp-slider").value, y=hpAt(x);
+  const X=hpP.sx(x),Y=hpP.sy(y); const v=$("hp-v"),h=$("hp-h"),d=$("hp-dot");
+  v.setAttribute("x1",X);v.setAttribute("x2",X);v.setAttribute("y1",hpP.sy(0));v.setAttribute("y2",Y);
+  h.setAttribute("x1",hpP.sx(0));h.setAttribute("x2",X);h.setAttribute("y1",Y);h.setAttribute("y2",Y);
+  d.setAttribute("cx",X);d.setAttribute("cy",Y);
+  const t=`km ${fmtNum(x)} → ${fmtNum(y)} m Höhe`; $("hp-read").textContent=t; $("hp-slider").setAttribute("aria-valuetext",t); }
+$("hp-slider").addEventListener("input",hpUpd); hpUpd();
+
+const HPQ=[
+  {q:"Wie hoch bist du bei km 2?",a:"250",u:"m",how:"Bei km 2 senkrecht hoch bis zur Linie, dann nach links: genau zwischen 200 und 300 → 250 m."},
+  {q:"Wie hoch bist du bei km 8?",a:"500",u:"m",how:"Bei km 8 hoch bis zur Linie, nach links: 500 m."},
+  {q:"Wie hoch ist der höchste Punkt der Tour?",a:"600",u:"m",how:"Der höchste Punkt ist das flache Stück oben von km 9 bis km 10: 600 m."},
+  {q:"Bei welchem Kilometer bist du auf der Abfahrt (nach dem Gipfel) auf 400 m?",a:"12",u:"km",how:"Bei 400 m waagerecht nach rechts, bis du die abfallende Linie triffst, dann runter: km 12. (Auf dem Hinweg warst du schon bei km 7 auf 400 m.)"},
+  {q:"Wie hoch bist du bei km 15?",a:"250",u:"m",how:"Von km 13 (300 m) bis km 17 (200 m) geht es 100 m runter, also 25 m pro km. Bei km 15: 300 − 50 = 250 m."},
+  {q:"Wie viele Höhenmeter fährst du auf der ganzen Tour bergauf?",a:"400",u:"m",how:"Bergauf: von 200 auf 300 m (100 m) und von 300 auf 600 m (300 m). Zusammen 100 + 300 = 400 m."}];
+function mkInputQuiz(host,items,prefix){
+  host.innerHTML=items.map((it,i)=>`<div class="prob"><div class="q">${it.q}</div><div class="row">
+   <input type="text" inputmode="decimal" class="num" id="${prefix}${i}" aria-label="Antwort" autocomplete="off"> <span>${esc(it.u)}</span>
+   <button class="btn" type="button" data-q="${i}">Prüfen</button></div><div class="fb" id="${prefix}${i}fb" aria-live="polite"></div></div>`).join("");
+  const check=i=>{ const it=items[i], p=parseAnswer($(prefix+i).value), fb=$(prefix+i+"fb");
+    if(p.err){fb.className="fb hint";fb.textContent=p.err;return;}
+    if(eq(p.val,D(it.a))){fb.className="fb ok pop";fb.textContent="✓ Richtig! "+it.how;}
+    else {fb.className="fb bad";fb.textContent=`✗ ${p.read} ${it.u} stimmt nicht. Tipp: ${it.how}`;} };
+  host.addEventListener("click",e=>{const b=e.target.closest("button[data-q]"); if(b)check(+b.dataset.q);});
+  host.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.id&&e.target.id.startsWith(prefix)) check(+e.target.id.slice(prefix.length)); });
+}
+mkInputQuiz($("hp-quiz"),HPQ,"hpq");
+
+/* segments */
+const SEG=[ {n:"A",from:0,to:4,a:"steigt leicht"},{n:"B",from:4,to:6,a:"bleibt gleich"},{n:"C",from:6,to:9,a:"steigt stark"},
+            {n:"D",from:9,to:10,a:"bleibt gleich"},{n:"E",from:10,to:13,a:"fällt stark"},{n:"F",from:13,to:17,a:"fällt leicht"} ];
+const SEGOPT=["steigt leicht","steigt stark","bleibt gleich","fällt leicht","fällt stark"];
+const segP=makePlot($("seg-plot"),hpOpts);
+segP.layer.innerHTML=`<path d="${hpPath(segP)}" fill="none" stroke="#ff8a2e" stroke-width="3" stroke-linejoin="round"/>`+
+  SEG.map(s=>{ const xm=(s.from+s.to)/2, ym=hpAt(xm); return `<line x1="${segP.sx(s.from)}" y1="${segP.sy(0)}" x2="${segP.sx(s.from)}" y2="${segP.sy(hpAt(s.from))}" stroke="#4a4780" stroke-dasharray="3 4"/>
+    <circle cx="${segP.sx(xm)}" cy="${segP.sy(ym)-22}" r="13" fill="#15142f" stroke="#ff8a2e"/><text x="${segP.sx(xm)}" y="${segP.sy(ym)-18}" text-anchor="middle" style="fill:#ff8a2e;font-weight:800;font-size:14px">${s.n}</text>`; }).join("");
+$("seg-quiz").innerHTML=`<div class="grid2">`+SEG.map((s,i)=>`<div class="row" style="margin:4px 0"><label for="seg${i}" style="min-width:170px"><b>${s.n}</b> (km ${s.from} bis ${s.to}):</label>
+  <select id="seg${i}"><option value="">– wählen –</option>${SEGOPT.map(o=>`<option>${o}</option>`).join("")}</select> <span id="seg${i}m" aria-hidden="true"></span></div>`).join("")+`</div>`;
+$("seg-check").onclick=()=>{ let ok=0;
+  SEG.forEach((s,i)=>{ const v=$("seg"+i).value, m=$("seg"+i+"m"); if(v===s.a){ok++;m.textContent="✓";m.className="ok";} else {m.textContent=v?"✗":"?";m.className="bad";} });
+  const fb=$("seg-fb");
+  if(ok===SEG.length){fb.className="fb ok pop";fb.textContent="✓ Alles richtig! Schau dir jetzt die Musterbeschreibung an."; $("seg-model").open=true;}
+  else {fb.className="fb bad";fb.textContent=`${ok} von ${SEG.length} richtig. Tipp: Vergleiche, wie viele Meter es pro km hoch oder runter geht. 100 m pro km ist steil, 25 m pro km ist flach.`;} };
+$("seg-text").innerHTML=SEG.map(s=>{ const y0=hpAt(s.from), y1=hpAt(s.to), per=Math.abs(y1-y0)/(s.to-s.from);
+  if(y0===y1) return `<p><b>${s.n}:</b> Von km ${s.from} bis km ${s.to} <b>bleibt</b> die Höhe <b>gleich</b> bei ${y0} m${s.n==="D"?" (Gipfel, höchster Punkt)":""}.</p>`;
+  const up=y1>y0; return `<p><b>${s.n}:</b> Von km ${s.from} bis km ${s.to} ${up?"<b>steigt</b>":"<b>fällt</b>"} der Weg ${s.a.includes("stark")?"<b>stark</b>":"<b>leicht</b>"} von ${y0} m auf ${y1} m (${up?"+":"−"}${Math.abs(y1-y0)} m auf ${s.to-s.from} km, also ${per} m pro km).</p>`; }).join("")
+  +`<p class="muted">Gesamt: Die Tour ist 17 km lang, startet auf 200 m und endet auf 200 m. Höchster Punkt: 600 m (km 9–10).</p>`;
+
+/* =====================================================================
+   3 · Tabelle -> Graph
+   ===================================================================== */
+const TG=[
+  {name:"Hefte kaufen",text:"Ein Heft kostet 1,50 €.",xn:"Anzahl Hefte",yn:"Preis in €",xs:[1,2,3,4,5],ys:["1,5","3","4,5","6","7,5"],
+   o:{x0:0,x1:6,y0:0,y1:8,xs:1,xl:1,ys:0.5,yl:1},join:false,
+   note:"Proportional: Die Punkte liegen auf einer Geraden durch (0|0). Aber: Man kann keine 2,5 Hefte kaufen. Deshalb verbindet man die Punkte eigentlich nicht (nur gestrichelt, um die Gerade zu zeigen)."},
+  {name:"Temperatur",text:"Temperatur an einem Vormittag.",xn:"Uhrzeit in h",yn:"Temperatur in °C",xs:[8,9,10,11,12],ys:["12","15","19","20","18"],
+   o:{x0:7,x1:13,y0:0,y1:24,xs:1,xl:1,ys:1,yl:2},join:true,
+   note:"Keine proportionale Zuordnung (keine Gerade durch den Ursprung). Die Temperatur ändert sich aber stetig, auch zwischen den vollen Stunden. Deshalb darf man die Punkte verbinden."},
+  {name:"Pumpen",text:"Ein Becken wird von gleich starken Pumpen geleert.",xn:"Anzahl Pumpen",yn:"Zeit in h",xs:[1,2,3,4,6],ys:["12","6","4","3","2"],
+   o:{x0:0,x1:7,y0:0,y1:13,xs:1,xl:1,ys:1,yl:2},join:false,
+   note:"Antiproportional: Die Punkte liegen auf einer gebogenen Kurve (Hyperbel), Produkt immer 12. Halbe Pumpen gibt es nicht, also eigentlich nicht verbinden."}];
+let tgCur=0, tgPts=[], tgPlot=null, tgJoined=false;
+$("tg-sel").innerHTML=TG.map((t,i)=>`<button type="button" class="choice" data-tg="${i}" aria-pressed="${i===0}">${t.name}</button>`).join("");
+$("tg-sel").addEventListener("click",e=>{const b=e.target.closest("[data-tg]"); if(b){tgCur=+b.dataset.tg; tgInit();}});
+function tgInit(){ const t=TG[tgCur]; tgPts=[]; tgJoined=false;
+  document.querySelectorAll("#tg-sel .choice").forEach((b,i)=>{b.setAttribute("aria-pressed",i===tgCur); b.style.borderColor=i===tgCur?"var(--math)":"";});
+  $("tg-task").innerHTML=`<b>${esc(t.text)}</b> Zeichne die Wertepaare in das Koordinatensystem.`;
+  $("tg-table").innerHTML=`<tr><th>${esc(t.xn)}</th>${t.xs.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>${esc(t.yn)}</th>${t.ys.map(y=>`<td>${y}</td>`).join("")}</tr>`;
+  tgPlot=makePlot($("tg-plot"),{...t.o,xlab:t.xn,ylab:t.yn});
+  tgPlot.svg.style.cursor="crosshair"; tgPlot.svg.addEventListener("click",tgClick);
+  $("tg-fb").textContent=""; $("tg-join").hidden=true; tgDraw(); }
+function tgClick(e){ const t=TG[tgCur], d=tgPlot.toData(e);
+  const x=Math.round(d.x/t.o.xs)*t.o.xs, y=Math.round(d.y/t.o.ys)*t.o.ys;
+  if(x<t.o.x0||x>t.o.x1||y<t.o.y0||y>t.o.y1) return;
+  const k=tgPts.findIndex(p=>Math.abs(p[0]-x)<1e-9&&Math.abs(p[1]-y)<1e-9);
+  if(k>=0) tgPts.splice(k,1); else tgPts.push([x,y]); tgDraw(); }
+function tgDraw(marks){ const P=tgPlot,t=TG[tgCur]; let s="";
+  if(tgJoined){ const pts=t.xs.map((x,i)=>[x,D(t.ys[i]).n/D(t.ys[i]).d]);
+    s+=`<polyline points="${pts.map(p=>P.sx(p[0])+","+P.sy(p[1])).join(" ")}" fill="none" stroke="#5b8cff" stroke-width="2" ${t.join?"":'stroke-dasharray="6 5"'}/>`; }
+  for(const [x,y] of tgPts){ const X=P.sx(x),Y=P.sy(y), c=marks?(marks.has(x+"|"+y)?"#b5f23d":"#ff6b6b"):"#ff8a2e";
+    s+=`<g stroke="${c}" stroke-width="3" stroke-linecap="round"><line x1="${X-7}" y1="${Y-7}" x2="${X+7}" y2="${Y+7}"/><line x1="${X-7}" y1="${Y+7}" x2="${X+7}" y2="${Y-7}"/></g>`; }
+  P.layer.innerHTML=s; }
+$("tg-clear").onclick=()=>{tgPts=[];tgJoined=false;tgDraw();$("tg-fb").textContent="";};
+$("tg-check").onclick=()=>{ const t=TG[tgCur]; const want=new Set(t.xs.map((x,i)=>x+"|"+(D(t.ys[i]).n/D(t.ys[i]).d)));
+  const have=new Set(tgPts.map(p=>p[0]+"|"+(+p[1].toFixed(6))));
+  let right=0,wrong=0; for(const h of have){ if(want.has(h))right++; else wrong++; }
+  tgDraw(want); const fb=$("tg-fb");
+  if(right===want.size&&wrong===0){ fb.className="fb ok pop"; fb.textContent="✓ Alle Punkte richtig! "+t.note; $("tg-join").hidden=false; }
+  else { fb.className="fb bad"; fb.textContent=`${right} von ${want.size} Punkten richtig`+(wrong?`, ${wrong} Punkt(e) falsch (rot)`:"")+". Tipp: Achte auf die Einteilung der y-Achse: ein Kästchen = "+fmtNum(t.o.ys)+"."; } };
+$("tg-join").onclick=()=>{tgJoined=!tgJoined;tgDraw(new Set(TG[tgCur].xs.map((x,i)=>x+"|"+(D(TG[tgCur].ys[i]).n/D(TG[tgCur].ys[i]).d))));};
+tgInit();
+
+/* =====================================================================
+   4 · Proportional explorer + table exercise
+   ===================================================================== */
+const kP=makePlot($("k-plot"),{x0:0,x1:10,y0:0,y1:50,xs:1,xl:2,ys:5,yl:10,xlab:"Gewicht in kg",ylab:"Preis in €",h:360});
+const KX=[1,2,3,4,5,10];
+function kUpd(){ const k=D($("k-slider").value), kv=k.n/k.d; $("k-val").textContent=fmt(k,{money:true})+" €";
+  $("k-slider").setAttribute("aria-valuetext",fmt(k,{money:true})+" Euro pro Kilogramm");
+  const xEnd=Math.min(10,50/kv);
+  kP.layer.innerHTML=`<line x1="${kP.sx(0)}" y1="${kP.sy(0)}" x2="${kP.sx(xEnd)}" y2="${kP.sy(kv*xEnd)}" stroke="#ff8a2e" stroke-width="3"/>`+
+    KX.filter(x=>kv*x<=50).map(x=>`<circle cx="${kP.sx(x)}" cy="${kP.sy(kv*x)}" r="5" fill="#b5f23d"/>`).join("")+`<circle cx="${kP.sx(0)}" cy="${kP.sy(0)}" r="5" fill="#fff"/>`;
+  $("k-table").innerHTML=`<tr><th>Gewicht (kg)</th>${KX.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>Preis (€)</th>${KX.map(x=>`<td>${fmt(mul(k,F(x)),{money:true})}</td>`).join("")}</tr>
+   <tr><th>Preis : Gewicht</th>${KX.map(x=>`<td class="ok">${fmt(div(mul(k,F(x)),F(x)),{money:true})}</td>`).join("")}</tr>`; }
+$("k-slider").addEventListener("input",kUpd); kUpd();
+
+const PT_CTX=[{x:"Menge (kg)",y:"Preis (€)",u:"€",m:true,t:"Äpfel werden nach Gewicht verkauft."},{x:"Zeit (min)",y:"Wasser (l)",u:"l",t:"Ein Wasserhahn tropft gleichmäßig."},
+  {x:"Anzahl",y:"Preis (€)",u:"€",m:true,t:"Eintrittskarten kosten alle gleich viel."},{x:"Zeit (h)",y:"Strecke (km)",u:"km",t:"Ein Zug fährt mit gleichbleibender Geschwindigkeit."}];
+let ptCur=null;
+function ptNew(){ const c=pick(PT_CTX); const k=D(pick(c.u==="km"?["60","80","90","120","45"]:["0,5","1,5","2,5","1,2","0,8","3","4","2,4","1,25"]));
+  const xs=shuffle([1,2,3,4,5,6,8,10,12]).slice(0,5).sort((a,b)=>a-b); const known=rnd(0,4);
+  ptCur={c,k,xs,known}; $("pt-text").innerHTML=`<b>${esc(c.t)}</b>`;
+  $("pt-table").innerHTML=`<tr><th>${esc(c.x)}</th>${xs.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>${esc(c.y)}</th>${xs.map((x,i)=>i===known?`<td><b>${fmt(mul(k,F(x)),{money:c.m})}</b></td>`:`<td><input type="text" inputmode="decimal" aria-label="${esc(c.y)} bei ${x}" data-i="${i}" autocomplete="off"></td>`).join("")}</tr>`;
+  $("pt-k").value=""; $("pt-fb").textContent=""; }
+$("pt-check").onclick=()=>{ const {c,k,xs,known}=ptCur, fb=$("pt-fb"); const msgs=[]; let allOk=true;
+  const pk=parseAnswer($("pt-k").value);
+  if(pk.err||!eq(pk.val,k)){ allOk=false; msgs.push(`k: ${fmt(mul(k,F(xs[known])),{money:c.m})} : ${xs[known]} = <b>${fmt(k)}</b>`); }
+  document.querySelectorAll("#pt-table input").forEach(inp=>{ const i=+inp.dataset.i, want=mul(k,F(xs[i])), p=parseAnswer(inp.value);
+    const ok=!p.err&&eq(p.val,want); inp.style.borderColor=ok?"var(--lime)":"var(--red)"; if(!ok){allOk=false; msgs.push(`${fmt(k)} · ${xs[i]} = <b>${fmt(want,{money:c.m})}</b>`);} });
+  if(allOk){fb.className="fb ok pop";fb.innerHTML="✓ Alles richtig! k = "+fmt(k)+", also y = "+fmt(k)+" · x.";}
+  else {fb.className="fb bad";fb.innerHTML="Noch nicht ganz. So geht's: "+msgs.join(" · ");} };
+$("pt-new").onclick=ptNew; ptNew();
+
+/* =====================================================================
+   5 · k und Zuordnungsvorschrift
+   ===================================================================== */
+const KV=[
+  {t:(a,b)=>`${a} kg Kartoffeln kosten ${b} €.`,xu:"kg",yu:"€",m:true,ks:["1,2","0,8","1,5","2,5","0,9"],xs:[2,3,4,5,6],x2:[7,9,10,12,15],q:x=>`Wie viel kosten ${x} kg?`},
+  {t:(a,b)=>`Ein Auto fährt gleichmäßig in ${a} Stunden ${b} km.`,xu:"h",yu:"km",ks:["60","80","90","75"],xs:[2,3,4],x2:[5,6,7],q:x=>`Wie weit kommt es in ${x} Stunden?`},
+  {t:(a,b)=>`${a} Liter Benzin kosten ${b} €.`,xu:"l",yu:"€",m:true,ks:["1,8","1,6","1,7","1,9"],xs:[5,10,20],x2:[15,30,40,45],q:x=>`Wie viel kosten ${x} Liter?`},
+  {t:(a,b)=>`${a} inches sind ${b} cm.`,xu:"inch",yu:"cm",ks:["2,54"],xs:[2,3,5],x2:[4,6,10],q:x=>`Wie viel cm sind ${x} inches?`}];
+let kvCur=null;
+function kvNew(){ const T=pick(KV), k=D(pick(T.ks)), x1=pick(T.xs), x2=pick(T.x2.filter(v=>v!==x1)), y1=mul(k,F(x1)), y2=mul(k,F(x2));
+  kvCur={T,k,x1,x2,y1,y2};
+  $("kv-box").innerHTML=`<p class="q"><b>${T.t(x1,fmt(y1,{money:T.m}))}</b></p>
+  <div class="row"><label for="kv-k">a) k = ${T.yu} pro ${T.xu}:</label><input type="text" inputmode="decimal" class="num" id="kv-k" autocomplete="off"> ${T.yu}</div>
+  <div class="row"><span>b) Zuordnungsvorschrift: y = </span><input type="text" inputmode="decimal" class="num" id="kv-v" aria-label="Faktor in der Zuordnungsvorschrift" autocomplete="off"><span> · x</span></div>
+  <div class="row"><label for="kv-y">c) ${T.q(x2)}</label><input type="text" inputmode="decimal" class="num" id="kv-y" autocomplete="off"> ${T.yu}</div>
+  <div class="row"><button class="btn" type="button" id="kv-check">Prüfen</button></div><div class="fb" id="kv-fb" aria-live="polite"></div>`;
+  $("kv-check").onclick=kvCheck; }
+function kvCheck(){ const {T,k,x1,x2,y1,y2}=kvCur; const r=["kv-k","kv-v","kv-y"].map((id,i)=>{ const p=parseAnswer($(id).value); const ok=!p.err&&eq(p.val,i<2?k:y2); $(id).style.borderColor=ok?"var(--lime)":"var(--red)"; return ok;});
+  const fb=$("kv-fb"); const sol=`k = ${fmt(y1,{money:T.m})} : ${x1} = ${fmt(k)} ${T.yu} pro ${T.xu} · Vorschrift: y = ${fmt(k)} · x · ${x2} ${T.xu}: y = ${fmt(k)} · ${x2} = ${fmt(y2,{money:T.m})} ${T.yu}`;
+  if(r.every(Boolean)){fb.className="fb ok pop";fb.textContent="✓ Super! "+sol;} else {fb.className="fb bad";fb.textContent="Lösung: "+sol;} }
+$("kv-new").onclick=kvNew; kvNew();
+
+/* =====================================================================
+   6 · Entscheiden
+   ===================================================================== */
+const pE=makePlot($("ent-plot-p"),{x0:0,x1:8,y0:0,y1:20,xs:1,xl:2,ys:2,yl:4,xlab:"kg",ylab:"€ (proportional)",h:300});
+pE.layer.innerHTML=`<line x1="${pE.sx(0)}" y1="${pE.sy(0)}" x2="${pE.sx(8)}" y2="${pE.sy(20)}" stroke="#ff8a2e" stroke-width="3"/>`+[1,2,4,6].map(x=>`<circle cx="${pE.sx(x)}" cy="${pE.sy(2.5*x)}" r="5" fill="#b5f23d"/>`).join("");
+const aE=makePlot($("ent-plot-a"),{x0:0,x1:8,y0:0,y1:70,xs:1,xl:2,ys:5,yl:10,xlab:"Roboter",ylab:"Minuten (antiprop.)",h:300});
+{ let d=""; for(let x=60/70;x<=8.0001;x+=0.05){ d+=(d?" L":"M")+aE.sx(x)+","+aE.sy(60/x);}
+  aE.layer.innerHTML=`<path d="${d}" fill="none" stroke="#5b8cff" stroke-width="3"/>`+[1,2,3,4,6].map(x=>`<circle cx="${aE.sx(x)}" cy="${aE.sy(60/x)}" r="5" fill="#b5f23d"/>`).join(""); }
+
+let etCur=null, etScore=0, etAnswered=false;
+function divisors(n){const r=[];for(let i=1;i<=n;i++)if(n%i===0)r.push(i);return r;}
+function etNew(){ const type=pick(["p","a","w"]); let xs,ys,names;
+  if(type==="p"){ const k=D(pick(["2","3","1,5","2,5","4","0,5","6"])); xs=shuffle([1,2,3,4,5,6,8,10]).slice(0,4).sort((a,b)=>a-b); ys=xs.map(x=>mul(k,F(x))); names=pick([["Anzahl Kugeln Eis","Preis (€)"],["Zeit (min)","Strecke (km)"],["Anzahl Pakete","Gewicht (kg)"]]); }
+  else if(type==="a"){ const P=pick([12,24,36,48,60,72,120]); xs=shuffle(divisors(P).filter(d=>d<P&&d<=12)).slice(0,4).sort((a,b)=>a-b); ys=xs.map(x=>F(P/x)); names=pick([["Anzahl Personen","Anteil (€)"],["Anzahl Pumpen","Zeit (h)"],["Geschwindigkeit (km/h)","Zeit (h)"]]);
+    if(names[0].startsWith("Geschw")){ xs=xs.map(x=>x*10); ys=xs.map(x=>F(P*10,x)); } }
+  else { xs=shuffle([1,2,3,4,5,6]).slice(0,4).sort((a,b)=>a-b); let kind=rnd(0,2);
+    if(kind===0){ const m=rnd(2,4),c=rnd(1,5); ys=xs.map(x=>F(m*x+c)); names=["Strecke (km)","Taxipreis (€)"]; }
+    else if(kind===1){ ys=xs.map(x=>F(x*x)); names=["Seitenlänge (cm)","Fläche (cm²)"]; }
+    else { do{ ys=xs.map(()=>F(rnd(1,9))); }while(xs.every((x,i)=>eq(div(ys[i],F(x)),div(ys[0],F(xs[0]))))||xs.every((x,i)=>eq(mul(ys[i],F(x)),mul(ys[0],F(xs[0])))));
+      names=["Spiel Nr.","Tore"]; } }
+  etCur={type,xs,ys,names}; etAnswered=false;
+  $("et-table").innerHTML=`<tr><th>${names[0]}</th>${xs.map(x=>`<td>${fmt(F(x))}</td>`).join("")}</tr><tr><th>${names[1]}</th>${ys.map(y=>`<td>${fmt(y)}</td>`).join("")}</tr>`;
+  $("et-choices").innerHTML=[["p","proportional"],["a","antiproportional"],["w","weder noch"]].map(([v,l])=>`<button type="button" class="choice" data-et="${v}">${l}</button>`).join("");
+  $("et-fb").innerHTML=""; }
+$("et-choices").addEventListener("click",e=>{ const b=e.target.closest("[data-et]"); if(!b||etAnswered)return; etAnswered=true;
+  const {type,xs,ys}=etCur; const right=b.dataset.et===type; if(right){etScore++;$("et-score").textContent=etScore;}
+  document.querySelectorAll("#et-choices .choice").forEach(c=>{ if(c.dataset.et===type)c.classList.add("right"); else if(c===b)c.classList.add("wrong"); });
+  const q=xs.map((x,i)=>fmt(div(ys[i],F(x)),{frac:false})), p=xs.map((x,i)=>fmt(mul(ys[i],F(x))));
+  const expl=type==="p"?`Alle Quotienten sind gleich (${q[0]}) → <b>proportional</b>, k = ${q[0]}.`:type==="a"?`Alle Produkte sind gleich (${p[0]}) → <b>antiproportional</b>.`:`Weder die Quotienten noch die Produkte sind gleich → <b>weder noch</b>.`;
+  $("et-fb").innerHTML=`<span class="${right?"ok":"bad"}">${right?"✓ Richtig!":"✗ Leider falsch."}</span> <span class="small" style="font-weight:400">y : x = ${q.join(" | ")} &nbsp;·&nbsp; x · y = ${p.join(" | ")}</span><br>${expl}`; });
+$("et-new").onclick=etNew; etNew();
+
+const ES=[
+  ["Anzahl gekaufter Brötchen → Preis","p","Doppelt so viele Brötchen kosten doppelt so viel."],
+  ["Geschwindigkeit eines Autos → Fahrzeit für dieselbe Strecke","a","Doppelt so schnell → halb so lange."],
+  ["Alter eines Kindes → Körpergröße","w","Mit 10 Jahren ist man nicht doppelt so groß wie mit 5. Es gibt keine feste Regel."],
+  ["Anzahl der Arbeiter (gleich schnell) → Dauer der Arbeit","a","Doppelt so viele Arbeiter → halb so lange."],
+  ["Seitenlänge eines Quadrats → Umfang","p","U = 4 · a. Doppelte Seite → doppelter Umfang."],
+  ["Seitenlänge eines Quadrats → Flächeninhalt","w","A = a · a. Doppelte Seite → vierfache Fläche! Nicht proportional."],
+  ["Gefahrene km mit dem Taxi (mit Grundgebühr) → Preis","w","Wegen der Grundgebühr: doppelte Strecke kostet nicht das Doppelte. Kein Graph durch (0|0)."],
+  ["Anzahl der Personen, die sich eine Pizza teilen → Größe eines Stücks","a","Doppelt so viele Personen → halb so große Stücke."],
+  ["Liter getanktes Benzin → Preis","p","Doppelte Menge → doppelter Preis."],
+  ["Elfmeter: Anzahl der Schüsse → Anzahl der Tore","w","Ob ein Elfmeter reingeht, ist Zufall. Man kann es nicht ausrechnen."],
+  ["Länge einer Fliese (Abstand) → Anzahl Fliesen für eine 6 m lange Reihe","a","Doppelt so lange Fliesen → halb so viele Fliesen. Länge · Anzahl = 600 cm."],
+  ["Uhrzeit → Temperatur","w","Die Temperatur steigt und fällt ohne feste Regel."]];
+$("es-list").innerHTML=ES.map(([t],i)=>`<div class="prob"><div class="q">${esc(t)}</div><div class="choices" data-es="${i}">
+  <button type="button" class="choice" data-v="p">proportional</button><button type="button" class="choice" data-v="a">antiproportional</button><button type="button" class="choice" data-v="w">weder noch</button></div><div class="fb small" id="es${i}" aria-live="polite"></div></div>`).join("");
+$("es-list").addEventListener("click",e=>{ const b=e.target.closest(".choice"); if(!b)return; const box=b.parentElement, i=+box.dataset.es; const [,a,why]=ES[i];
+  box.querySelectorAll(".choice").forEach(c=>c.classList.remove("right","wrong"));
+  if(b.dataset.v===a){b.classList.add("right");$("es"+i).className="fb small ok";$("es"+i).textContent="✓ "+why;}
+  else {b.classList.add("wrong");$("es"+i).className="fb small bad";$("es"+i).textContent="✗ Nochmal überlegen: Was passiert, wenn du die erste Größe verdoppelst?";} });
+
+/* =====================================================================
+   Dreisatz engine
+   ===================================================================== */
+/* Returns rows [[x,y],...] and the operations between rows. type "p" or "a". */
+function dreisatz(x1,y1,x2,type){
+  const f=x=>type==="p"? div(mul(y1,x),x1) : div(mul(y1,x1),x);
+  const nice=y=>{const k=decPlaces(y);return k>=0&&k<=3;};
+  /* a step factor must be a terminating decimal (":2,5" is fine, ":4/3" is not) */
+  const stepOk=(a,b)=>decPlaces(cmp(a,b)>0?div(a,b):div(b,a))>=0;
+  const good=m=>nice(f(m))&&stepOk(x1,m)&&stepOk(m,x2);
+  const gR=F(gcd(x1.n*x2.d,x2.n*x1.d),x1.d*x2.d);   /* gcd of two fractions */
+  /* integer step factors preferred (":3" rather than ":1,25") */
+  const intSteps=m=>[x1,x2].every(x=>{const q=cmp(x,m)>0?div(x,m):div(m,x);return isInt(q);});
+  const one=F(1); let mid=one, why="";
+  if(!(good(one)&&intSteps(one))&&good(gR)&&!eq(gR,one)){ mid=gR;
+    why=!nice(f(one))?`Über die 1 käme eine krumme Zahl heraus (${fmt(f(one),{frac:false})}). Deshalb rechnen wir geschickt über ${fmt(gR)}.`
+                     :`Über ${fmt(gR)} geht es mit ganzen Zahlen leichter als über die 1.`; }
+  const xs=[x1]; if(!eq(mid,x1)&&!eq(mid,x2)) xs.push(mid); xs.push(x2);
+  const rows=xs.map(x=>[x,f(x)]); const ops=[];
+  for(let i=0;i<rows.length-1;i++){ const a=rows[i][0], b=rows[i+1][0]; let l,r;
+    if(cmp(b,a)<0){ const q=div(a,b); l=":"+fmt(q); r=(type==="p"?":":"·")+fmt(q); }
+    else { const q=div(b,a); l="·"+fmt(q); r=(type==="p"?"·":":")+fmt(q); }
+    ops.push([l,r]); }
+  return {rows,ops,result:f(x2),why};
+}
+function dtHTML(d,type,xh,yh,ym){
+  let h=`<div class="dt" role="table" aria-label="Dreisatz-Tabelle"><div></div><div class="hd">${esc(xh)}</div><div class="sep"></div><div class="hd">${esc(yh)}</div><div></div>`;
+  d.rows.forEach((r,i)=>{ const last=i===d.rows.length-1;
+    h+=`<div></div><div class="v">${fmt(r[0])}</div><div class="sep"></div><div class="v${last?" target":""}">${fmt(r[1],{money:ym})}</div><div></div>`;
+    if(!last){ const [l,rr]=d.ops[i]; h+=`<div class="op l">↓ ${l}</div><div class="opcell"></div><div class="sep"></div><div class="opcell"></div><div class="op r ${type==="p"?"same":"inv"}">${rr} ↓</div>`; } });
+  return h+`</div>`; }
+function stepsHTML(d,xu,yu,ym,verb){
+  verb=verb||"→"; const s=["1. Satz (Was weiß ich?)","2. Satz (auf die Einheit / geschickt)","3. Satz (auf das Gesuchte)"];
+  const lab=d.rows.length===2?[s[0],s[2]]:s;
+  return `<ol class="steps" style="list-style:none;padding:0">`+d.rows.map((r,i)=>`<li><b>${lab[i]}:</b> ${fmt(r[0])} ${esc(xu)} ${verb} ${fmt(r[1],{money:ym})} ${esc(yu)}${i>0?` <span class="muted">(${d.ops[i-1][0]} links, ${d.ops[i-1][1]} rechts)</span>`:""}</li>`).join("")+`</ol>`; }
+function formulaHTML(x1,y1,x2,type,ym,res){
+  const num=type==="p"?`${fmt(y1,{money:ym})} · ${fmt(x2)}`:`${fmt(y1,{money:ym})} · ${fmt(x1)}`, den=type==="p"?fmt(x1):fmt(x2);
+  return `<div class="formula">x = <span class="frac"><span>${num}</span><span>${den}</span></span> = <b class="ok">${fmt(res,{money:ym,frac:false})}</b></div>`; }
+
+/* worked examples in the chapters */
+{ const d=dreisatz(D("4"),D("6,60"),D("6"),"p"); $("dp-ex").innerHTML=`<div class="box"><b>Als Tabelle mit Pfeilen</b> (so schreibst du es auf):`+dtHTML(d,"p","Anzahl Dosen","Preis in €",true)+formulaHTML(D("4"),D("6,60"),D("6"),"p",true,d.result)+`<p class="small muted">Antwort: 6 Dosen kosten 9,90 €.</p></div>`; }
+{ const d=dreisatz(D("2"),D("72"),D("8"),"a"); $("da-ex").innerHTML=`<div class="box"><b>Als Tabelle mit Pfeilen:</b>`+dtHTML(d,"a","Anzahl Pumpen","Zeit in h",false)+formulaHTML(D("2"),D("72"),D("8"),"a",false,d.result)+`<p class="small muted">Antwort: 8 Pumpen brauchen 18 Stunden. Links :2, rechts ·2 · links ·8, rechts :8.</p></div>`; }
+
+/* calculator */
+function mkCalc(host,type,def){
+  host.innerHTML=`<div class="row"><label>Erste Größe <input type="text" class="name" data-f="xn" value="${def.xn}"></label><label>Zweite Größe <input type="text" class="name" data-f="yn" value="${def.yn}"></label></div>
+  <div class="row"><input type="text" inputmode="decimal" class="num" data-f="x1" value="${def.x1}" aria-label="Wert der ersten Größe"> <span data-l="xn"></span> → <input type="text" inputmode="decimal" class="num" data-f="y1" value="${def.y1}" aria-label="zugehöriger Wert"> <span data-l="yn"></span></div>
+  <div class="row"><input type="text" inputmode="decimal" class="num" data-f="x2" value="${def.x2}" aria-label="gesuchter Wert der ersten Größe"> <span data-l="xn"></span> → <b>?</b> <span data-l="yn"></span> <button class="btn" type="button">Lösen</button></div>
+  <div class="out" aria-live="polite"></div>`;
+  const get=f=>host.querySelector(`[data-f=${f}]`).value;
+  const run=()=>{ host.querySelectorAll("[data-l]").forEach(s=>s.textContent=get(s.dataset.l)); const out=host.querySelector(".out");
+    const v={}; for(const f of ["x1","y1","x2"]){ const p=parseAnswer(get(f)); if(p.err){out.innerHTML=`<p class="hint">${p.err}</p>`;return;} if(p.val.n<=0){out.innerHTML=`<p class="hint">Bitte nur Zahlen größer als 0.</p>`;return;} v[f]=p.val; }
+    if(eq(v.x1,v.x2)){out.innerHTML=`<p class="hint">Der gesuchte Wert ist gleich dem bekannten: dann ist das Ergebnis einfach ${fmt(v.y1)}.</p>`;return;}
+    const xn=get("xn")||"Größe 1", yn=get("yn")||"Größe 2", ym=money(yn.trim());
+    const d=dreisatz(v.x1,v.y1,v.x2,type);
+    out.innerHTML=dtHTML(d,type,xn,yn,ym)+(d.why?`<p class="small hint">${d.why}</p>`:"")+stepsHTML(d,xn,yn,ym)+formulaHTML(v.x1,v.y1,v.x2,type,ym,d.result)
+      +(decPlaces(d.result)<0?`<p class="small hint">Das Ergebnis ist keine abbrechende Dezimalzahl, deshalb gerundet.</p>`:"")
+      +(type==="a"?`<p class="small muted">Probe: ${fmt(v.x1)} · ${fmt(v.y1)} = ${fmt(mul(v.x1,v.y1))} und ${fmt(v.x2)} · ${fmt(d.result,{frac:false})} = ${fmt(mul(v.x2,d.result),{frac:false})} ✓</p>`:`<p class="small muted">Probe: ${fmt(v.y1,{money:ym})} : ${fmt(v.x1)} = ${fmt(div(v.y1,v.x1),{frac:false})} und ${fmt(d.result,{money:ym,frac:false})} : ${fmt(v.x2)} = ${fmt(div(d.result,v.x2),{frac:false})} ✓</p>`); };
+  host.querySelector("button").onclick=run; host.addEventListener("keydown",e=>{if(e.key==="Enter")run();}); run(); }
+mkCalc($("dp-calc"),"p",{xn:"g",yn:"€",x1:"400",y1:"1,56",x2:"500"});
+mkCalc($("da-calc"),"a",{xn:"km/h",yn:"Minuten",x1:"90",y1:"154",x2:"110"});
+
+/* =====================================================================
+   Problem bank. ans = my own hand calculation; the code checks it
+   against the Dreisatz engine at load time (see selfTest).
+   ===================================================================== */
+const PROBS=[
+ {id:"p1",type:"p",q:"5 Hefte kosten 7,50 €. Wie viel kosten 8 Hefte?",xn:"Anzahl Hefte",yn:"Preis in €",xu:"Hefte",yu:"€",x1:"5",y1:"7,50",x2:"8",ans:"12",a:"8 Hefte kosten 12,00 €."},
+ {id:"p2",type:"p",q:"Ein Auto verbraucht auf 300 km 18 Liter Benzin. Wie viel verbraucht es auf 450 km?",xn:"Strecke in km",yn:"Benzin in l",xu:"km",yu:"l",x1:"300",y1:"18",x2:"450",ans:"27",a:"Auf 450 km verbraucht es 27 Liter."},
+ {id:"p3",type:"p",q:"Aus einem kaputten Wasserhahn tropfen in 4 Minuten 1,2 Liter. Wie viel Wasser tropft in 15 Minuten?",xn:"Zeit in min",yn:"Wasser in l",xu:"min",yu:"l",x1:"4",y1:"1,2",x2:"15",ans:"4,5",a:"In 15 Minuten tropfen 4,5 Liter."},
+ {id:"p4",type:"p",q:"3 kg Äpfel kosten 5,40 €. Wie viel kosten 7 kg?",xn:"Gewicht in kg",yn:"Preis in €",xu:"kg",yu:"€",x1:"3",y1:"5,40",x2:"7",ans:"12,60",a:"7 kg kosten 12,60 €."},
+ {id:"p5",type:"p",q:"Ein Drucker druckt 45 Seiten in 3 Minuten. Wie lange braucht er für 120 Seiten?",xn:"Seiten",yn:"Zeit in min",xu:"Seiten",yu:"min",x1:"45",y1:"3",x2:"120",ans:"8",a:"Für 120 Seiten braucht er 8 Minuten."},
+ {id:"p6",type:"p",q:"Mit 2,5 Litern Farbe kann man 20 m² Wand streichen. Wie viel Farbe braucht man für 52 m²?",xn:"Fläche in m²",yn:"Farbe in l",xu:"m²",yu:"l",x1:"20",y1:"2,5",x2:"52",ans:"6,5",a:"Für 52 m² braucht man 6,5 Liter Farbe."},
+ {id:"p7",type:"p",q:"Eine Radfahrerin fährt gleichmäßig 18 km in 45 Minuten. Wie weit kommt sie in 70 Minuten?",xn:"Zeit in min",yn:"Strecke in km",xu:"min",yu:"km",x1:"45",y1:"18",x2:"70",ans:"28",a:"In 70 Minuten kommt sie 28 km weit."},
+ {id:"p8",type:"p",q:"6 Brötchen kosten 2,10 €. Wie viel kosten 10 Brötchen?",xn:"Anzahl Brötchen",yn:"Preis in €",xu:"Brötchen",yu:"€",x1:"6",y1:"2,10",x2:"10",ans:"3,50",a:"10 Brötchen kosten 3,50 €."},
+ {id:"pk1",type:"p",tricky:true,q:"Ein Bauer will 240 m² Rasen mähen. In 2 Stunden hat er 96 m² geschafft. Wie viele Stunden braucht er noch für den Rest?",pre:"Erst den Rest ausrechnen: 240 m² − 96 m² = 144 m² sind noch übrig.",xn:"Fläche in m²",yn:"Zeit in h",xu:"m²",yu:"h",x1:"96",y1:"2",x2:"144",ans:"3",a:"Er braucht noch 3 Stunden."},
+ {id:"pk2",type:"p",tricky:true,q:"Eine Maschine füllt in 1 h 30 min 450 Flaschen ab. Wie viele Flaschen schafft sie in 4 Stunden?",pre:"Erst in Minuten umrechnen: 1 h 30 min = 90 min, 4 h = 240 min.",xn:"Zeit in min",yn:"Flaschen",xu:"min",yu:"Flaschen",x1:"90",y1:"450",x2:"240",ans:"1200",a:"In 4 Stunden füllt sie 1200 Flaschen ab."},
+ {id:"pk3",type:"p",tricky:true,q:"Aus 2 t Kartoffeln werden 500 kg Chips hergestellt. Wie viel kg Chips bekommt man aus 600 kg Kartoffeln?",pre:"Gleiche Einheiten! 2 t = 2000 kg.",xn:"Kartoffeln in kg",yn:"Chips in kg",xu:"kg Kartoffeln",yu:"kg Chips",x1:"2000",y1:"500",x2:"600",ans:"150",a:"Aus 600 kg Kartoffeln bekommt man 150 kg Chips."},
+ {id:"a1",type:"a",q:"4 Maler brauchen 9 Tage, um ein Haus zu streichen. Wie lange brauchen 6 Maler (gleich schnell)?",xn:"Anzahl Maler",yn:"Zeit in Tagen",xu:"Maler",yu:"Tage",x1:"4",y1:"9",x2:"6",ans:"6",a:"6 Maler brauchen 6 Tage."},
+ {id:"a2",type:"a",q:"Ein Futtervorrat reicht für 12 Hühner 15 Tage. Wie lange reicht er für 20 Hühner?",xn:"Anzahl Hühner",yn:"Zeit in Tagen",xu:"Hühner",yu:"Tage",x1:"12",y1:"15",x2:"20",ans:"9",a:"Für 20 Hühner reicht der Vorrat 9 Tage."},
+ {id:"a3",type:"a",q:"Bei 80 km/h dauert eine Fahrt 3 Stunden. Wie lange dauert sie bei 120 km/h?",xn:"Geschwindigkeit in km/h",yn:"Zeit in h",xu:"km/h",yu:"h",x1:"80",y1:"3",x2:"120",ans:"2",a:"Bei 120 km/h dauert die Fahrt 2 Stunden."},
+ {id:"a4",type:"a",q:"Für ein Geschenk legen 5 Kinder zusammen, jedes zahlt 12 €. Wie viel zahlt jedes Kind, wenn 8 Kinder mitmachen?",xn:"Anzahl Kinder",yn:"Betrag pro Kind in €",xu:"Kinder",yu:"€ pro Kind",x1:"5",y1:"12",x2:"8",ans:"7,50",a:"Jedes Kind zahlt dann 7,50 €.",ym:true},
+ {id:"a5",type:"a",q:"Mit 3 gleich starken Pumpen ist ein Becken in 10 Stunden leer. Wie lange dauert es mit 5 Pumpen?",xn:"Anzahl Pumpen",yn:"Zeit in h",xu:"Pumpen",yu:"h",x1:"3",y1:"10",x2:"5",ans:"6",a:"Mit 5 Pumpen dauert es 6 Stunden."},
+ {id:"a6",type:"a",q:"Bei 24 Kindern kostet der Bus für den Ausflug 15 € pro Kind. Es fahren nur 20 Kinder mit. Wie viel muss jetzt jedes Kind zahlen?",xn:"Anzahl Kinder",yn:"Preis pro Kind in €",xu:"Kinder",yu:"€ pro Kind",x1:"24",y1:"15",x2:"20",ans:"18",a:"Jedes Kind zahlt 18 €.",ym:true},
+ {id:"a7",type:"a",q:"Für einen Weg braucht man 48 Platten, die 50 cm lang sind. Wie viele Platten braucht man, wenn sie 40 cm lang sind?",xn:"Länge einer Platte in cm",yn:"Anzahl Platten",xu:"cm",yu:"Platten",x1:"50",y1:"48",x2:"40",ans:"60",a:"Man braucht 60 Platten."},
+ {id:"a8",type:"a",q:"Saft wird in 30 Flaschen zu je 0,75 l abgefüllt. Wie viele Flaschen zu je 0,5 l bekommt man aus derselben Menge?",xn:"Inhalt einer Flasche in l",yn:"Anzahl Flaschen",xu:"l pro Flasche",yu:"Flaschen",x1:"0,75",y1:"30",x2:"0,5",ans:"45",a:"Man bekommt 45 Flaschen."},
+ {id:"ak1",type:"a",tricky:true,q:"Ein Futtervorrat reicht für 6 Pferde 20 Tage. Nach 5 Tagen kommen 3 Pferde dazu. Wie lange reicht der Rest noch?",pre:"Nach 5 Tagen reicht der Rest für 6 Pferde noch 20 − 5 = 15 Tage. Jetzt sind es 6 + 3 = 9 Pferde.",xn:"Anzahl Pferde",yn:"Zeit in Tagen",xu:"Pferde",yu:"Tage",x1:"6",y1:"15",x2:"9",ans:"10",a:"Der Rest reicht noch 10 Tage."},
+ {id:"ak2",type:"a",tricky:true,q:"Ein Weg wird mit 40 Platten von 30 cm Länge belegt. Wie viele Platten von 40 cm Länge braucht man für denselben Weg?",pre:"Probe am Ende: Der Weg ist 40 · 30 cm = 1200 cm = 12 m lang.",xn:"Länge einer Platte in cm",yn:"Anzahl Platten",xu:"cm",yu:"Platten",x1:"30",y1:"40",x2:"40",ans:"30",a:"Man braucht 30 Platten."},
+ {id:"w1",type:"w",q:"Lea trifft beim Basketball in 4 Spielen 12 Freiwürfe. Wie viele Freiwürfe trifft sie in 10 Spielen?",why:"Wie viele Würfe reingehen, ist jedes Spiel anders (Glück, Gegner, Form). Es gibt keine feste Regel → nicht berechenbar."},
+ {id:"w2",type:"w",q:"Ein 10-jähriges Kind ist 1,40 m groß. Wie groß ist es mit 20 Jahren?",why:"Menschen wachsen nicht gleichmäßig weiter (sonst wäre man mit 20 Jahren 2,80 m groß). Keine Zuordnung, die man berechnen kann."},
+ {id:"w3",type:"w",q:"Ein Taxi kostet 4 € Grundgebühr und 2 € pro km. 5 km kosten 14 €. Wie viel kosten 10 km? (Achtung: mit Dreisatz rechnen?)",why:"Wegen der Grundgebühr ist es nicht proportional: 10 km kosten 4 € + 20 € = 24 € und nicht 28 €. Der Dreisatz darf hier nicht benutzt werden."},
+ {id:"w4",type:"w",q:"Ein Baby wiegt mit 3 Monaten 6 kg. Wie viel wiegt es mit 30 Monaten?",why:"Babys nehmen nicht gleichmäßig zu (mit 30 Monaten wären es sonst 60 kg). Nicht berechenbar."}];
+const TYPE_LABEL={p:"proportional",a:"antiproportional",w:"weder noch"};
+
+function solutionHTML(P){
+  if(P.type==="w") return `<p><span class="pill w">weder noch</span> ${esc(P.why)}</p>`;
+  const x1=D(P.x1),y1=D(P.y1),x2=D(P.x2), ym=P.ym||money(P.yu)||money(P.yn.replace(/.* in /,"")); const d=dreisatz(x1,y1,x2,P.type);
+  return `<p><span class="pill ${P.type}">${TYPE_LABEL[P.type]}</span> ${P.type==="p"?"Je mehr, desto mehr (im gleichen Verhältnis).":"Je mehr, desto weniger (im umgekehrten Verhältnis)."}</p>`
+   +(P.pre?`<p class="hint small">${esc(P.pre)}</p>`:"")+dtHTML(d,P.type,P.xn,P.yn,ym)+(d.why?`<p class="small hint">${d.why}</p>`:"")
+   +formulaHTML(x1,y1,x2,P.type,ym,d.result)+`<p><b>Antwort:</b> ${esc(P.a)}</p>`; }
+function probUnit(P){ return P.yu; }
+function mkProbList(host,list){
+  host.innerHTML=list.map(P=>`<div class="prob" data-id="${P.id}">${P.tricky?`<span class="tag">knifflig</span>`:""}<div class="q">${esc(P.q)}</div>
+   <div class="row"><input type="text" inputmode="decimal" class="num" aria-label="Ergebnis" autocomplete="off"> <span>${esc(probUnit(P))}</span>
+   <button class="btn" type="button" data-act="check">Prüfen</button><button class="btn ghost" type="button" data-act="sol">Lösungsweg</button></div>
+   <div class="fb" aria-live="polite"></div><div class="sol" hidden></div></div>`).join("");
+  host.addEventListener("click",e=>{ const b=e.target.closest("button[data-act]"); if(!b)return; const card=b.closest(".prob"), P=PROBS.find(p=>p.id===card.dataset.id);
+    const sol=card.querySelector(".sol"), fb=card.querySelector(".fb");
+    if(b.dataset.act==="sol"){ sol.hidden=!sol.hidden; if(!sol.innerHTML) sol.innerHTML=solutionHTML(P); return; }
+    const p=parseAnswer(card.querySelector("input").value);
+    if(p.err){fb.className="fb hint";fb.textContent=p.err;return;}
+    if(eq(p.val,D(P.ans))){fb.className="fb ok pop";fb.textContent="✓ Richtig! "+P.a;}
+    else {fb.className="fb bad";fb.textContent=`✗ ${p.read} ${P.yu} stimmt nicht. Prüfe: Ist es proportional oder antiproportional? Schau dir sonst den Lösungsweg an.`;} });
+  host.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.matches("input")) e.target.closest(".prob").querySelector("[data-act=check]").click(); });
+}
+mkProbList($("dp-list"),PROBS.filter(p=>p.type==="p"));
+mkProbList($("da-list"),PROBS.filter(p=>p.type==="a"));
+
+/* =====================================================================
+   Probetest
+   ===================================================================== */
+let testSet=[];
+function testNew(){
+  const P=shuffle(PROBS.filter(p=>p.type==="p")), A=shuffle(PROBS.filter(p=>p.type==="a")), W=shuffle(PROBS.filter(p=>p.type==="w"));
+  testSet=shuffle([...P.slice(0,3),...A.slice(0,3),...W.slice(0,2)]);
+  $("test-list").innerHTML=testSet.map((P,i)=>`<div class="prob" data-i="${i}"><span class="tag">Aufgabe ${i+1}</span><div class="q">${esc(P.q)}</div>
+   <div class="choices" role="radiogroup" aria-label="Art der Zuordnung">${["p","a","w"].map(v=>`<label class="choice"><input type="radio" name="tt${i}" value="${v}" style="accent-color:var(--math)"> ${TYPE_LABEL[v]}</label>`).join("")}</div>
+   <div class="row ans"><span>Ergebnis:</span><input type="text" inputmode="decimal" class="num" aria-label="Ergebnis Aufgabe ${i+1}" autocomplete="off"> <span>${esc(P.type==="w"?"":P.yu)}</span><span class="small muted">(leer lassen, wenn man es nicht berechnen kann)</span></div>
+   <div class="fb"></div><div class="sol" hidden></div></div>`).join("");
+  $("test-fb").textContent=""; }
+$("test-eval").onclick=()=>{ let pts=0; const max=testSet.reduce((s,P)=>s+(P.type==="w"?1:2),0);
+  document.querySelectorAll("#test-list .prob").forEach(card=>{ const P=testSet[+card.dataset.i]; const r=card.querySelector("input[type=radio]:checked");
+    const typeOk=r&&r.value===P.type; let valOk=false, msg=[];
+    msg.push(typeOk?"✓ Art richtig":"✗ Art falsch");
+    if(P.type!=="w"){ const p=parseAnswer(card.querySelector(".ans input").value); valOk=!p.err&&eq(p.val,D(P.ans)); msg.push(valOk?"✓ Ergebnis richtig":"✗ Ergebnis: richtig wäre "+fmt(D(P.ans),{money:!!(P.ym||money(P.yu))})+" "+P.yu); }
+    const got=(typeOk?1:0)+(valOk?1:0); pts+=got;
+    const fb=card.querySelector(".fb"); fb.className="fb "+(got===(P.type==="w"?1:2)?"ok":"bad"); fb.textContent=msg.join(" · ");
+    const sol=card.querySelector(".sol"); sol.innerHTML=solutionHTML(P); sol.hidden=false; });
+  const pct=Math.round(pts/max*100);
+  $("test-fb").innerHTML=`<span class="score">${pts} von ${max} Punkten (${pct} %)</span><br>${pct>=90?"Hervorragend! Du bist bereit für die Arbeit. 🎉":pct>=70?"Gut! Schau dir die falschen Aufgaben nochmal an.":"Übe nochmal die Kapitel 6–8 und mach dann einen neuen Test."}`; };
+$("test-new").onclick=testNew; testNew();
+
+/* =====================================================================
+   Self-test: every stored answer must match the Dreisatz engine
+   ===================================================================== */
+window.__selfTest=function(){ const errs=[];
+  for(const P of PROBS){ if(P.type==="w")continue; const r=dreisatz(D(P.x1),D(P.y1),D(P.x2),P.type).result;
+    if(!eq(r,D(P.ans))) errs.push(P.id+": engine "+fmt(r)+" ≠ ans "+P.ans);
+    const direct=P.type==="p"?div(mul(D(P.y1),D(P.x2)),D(P.x1)):div(mul(D(P.y1),D(P.x1)),D(P.x2));
+    if(!eq(direct,D(P.ans))) errs.push(P.id+": formula mismatch"); }
+  if(hpAt(2)!==250||hpAt(8)!==500||hpAt(12)!==400||hpAt(15)!==250||Math.max(...HP.map(p=>p[1]))!==600) errs.push("Höhenprofil-Fragen passen nicht zum Graphen");
+  return errs; };
+{ const e=window.__selfTest(); if(e.length) console.error("SELFTEST", e); }
+
+/* deep link */
+{ const h=location.hash.slice(1); if(h&&$("t-"+h)) selectTab($("t-"+h)); }
+</script>
+</body>
+</html>
