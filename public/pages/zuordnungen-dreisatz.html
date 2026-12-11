@@ -205,8 +205,9 @@ details summary{cursor:pointer;color:var(--math);font-weight:700}
   <div class="vocab"><span>beginnt im Ursprung</span><span>steigt</span><span>steigt stark</span><span>steigt schwach</span><span>Hochpunkt</span><span>fällt</span><span>fällt stark</span><span>fällt schwach</span><span>bleibt konstant</span><span>Tiefpunkt</span></div>
   <div class="grid2">
     <div class="box small"><b class="ok">steigt</b>: der Graph geht nach rechts oben<br><b class="bad">fällt</b>: der Graph geht nach rechts unten<br><b style="color:var(--yellow)">bleibt konstant</b>: waagerechte Linie, der Wert ändert sich nicht</div>
-    <div class="box small"><b>stark</b>: steile Linie (hier 75 bis 100 m pro km)<br><b>schwach</b>: flache Linie (hier 25 m pro km)<br>dazwischen einfach <b>steigt</b> / <b>fällt</b> (hier 50 m pro km)<br><b>Hochpunkt</b>: höchste Stelle, danach fällt es · <b>Tiefpunkt</b>: tiefste Stelle, danach steigt es</div>
+    <div class="box small"><b>stark</b>: steile Linie (hier 75 bis 100 m pro km)<br><b>schwach</b>: flache Linie (hier 25 m pro km)<br>dazwischen einfach <b>steigt</b> / <b>fällt</b> (hier 50 m pro km)<br><b>Hochpunkt</b>: davor steigt der Graph, danach fällt er (eine „Bergspitze“)<br><b>Tiefpunkt</b>: davor fällt der Graph, danach steigt er (ein „Tal“)</div>
   </div>
+  <div class="rule lime small"><b>Achtung: Anfang und Ende zählen nicht als Hoch- oder Tiefpunkt!</b> Am Anfang gibt es kein „davor“, am Ende kein „danach“. Hier ist der Anfang (0|200) zwar die <i>niedrigste Stelle</i> der ganzen Tour, aber kein Tiefpunkt: Der Graph fällt vorher ja nicht. Genauso im Buch: Der Graph „beginnt im Ursprung“ (ganz unten), der Tiefpunkt ist trotzdem weiter rechts im Tal.</div>
   <div id="seg-plot"></div>
   <h3>Ordne jedem Abschnitt die passende Vokabel zu</h3>
   <div id="seg-quiz"></div>
@@ -541,12 +542,12 @@ mkInputQuiz($("hp-quiz"),HPQ,"hpq");
 
 /* segments, book vocabulary */
 const SEG=[ {n:"A",from:0,to:4,a:"steigt stark"},{n:"B",from:4,to:6,a:"fällt"},{n:"C",from:6,to:9,a:"bleibt konstant"},
-            {n:"D",from:9,to:11,a:"fällt stark"},{n:"E",from:11,to:13,a:"steigt stark"},{n:"F",from:13,to:17,a:"steigt schwach"} ];
+            {n:"D",from:9,to:11,a:"fällt stark",below:true},{n:"E",from:11,to:13,a:"steigt stark",below:true},{n:"F",from:13,to:17,a:"steigt schwach"} ];
 const SEGOPT=["steigt","steigt stark","steigt schwach","fällt","fällt stark","fällt schwach","bleibt konstant"];
 const segP=makePlot($("seg-plot"),hpOpts);
 segP.layer.innerHTML=`<path d="${hpPath(segP)}" fill="none" stroke="#ff8a2e" stroke-width="3" stroke-linejoin="round"/>`+
-  SEG.map(s=>{ const xm=(s.from+s.to)/2, sl=hpAt(s.to)-hpAt(s.from), ym=hpAt(xm), dx=sl>0?-20:sl<0?20:0; return `<line x1="${segP.sx(s.from)}" y1="${segP.sy(0)}" x2="${segP.sx(s.from)}" y2="${segP.sy(hpAt(s.from))}" stroke="#4a4780" stroke-dasharray="3 4"/>
-    <circle cx="${segP.sx(xm)+dx}" cy="${segP.sy(ym)-24}" r="13" fill="#15142f" stroke="#ff8a2e"/><text x="${segP.sx(xm)+dx}" y="${segP.sy(ym)-20}" text-anchor="middle" style="fill:#ff8a2e;font-weight:800;font-size:14px">${s.n}</text>`; }).join("")+
+  SEG.map(s=>{ const xm=(s.from+s.to)/2, sl=hpAt(s.to)-hpAt(s.from), ym=hpAt(xm), dx=(sl>0?-20:sl<0?20:0)*(s.below?-1:1), dy=s.below?28:-24; return `<line x1="${segP.sx(s.from)}" y1="${segP.sy(0)}" x2="${segP.sx(s.from)}" y2="${segP.sy(hpAt(s.from))}" stroke="#4a4780" stroke-dasharray="3 4"/>
+    <circle cx="${segP.sx(xm)+dx}" cy="${segP.sy(ym)+dy}" r="13" fill="#15142f" stroke="#ff8a2e"/><text x="${segP.sx(xm)+dx}" y="${segP.sy(ym)+dy+4}" text-anchor="middle" style="fill:#ff8a2e;font-weight:800;font-size:14px">${s.n}</text>`; }).join("")+
   [[4,600],[11,300]].map(([x,y])=>`<circle cx="${segP.sx(x)}" cy="${segP.sy(y)}" r="5" fill="#ff6b6b"/>`).join("");
 $("seg-quiz").innerHTML=`<div class="grid2">`+SEG.map((s,i)=>`<div class="row" style="margin:4px 0"><label for="seg${i}" style="min-width:150px"><b>${s.n}</b> (km ${s.from} bis ${s.to}):</label>
   <select id="seg${i}"><option value="">– wählen –</option>${SEGOPT.map(o=>`<option>${o}</option>`).join("")}</select> <span id="seg${i}m" aria-hidden="true"></span></div>`).join("")+`</div>`;
@@ -555,14 +556,14 @@ $("seg-check").onclick=()=>{ let ok=0, tot=SEG.length+2;
   const pt=(ix,iy,x,y)=>{ const a=parseAnswer($(ix).value), b=parseAnswer($(iy).value); const good=!a.err&&!b.err&&eq(a.val,F(x))&&eq(b.val,F(y));
     [ix,iy].forEach(id=>$(id).style.borderColor=good?"var(--lime)":"var(--red)"); return good; };
   if(pt("seg-hp","seg-hpy",4,600)) ok++; if(pt("seg-tp","seg-tpy",11,300)) ok++;
-  const fb=$("seg-fb");
+  const fb=$("seg-fb"); const tx=parseAnswer($("seg-tp").value), startTp=!tx.err&&eq(tx.val,F(0));
   if(ok===tot){fb.className="fb ok pop";fb.textContent="✓ Alles richtig! Schau dir jetzt die Musterbeschreibung an."; $("seg-model").open=true;}
-  else {fb.className="fb bad";fb.textContent=`${ok} von ${tot} richtig. Tipp: Zähle, wie viele Meter es pro km hoch oder runter geht: etwa 100 m pro km (oder mehr als 50) = stark, 50 = einfach steigt/fällt, 25 = schwach. Wertepaare: (km|m).`;} };
+  else {fb.className="fb bad";fb.textContent=`${ok} von ${tot} richtig. Tipp: Zähle, wie viele Meter es pro km hoch oder runter geht: etwa 100 m pro km (oder mehr als 50) = stark, 50 = einfach steigt/fällt, 25 = schwach. Wertepaare: (km|m).`+(startTp?" Zum Tiefpunkt: (0|200) ist die niedrigste Stelle, aber der Anfang zählt nicht. Ein Tiefpunkt braucht ein Tal: davor fällt der Graph, danach steigt er.":"");} };
 $("seg-text").innerHTML=`<p>Der Graph beginnt bei <b>(0|200)</b>: Die Tour startet auf 200 m Höhe.</p>`+SEG.map(s=>{ const y0=hpAt(s.from), y1=hpAt(s.to), per=Math.abs(y1-y0)/(s.to-s.from);
   if(y0===y1) return `<p><b>${s.n}:</b> Von km ${s.from} bis km ${s.to} <b>bleibt</b> die Höhe <b>konstant</b> bei ${y0} m.</p>`;
   const extra=s.n==="A"?" bis zum <b>Hochpunkt (4|600)</b>":s.n==="D"?" bis zum <b>Tiefpunkt (11|300)</b>":"";
   return `<p><b>${s.n}:</b> Von km ${s.from} bis km ${s.to} <b>${s.a}</b> der Graph von ${y0} m auf ${y1} m${extra} (${y1>y0?"+":"−"}${Math.abs(y1-y0)} m auf ${s.to-s.from} km, also ${per} m pro km).</p>`; }).join("")
-  +`<p>Der Graph endet bei <b>(17|550)</b>.</p><p class="muted small">Die Wörter „stark“ und „schwach“ vergleichen die Abschnitte miteinander: Je steiler die Linie, desto stärker steigt oder fällt der Graph.</p>`;
+  +`<p>Der Graph endet bei <b>(17|550)</b>.</p><p class="small">Die niedrigste Stelle der Tour ist der Start (0|200), die höchste der Hochpunkt (4|600). Der Start ist aber kein Tiefpunkt, weil der Graph davor nicht fällt.</p><p class="muted small">Die Wörter „stark“ und „schwach“ vergleichen die Abschnitte miteinander: Je steiler die Linie, desto stärker steigt oder fällt der Graph.</p>`;
 
 /* =====================================================================
    3 · Tabelle -> Graph
