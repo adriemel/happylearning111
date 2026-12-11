@@ -340,13 +340,13 @@ details summary{cursor:pointer;color:var(--math);font-weight:700}
 <!-- ============ TEST ============ -->
 <div role="tabpanel" aria-labelledby="t-test" id="p-test" hidden><div class="panel-in">
   <h2>★ Probetest</h2>
-  <p class="muted">8 gemischte Aufgaben, wie in der Arbeit. Entscheide zuerst die Art der Zuordnung. Wenn man rechnen kann, gib das Ergebnis ein. Am Ende auf „Auswerten“ klicken; dann siehst du zu jeder Aufgabe den Lösungsweg.</p>
+  <p class="muted">8 gemischte Aufgaben, wie in der Arbeit. Entscheide zuerst die Art der Zuordnung. Wenn man rechnen kann, gib das Ergebnis ein. Mit „Auswerten“ prüfst du jede Aufgabe einzeln und siehst sofort den Lösungsweg. Am Ende zeigt „Gesamtergebnis“ deine Punktzahl.</p>
   <div class="rule lime"><b>Der wichtigste Trick für die ganze Arbeit:</b> Erst entscheiden, <i>welche Art</i> von Zuordnung es ist, dann rechnen.<br>
   <b>Proportional:</b> „je mehr, desto mehr“ – beide Seiten mit <b>derselben</b> Rechnung (:4 links → :4 rechts).<br>
   <b>Antiproportional:</b> „je mehr, desto weniger“ – rechts die <b>Gegenrechnung</b> (:4 links → ·4 rechts).<br>
   <b>Weder noch:</b> Dann kann man es nicht ausrechnen – das ist dann auch die Antwort!</div>
   <div id="test-list"></div>
-  <div class="row"><button class="btn" type="button" id="test-eval">Auswerten</button><button class="btn ghost" type="button" id="test-new">Neuer Test</button></div>
+  <div class="row"><button class="btn" type="button" id="test-eval">Gesamtergebnis</button><button class="btn ghost" type="button" id="test-new">Neuer Test</button></div>
   <div class="fb" id="test-fb" aria-live="polite"></div>
 </div></div>
 
@@ -892,16 +892,21 @@ function testNew(){
   $("test-list").innerHTML=testSet.map((P,i)=>`<div class="prob" data-i="${i}"><span class="tag">Aufgabe ${i+1}</span><div class="q">${esc(P.q)}</div>
    <div class="choices" role="radiogroup" aria-label="Art der Zuordnung">${["p","a","w"].map(v=>`<label class="choice"><input type="radio" name="tt${i}" value="${v}" style="accent-color:var(--math)"> ${TYPE_LABEL[v]}</label>`).join("")}</div>
    <div class="row ans"><span>Ergebnis:</span><input type="text" inputmode="decimal" class="num" aria-label="Ergebnis Aufgabe ${i+1}" autocomplete="off"> <span>${esc(P.type==="w"?"":P.yu)}</span><span class="small muted">(leer lassen, wenn man es nicht berechnen kann)</span></div>
-   <div class="fb"></div><div class="sol" hidden></div></div>`).join("");
+   <div class="row"><button class="btn" type="button" data-act="eval">Auswerten</button></div>
+   <div class="fb" aria-live="polite"></div><div class="sol" hidden></div></div>`).join("");
   $("test-fb").textContent=""; }
+/* evaluate one task: shows feedback + solution, returns points */
+function evalCard(card){ const P=testSet[+card.dataset.i]; const r=card.querySelector("input[type=radio]:checked");
+  const typeOk=!!r&&r.value===P.type; let valOk=false; const msg=[];
+  msg.push(typeOk?"✓ Art richtig":"✗ Art falsch");
+  if(P.type!=="w"){ const p=parseAnswer(card.querySelector(".ans input").value); valOk=!p.err&&eq(p.val,D(P.ans)); msg.push(valOk?"✓ Ergebnis richtig":"✗ Ergebnis: richtig wäre "+fmt(D(P.ans),{money:!!(P.ym||money(P.yu))})+" "+P.yu); }
+  const got=(typeOk?1:0)+(valOk?1:0), max=P.type==="w"?1:2;
+  const fb=card.querySelector(".fb"); fb.className="fb "+(got===max?"ok pop":"bad"); fb.textContent=msg.join(" · ")+` (${got} von ${max} Punkten)`;
+  const sol=card.querySelector(".sol"); sol.innerHTML=solutionHTML(P); sol.hidden=false; return got; }
+$("test-list").addEventListener("click",e=>{ const b=e.target.closest("button[data-act=eval]"); if(b) evalCard(b.closest(".prob")); });
+$("test-list").addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.matches(".ans input")) evalCard(e.target.closest(".prob")); });
 $("test-eval").onclick=()=>{ let pts=0; const max=testSet.reduce((s,P)=>s+(P.type==="w"?1:2),0);
-  document.querySelectorAll("#test-list .prob").forEach(card=>{ const P=testSet[+card.dataset.i]; const r=card.querySelector("input[type=radio]:checked");
-    const typeOk=r&&r.value===P.type; let valOk=false, msg=[];
-    msg.push(typeOk?"✓ Art richtig":"✗ Art falsch");
-    if(P.type!=="w"){ const p=parseAnswer(card.querySelector(".ans input").value); valOk=!p.err&&eq(p.val,D(P.ans)); msg.push(valOk?"✓ Ergebnis richtig":"✗ Ergebnis: richtig wäre "+fmt(D(P.ans),{money:!!(P.ym||money(P.yu))})+" "+P.yu); }
-    const got=(typeOk?1:0)+(valOk?1:0); pts+=got;
-    const fb=card.querySelector(".fb"); fb.className="fb "+(got===(P.type==="w"?1:2)?"ok":"bad"); fb.textContent=msg.join(" · ");
-    const sol=card.querySelector(".sol"); sol.innerHTML=solutionHTML(P); sol.hidden=false; });
+  document.querySelectorAll("#test-list .prob").forEach(card=>{ pts+=evalCard(card); });
   const pct=Math.round(pts/max*100);
   $("test-fb").innerHTML=`<span class="score">${pts} von ${max} Punkten (${pct} %)</span><br>${pct>=90?"Hervorragend! Du bist bereit für die Arbeit. 🎉":pct>=70?"Gut! Schau dir die falschen Aufgaben nochmal an.":"Übe nochmal die Kapitel 6–8 und mach dann einen neuen Test."}`; };
 $("test-new").onclick=testNew; testNew();
